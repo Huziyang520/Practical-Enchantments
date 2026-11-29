@@ -89,6 +89,10 @@ public final class RotContent {
 			scheduleDisplay(level, entity, holder);
 			return false;
 		}
+		// 指令施加的满层只出现在这一 tick，必须在衰减前判一次
+		if (entity instanceof ServerPlayer player) {
+			PeAdvancementTriggers.rotHeld(player, layers);
+		}
 		if (entity.tickCount % Tunables.rotDamageIntervalTicks() == 0) {
 			// 每层各自结算：各自的伤害、各自的护甲磨损，磨损量再按当前层数叠加一次
 			for (int layer = 0; layer < layers && !entity.isDeadOrDying(); layer++) {
