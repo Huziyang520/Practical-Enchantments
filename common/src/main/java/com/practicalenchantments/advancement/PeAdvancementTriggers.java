@@ -74,6 +74,13 @@ public final class PeAdvancementTriggers {
 		AdvancementApi.trigger(player, PeAdvancementIds.C_ROT_100, total);
 	}
 
+	/** 玩家自己身上挂着腐毒时的层数里程碑（指令施加也走这条）。 */
+	public static void rotHeld(ServerPlayer player, int layers) {
+		if (layers >= ROT_LAYER_TARGET) {
+			AdvancementApi.trigger(player, PeAdvancementIds.C_ROT_100, layers);
+		}
+	}
+
 	public static void mutualDestructionVillager(ServerPlayer player) {
 		AdvancementApi.trigger(player, PeAdvancementIds.C_MUTUAL_DESTRUCTION_VILLAGER);
 	}
