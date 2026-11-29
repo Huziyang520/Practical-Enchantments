@@ -3,7 +3,6 @@
 package com.practicalenchantments.enchantment.armor;
 
 import com.practicalenchantments.PracticalEnchantments;
-import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.AmuletSupport;
 import com.huziyang520.merlinlib.api.EntityCounter;
@@ -48,9 +47,6 @@ public final class FlightEnchantment {
 			// 每次 tick 都补记账：重登与换维度后玩家实体是新的，旧标记已丢失。
 			if (!vanillaFlight) {
 				EntityCounter.set(player, FLY_GRANTED, 1);
-			}
-			if (abilities.flying && !vanillaFlight) {
-				PeAdvancementTriggers.survivalFlight(player);
 			}
 		} else if (abilities.mayfly && EntityCounter.get(player, FLY_GRANTED) > 0) {
 			EntityCounter.set(player, FLY_GRANTED, 0);
