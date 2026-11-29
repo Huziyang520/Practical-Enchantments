@@ -29,8 +29,6 @@ public final class TridentPullSupport {
 	private static final class State {
 		@Nullable LivingEntity mobTarget;
 		int ticks;
-		// 同一次游戏刻里三叉戟与玩家都会驱动一遍，记一下避免一 tick 走两步。
-		long lastTick = Long.MIN_VALUE;
 	}
 
 	private static final Map<UUID, State> ACTIVE = new ConcurrentHashMap<>();
@@ -55,9 +53,24 @@ public final class TridentPullSupport {
 			ACTIVE.remove(owner.getUUID());
 			return false;
 		}
-		boolean advanced = advance(state, level);
-		if (advanced) {
-			stepMob(owner, state.mobTarget);
+		state.ticks--;
+		LivingEntity target = state.mobTarget;
+		if (target != null && target.isAlive()
+			&& !isBoss(target)) {
+			if (target instanceof net.minecraft.world.entity.Mob mob) {
+				mob.getNavigation().stop();
+				mob.setTarget(null);
+			}
+			target.setDeltaMovement(Vec3.ZERO);
+			Vec3 desired = owner.position().subtract(target.position());
+			if (desired.length() > PULL_EPSILON) {
+				double distBoost = Math.min(desired.length() / 12.0D, 1.6D);
+				target.setDeltaMovement(desired.normalize().scale(MOB_PULL_SPEED * distBoost)
+					.add(0, MOB_PULL_LIFT, 0));
+				target.fallDistance = 0.0F;
+				target.syncVelocity = true;
+				target.setOnGround(false);
+			}
 		}
 
 		Vec3 ownerPos = owner.position();
@@ -75,55 +88,6 @@ public final class TridentPullSupport {
 			ACTIVE.remove(owner.getUUID());
 		}
 		return true;
-	}
-
-	/** 玩家自己的 tick 驱动生物牵引：不必依赖三叉戟实体还在场。 */
-	public static void tickOwner(ServerLevel level, LivingEntity owner) {
-		State state = ACTIVE.get(owner.getUUID());
-		if (state == null) {
-			return;
-		}
-		if (state.ticks <= 0) {
-			ACTIVE.remove(owner.getUUID());
-			return;
-		}
-		if (advance(state, level)) {
-			stepMob(owner, state.mobTarget);
-		}
-		if (state.ticks <= 0) {
-			ACTIVE.remove(owner.getUUID());
-		}
-	}
-
-	private static boolean advance(State state, ServerLevel level) {
-		long now = level.getGameTime();
-		if (state.lastTick == now) {
-			return false;
-		}
-		state.lastTick = now;
-		state.ticks--;
-		return true;
-	}
-
-	private static void stepMob(LivingEntity owner, @Nullable LivingEntity target) {
-		if (target == null || !target.isAlive() || isBoss(target)) {
-			return;
-		}
-		if (target instanceof net.minecraft.world.entity.Mob mob) {
-			mob.getNavigation().stop();
-			mob.setTarget(null);
-		}
-		target.setDeltaMovement(Vec3.ZERO);
-		Vec3 desired = owner.position().subtract(target.position());
-		if (desired.length() <= PULL_EPSILON) {
-			return;
-		}
-		double distBoost = Math.min(desired.length() / 12.0D, 1.6D);
-		target.setDeltaMovement(desired.normalize().scale(MOB_PULL_SPEED * distBoost)
-			.add(0, MOB_PULL_LIFT, 0));
-		target.fallDistance = 0.0F;
-		target.syncVelocity = true;
-		target.setOnGround(false);
 	}
 
 	private static void pullItem(ServerLevel level, ItemEntity item, Vec3 ownerPos) {
