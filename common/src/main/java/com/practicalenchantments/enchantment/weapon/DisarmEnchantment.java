@@ -43,7 +43,8 @@ public final class DisarmEnchantment {
 		if (target.isDeadOrDying()) {
 			return;
 		}
-		if (!(event.source().getDirectEntity() instanceof Player)) {
+		// 任何生物（玩家、僵尸、猪灵……）用带缴械的武器近战命中都生效；弹射物不算。
+		if (!(event.source().getDirectEntity() instanceof LivingEntity)) {
 			return;
 		}
 		int enchantLevel = ctx.level();

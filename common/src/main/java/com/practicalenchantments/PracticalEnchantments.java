@@ -7,6 +7,7 @@ import com.huziyang520.merlinlib.api.LootTables;
 import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
+import com.practicalenchantments.advancement.PeFlightWatcher;
 import com.practicalenchantments.config.PracticalConfig;
 import com.practicalenchantments.PeServerRuntime;
 import com.practicalenchantments.content.AmuletScanSource;
@@ -307,6 +308,7 @@ public final class PracticalEnchantments {
 		callbacksRegistered = true;
 		EnchantmentEventRegistrar registrar = EnchantmentEventRegistrar.INSTANCE;
 		FlightEnchantment.registerCallbacks(registrar, registries);
+		PeFlightWatcher.register();
 		LumberjackEnchantment.registerCallbacks(registrar, registries);
 		PowerfulEnchantment.registerCallbacks(registrar, registries);
 		BrightEnchantment.registerCallbacks(registrar, registries);
