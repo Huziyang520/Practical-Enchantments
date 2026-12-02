@@ -10,19 +10,18 @@ import com.huziyang520.merlinlib.content.EnchantmentJson;
 import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
-import com.practicalenchantments.enchantment.support.KillMarks;
-import com.practicalenchantments.enchantment.weapon.IncinerateEnchantment;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.enchantment.support.KillMarks;
 import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -57,7 +56,7 @@ public final class AetherGodwood {
 				.supportedItems("#practical_enchantments:godwood_items")
 				.cost(20, 0, 50, 0)
 				.acquisition(Acquisition.TREASURE_ONLY)
-				.exclusiveSet(EnchantmentJson.tag(IncinerateEnchantment.GROUP_TAG))
+				.exclusiveSet(EnchantmentJson.tag("#" + PracticalEnchantments.MOD_ID + ":exclusive_set/godwood"))
 				.submit();
 		for (String path : LOOT_PATHS) {
 			MerlinApi.loot().register(LootInjectionBuilder.create()
@@ -71,7 +70,7 @@ public final class AetherGodwood {
 	}
 
 	public static void registerCallbacks(EnchantmentEventRegistrar registrar, HolderLookup.Provider registries,
-								String namespace) {
+			String namespace) {
 		Holder<Enchantment> holder = PracticalEnchantments.resolveEnchantment(registries, ID);
 		registrar.register(holder, BuiltInEvents.POST_KILL, AetherGodwood::onKill);
 		registrar.register(holder, BuiltInEvents.MODIFY_BLOCK_DROPS, AetherGodwood::onBlockDrops);
@@ -90,7 +89,8 @@ public final class AetherGodwood {
 		if (item == null || event.player().getRandom().nextFloat() >= (float) Tunables.godwoodShardChance()) {
 			return;
 		}
-		event.drops().add(new ItemStack(item, 1 + event.player().getRandom().nextInt(Tunables.godwoodShardCountMax())));
+		event.drops().add(new ItemStack(item,
+						1 + event.player().getRandom().nextInt(Tunables.godwoodShardCountMax())));
 	}
 
 	private static Holder<Item> resolveShard(HolderLookup.Provider registries, String namespace) {

@@ -15,7 +15,7 @@ public final class EnchantIds {
 		for (var entry : stack.getEnchantments().entrySet()) {
 			var key = entry.getKey().unwrapKey();
 			if (key.isPresent() && key.get().location().toString().equals(id)) {
-				return entry.getIntValue();
+				return entry.getValue();
 			}
 		}
 		return 0;

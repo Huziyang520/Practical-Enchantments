@@ -13,8 +13,8 @@ import com.practicalenchantments.PracticalEnchantments;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class TfQuench {
 	public static final String PATH = "tf_quench";
@@ -40,6 +40,7 @@ public final class TfQuench {
 				.anvilCost(4)
 				.slots("mainhand")
 				.supportedItems("#minecraft:enchantable/mining")
+				.exclusiveSet("#practical_enchantments:exclusive_set/tf_quench")
 				.cost(20, 0, 50, 0)
 				.acquisition(Acquisition.TREASURE_ONLY)
 				.submit();

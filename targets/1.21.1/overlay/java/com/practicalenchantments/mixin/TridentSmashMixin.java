@@ -2,23 +2,22 @@
 
 package com.practicalenchantments.mixin;
 
-import com.practicalenchantments.enchantment.support.DeathSaveSupport;
 import com.practicalenchantments.enchantment.support.TridentPullSupport;
-import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrownTrident;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractArrow.class)
 public abstract class TridentSmashMixin {
@@ -38,7 +37,7 @@ public abstract class TridentSmashMixin {
 		if (!(trident.level() instanceof ServerLevel level)) {
 			return;
 		}
-		int smashLevel = DeathSaveSupport.getLevel(trident.getWeaponItem(), "smashing");
+		int smashLevel = EnchantmentLevels.of(trident.getWeaponItem(), "smashing");
 		if (smashLevel <= 0) {
 			return;
 		}
@@ -64,8 +63,8 @@ public abstract class TridentSmashMixin {
 		state.spawnAfterBreak(level, pos, virtualPickaxe, true);
 		level.destroyBlock(pos, false);
 
-		if (DeathSaveSupport.getLevelFull(trident.getWeaponItem(), "minecraft:loyalty") > 0
-			&& DeathSaveSupport.getLevel(trident.getWeaponItem(), "penetration") > 0
+		if (EnchantmentLevels.ofFull(trident.getWeaponItem(), "minecraft:loyalty") > 0
+			&& EnchantmentLevels.of(trident.getWeaponItem(), "penetration") > 0
 			&& owner instanceof net.minecraft.world.entity.player.Player player) {
 			TridentPullSupport.startItemPull(player.getUUID());
 		}

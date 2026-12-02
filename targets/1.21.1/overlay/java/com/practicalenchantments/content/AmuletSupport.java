@@ -1,22 +1,23 @@
 // 护身符饰品栏门面：Curios 反射访问 + 副手槽位，前置缺失时静默降级为“未装备”。
+// 1.21.1 只有 NeoForge，Trinkets 分支不适用。
 
 package com.practicalenchantments.content;
 
 import com.practicalenchantments.config.Tunables;
+import com.practicalenchantments.support.EnchantmentLevels;
 import com.huziyang520.merlinlib.platform.Services;
-import java.util.function.Predicate;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.Item;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.registries.DeferredItem;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class AmuletSupport {
 	private static final String CURIOS_ID = "curios";
@@ -46,12 +47,28 @@ public final class AmuletSupport {
 		return curiosAmuletLevel(entity, enchantment);
 	}
 
-	public static int wornLevel(Player player, Holder<Enchantment> enchantment) {
-		int best = amuletLevel(player, enchantment);
+	public static int wornLevel(LivingEntity entity, Holder<Enchantment> enchantment) {
+		int best = amuletLevel(entity, enchantment);
 		for (EquipmentSlot slot : WORN_SLOTS) {
-			best = Math.max(best, player.getItemBySlot(slot).getEnchantments().getLevel(enchantment));
+			best = Math.max(best, entity.getItemBySlot(slot).getEnchantments().getLevel(enchantment));
 		}
 		return best;
+	}
+
+	/** 按附魔 id 查等级，不受 Holder 实例是否同一份影响。 */
+	public static int wornLevel(LivingEntity entity, String fullId) {
+		int best = 0;
+		for (EquipmentSlot slot : WORN_SLOTS) {
+			best = Math.max(best, EnchantmentLevels.ofFull(entity.getItemBySlot(slot), fullId));
+		}
+		int[] amulet = {0};
+		curiosScan(entity, stack -> {
+			if (isAmulet(stack)) {
+				amulet[0] = Math.max(amulet[0], EnchantmentLevels.ofFull(stack, fullId));
+			}
+			return false;
+		});
+		return Math.max(best, amulet[0]);
 	}
 
 	public static float penaltyFactor(ItemStack stack) {
@@ -89,8 +106,8 @@ public final class AmuletSupport {
 			return cached;
 		}
 		Set<Item> built = new HashSet<>();
-		for (ResourceLocation amulet : PeContent.amulets()) {
-			Item item = PeContent.item(amulet);
+		for (ResourceLocation id : PeContent.amulets()) {
+			Item item = PeContent.item(id);
 			if (item != null) {
 				built.add(item);
 			}
@@ -112,23 +129,22 @@ public final class AmuletSupport {
 	public static java.util.List<ItemStack> equippedAmuletStacks(LivingEntity entity) {
 		java.util.List<ItemStack> found = new java.util.ArrayList<>();
 		java.util.Set<ItemStack> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
-		if (!curiosLoaded()) {
-			return found;
-		}
-		for (int guard = 0; guard < 16; guard++) {
-			ItemStack[] hit = {null};
-			curiosScan(entity, stack -> {
-				if (isAmulet(stack) && !seen.contains(stack)) {
-					hit[0] = stack;
-					return true;
+		if (curiosLoaded()) {
+			for (int guard = 0; guard < 16; guard++) {
+				ItemStack[] hit = {null};
+				curiosScan(entity, stack -> {
+					if (isAmulet(stack) && !seen.contains(stack)) {
+						hit[0] = stack;
+						return true;
+					}
+					return false;
+				});
+				if (hit[0] == null) {
+					break;
 				}
-				return false;
-			});
-			if (hit[0] == null) {
-				break;
+				seen.add(hit[0]);
+				found.add(hit[0]);
 			}
-			seen.add(hit[0]);
-			found.add(hit[0]);
 		}
 		return found;
 	}

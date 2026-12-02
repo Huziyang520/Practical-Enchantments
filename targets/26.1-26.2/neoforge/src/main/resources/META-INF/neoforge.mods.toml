@@ -1,4 +1,6 @@
-# 26.3 起不再写 modLoader / loaderVersion，两个字段已降级为可选、默认不限版本。
+# 26.1.2 仍要求 modLoader / loaderVersion（26.3 才降级为可选）。
+modLoader="javafml"
+loaderVersion="${neoforge_loader_version_range}"
 license="${license}"
 
 [[mods]]

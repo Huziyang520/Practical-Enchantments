@@ -1,0 +1,60 @@
+// 在原版附魔名后补一行模组说明；说明文本来自语言文件的 .desc 键。
+
+package com.practicalenchantments.mixin;
+
+import com.practicalenchantments.PracticalEnchantments;
+import java.util.List;
+import java.util.Set;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(ItemStack.class)
+public class MixinItemStackEnchantmentDescriptions {
+	private static final Set<String> DESCRIBED = Set.of(
+			"eye_of_judgment", "verdict", "point_blank", "sniper", "arrowfall", "mutual_destruction",
+			"wildfire", "benevolent_strike", "righteous_cleave", "intimidation", "lightning_rod",
+			"scavenger", "disarm");
+
+	// 1.21.1 没有 TooltipDisplay/addDetailsToTooltip，改在 getTooltipLines 返回后追加。
+	@Inject(method = "getTooltipLines", at = @At("RETURN"))
+	private void pe$appendDescriptions(Item.TooltipContext context, Player player, TooltipFlag flag,
+			CallbackInfoReturnable<List<Component>> info) {
+		if (!flag.isAdvanced()) {
+			return;
+		}
+		List<Component> lines = info.getReturnValue();
+		if (lines == null) {
+			return;
+		}
+		ItemStack self = (ItemStack) (Object) this;
+		append(self.getEnchantments(), lines);
+		append(self.get(net.minecraft.core.component.DataComponents.STORED_ENCHANTMENTS), lines);
+	}
+
+	private static void append(ItemEnchantments enchantments, List<Component> lines) {
+		if (enchantments == null || enchantments.isEmpty()) {
+			return;
+		}
+		for (var entry : enchantments.entrySet()) {
+			String id = entry.getKey().unwrapKey().map(key -> key.location().toString()).orElse("");
+			if (!id.startsWith(PracticalEnchantments.MOD_ID + ":")) {
+				continue;
+			}
+			String path = id.substring(PracticalEnchantments.MOD_ID.length() + 1);
+			if (!DESCRIBED.contains(path)) {
+				continue;
+			}
+			lines.add(Component.translatable("enchantment." + PracticalEnchantments.MOD_ID + "." + path + ".desc")
+					.withStyle(ChatFormatting.DARK_GRAY));
+		}
+	}
+}
