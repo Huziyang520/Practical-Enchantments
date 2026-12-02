@@ -1,14 +1,23 @@
-// 6 组互斥标签 + 1 组原版挖矿互斥标签，以代码形式提供。
+// 互斥标签组，以代码形式提供。
 
 package com.practicalenchantments.enchantment;
 
 import com.google.gson.JsonArray;
 
 public final class ExclusiveSets {
+	public static final JsonArray ARROW_AREA = array(
+		"practical_enchantments:arrowfall",
+		"minecraft:multishot",
+		"practical_enchantments:repeating_crossbow");
+
 	public static final JsonArray BLADE_EFFECT = array(
 		"practical_enchantments:venom",
 		"practical_enchantments:wither_aspect",
 		"minecraft:fire_aspect");
+
+	public static final JsonArray COMBAT_STYLE = array(
+		"practical_enchantments:benevolent_strike",
+		"practical_enchantments:righteous_cleave");
 
 	public static final JsonArray CROSSBOW = array(
 		"practical_enchantments:powerful",
@@ -18,15 +27,16 @@ public final class ExclusiveSets {
 
 	public static final JsonArray DEATH_SAVE = array(
 		"practical_enchantments:demonic_pact",
-		"practical_enchantments:undying_drop");
+		"practical_enchantments:mutual_destruction");
 
 	public static final JsonArray LOOTING = array(
 		"practical_enchantments:incinerate",
 		"minecraft:looting");
 
-	public static final JsonArray SLOW_FALL = array(
-		"practical_enchantments:gentle_descent",
-		"minecraft:feather_falling");
+	public static final JsonArray PRECISION = array(
+		"practical_enchantments:point_blank",
+		"practical_enchantments:sniper",
+		"practical_enchantments:powerful");
 
 	public static final JsonArray TRIDENT_RIPTIDE = array(
 		"practical_enchantments:penetration",

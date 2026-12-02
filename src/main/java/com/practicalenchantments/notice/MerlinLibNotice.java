@@ -12,7 +12,7 @@ public final class MerlinLibNotice {
 	public static final String KEY = "practical_enchantments.notice.merlinlib";
 
 	public static final String FALLBACK =
-		"Practical Enchantments: Starting from version 1.3.0, this mod will switch its dependency to MerlinLib and become a client + server mod, no longer depending on EnchantLib. Development will prioritize version 1.20.1, while synchronization/porting for 26.2, 26.3, and other versions will be temporarily suspended for a while. If you have good ideas for new enchantments, welcome to submit them on GitHub or CurseForge. This notice can be disabled in the config file or in MerlinLib's config screen.";
+		"Practical Enchantments: if you have an idea for this mod, a new enchantment for example, or run into any problem while playing, tell the author. This notice can be switched off in the MerlinLib configuration screen.";
 
 	private static final ResourceLocation ID =
 		ResourceLocation.fromNamespaceAndPath("practical_enchantments", "merlinlib_change");

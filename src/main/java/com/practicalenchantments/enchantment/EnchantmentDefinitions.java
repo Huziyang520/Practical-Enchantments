@@ -15,6 +15,10 @@ public final class EnchantmentDefinitions {
 	private static final Acquisition TABLE_ONLY = new Acquisition(true, false, false, false, false, false);
 	private static final Acquisition TRADE_ONLY = new Acquisition(false, true, false, false, false, false);
 	private static final Acquisition NEITHER = new Acquisition(false, false, false, false, false, false);
+	private static final Acquisition TABLE_TRADE_LOOT = new Acquisition(true, true, false, true, false, false);
+	private static final Acquisition TRADE_LOOT = new Acquisition(false, true, false, true, false, false);
+	private static final Acquisition TREASURE = new Acquisition(false, false, false, false, true, false);
+	private static final Acquisition TRADE_CURSE = new Acquisition(false, true, false, false, false, true);
 
 	private static final JsonArray BOW_AND_CROSSBOW = JsonParser.parseString(
 		"[\"minecraft:bow\",\"minecraft:crossbow\"]").getAsJsonArray();
@@ -25,62 +29,84 @@ public final class EnchantmentDefinitions {
 			+ "\"minecraft:player_head\"]").getAsJsonArray();
 
 	public static final ResourceLocation AERIAL_HASTE = id("aerial_haste");
+	public static final ResourceLocation ARROWFALL = id("arrowfall");
 	public static final ResourceLocation BEHEADING = id("beheading");
+	public static final ResourceLocation BENEVOLENT_STRIKE = id("benevolent_strike");
 	public static final ResourceLocation BRIGHT = id("bright");
 	public static final ResourceLocation CAT_ATTRACTION = id("cat_attraction");
 	public static final ResourceLocation CAT_CHARM = id("cat_charm");
-	public static final ResourceLocation CHINESE = id("chinese");
 	public static final ResourceLocation DEMONIC_PACT = id("demonic_pact");
 	public static final ResourceLocation DESTRUCTION = id("destruction");
+	public static final ResourceLocation DISARM = id("disarm");
 	public static final ResourceLocation DISGUISE = id("disguise");
 	public static final ResourceLocation EXECUTE = id("execute");
+	public static final ResourceLocation EYE_OF_JUDGMENT = id("eye_of_judgment");
+	public static final ResourceLocation FLIGHT = id("flight");
 	public static final ResourceLocation FRENZY = id("frenzy");
-	public static final ResourceLocation GENTLE_DESCENT = id("gentle_descent");
 	public static final ResourceLocation HEAVY_BLOW = id("heavy_blow");
 	public static final ResourceLocation INCINERATE = id("incinerate");
+	public static final ResourceLocation INTIMIDATION = id("intimidation");
 	public static final ResourceLocation INVISIBLE_AIR = id("invisible_air");
 	public static final ResourceLocation LIFE_STEAL = id("life_steal");
+	public static final ResourceLocation LIGHTNING_ROD = id("lightning_rod");
 	public static final ResourceLocation LUMBERJACK = id("lumberjack");
+	public static final ResourceLocation MUTUAL_DESTRUCTION = id("mutual_destruction");
 	public static final ResourceLocation OBSIDIAN_WALKER = id("obsidian_walker");
 	public static final ResourceLocation PENETRATION = id("penetration");
+	public static final ResourceLocation POINT_BLANK = id("point_blank");
 	public static final ResourceLocation POWERFUL = id("powerful");
 	public static final ResourceLocation REPEATING_CROSSBOW = id("repeating_crossbow");
+	public static final ResourceLocation RIGHTEOUS_CLEAVE = id("righteous_cleave");
+	public static final ResourceLocation SCAVENGER = id("scavenger");
+	public static final ResourceLocation SNIPER = id("sniper");
 	public static final ResourceLocation SWIFT_ARROW = id("swift_arrow");
 	public static final ResourceLocation TRAUMA = id("trauma");
 	public static final ResourceLocation HIDE_SKIN = id("hide_skin");
 	public static final ResourceLocation PROVOCATION = id("provocation");
 	public static final ResourceLocation SMASHING = id("smashing");
 	public static final ResourceLocation SOUL_SIPHON = id("soul_siphon");
-	public static final ResourceLocation UNDYING_DROP = id("undying_drop");
 	public static final ResourceLocation VENOM = id("venom");
+	public static final ResourceLocation VERDICT = id("verdict");
+	public static final ResourceLocation WILDFIRE = id("wildfire");
 	public static final ResourceLocation WITHER_ASPECT = id("wither_aspect");
 	public static final ResourceLocation ZEUS_POSEIDON = id("zeus_poseidon");
 	private static final String AMULETS = "#practical_enchantments:amulets";
+	private static final String LIGHTNING_ROD_SUPPORTED = "#practical_enchantments:lightning_rod_supported";
 
 	private EnchantmentDefinitions() {
 	}
 
 	public static void registerAll() {
 		aerialHaste();
+		arrowfall();
 		beheading();
+		benevolentStrike();
 		bright();
 		catAttraction();
 		catCharm();
-		chinese();
 		demonicPact();
 		destruction();
+		disarm();
 		disguise();
 		execute();
+		eyeOfJudgment();
+		flight();
 		frenzy();
-		gentleDescent();
 		heavyBlow();
 		incinerate();
+		intimidation();
 		invisibleAir();
 		lifeSteal();
+		lightningRod();
 		lumberjack();
+		mutualDestruction();
 		obsidianWalker();
 		penetration();
+		pointBlank();
 		powerful();
+		righteousCleave();
+		scavenger();
+		sniper();
 		swiftArrow();
 		trauma();
 		hideSkin();
@@ -88,8 +114,9 @@ public final class EnchantmentDefinitions {
 		provocation();
 		smashing();
 		soulSiphon();
-		undyingDrop();
 		venom();
+		verdict();
+		wildfire();
 		witherAspect();
 		zeusPoseidon();
 	}
@@ -173,10 +200,10 @@ public final class EnchantmentDefinitions {
 			.submit();
 	}
 
-	private static void chinese() {
+	private static void flight() {
 		MerlinApi.enchantments()
-			.register(CHINESE)
-			.translationKey(key("chinese"))
+			.register(FLIGHT)
+			.translationKey(key("flight"))
 			.weight(1)
 			.maxLevel(1)
 			.cost(0, 0, 0, 0)
@@ -256,21 +283,6 @@ public final class EnchantmentDefinitions {
 			.slots("mainhand")
 			.supportedItems("#minecraft:enchantable/sharp_weapon")
 			.acquisition(TRADE_ONLY)
-			.submit();
-	}
-
-	private static void gentleDescent() {
-		MerlinApi.enchantments()
-			.register(GENTLE_DESCENT)
-			.translationKey(key("gentle_descent"))
-			.weight(1)
-			.maxLevel(1)
-			.cost(0, 0, 0, 0)
-			.anvilCost(2)
-			.slots("feet")
-			.supportedItems(armorItems("#minecraft:enchantable/foot_armor"))
-			.exclusiveSet(ExclusiveSets.SLOW_FALL.deepCopy())
-			.acquisition(NEITHER)
 			.submit();
 	}
 
@@ -444,21 +456,6 @@ public final class EnchantmentDefinitions {
 			.submit();
 	}
 
-	private static void undyingDrop() {
-		MerlinApi.enchantments()
-			.register(UNDYING_DROP)
-			.translationKey(key("undying_drop"))
-			.weight(1)
-			.maxLevel(3)
-			.cost(0, 0, 0, 0)
-			.anvilCost(3)
-			.slots("head", "chest", "legs", "feet")
-			.supportedItems(armorItems("#minecraft:enchantable/armor"))
-			.exclusiveSet(ExclusiveSets.DEATH_SAVE.deepCopy())
-			.acquisition(NEITHER)
-			.submit();
-	}
-
 	private static void venom() {
 		MerlinApi.enchantments()
 			.register(VENOM)
@@ -566,6 +563,208 @@ public final class EnchantmentDefinitions {
 			.exclusiveSet(ExclusiveSets.ZEUS_POSEIDON.deepCopy())
 			.acquisition(NEITHER)
 			.category(EnchantmentCategory.TRIDENT)
+			.submit();
+	}
+
+	private static void arrowfall() {
+		MerlinApi.enchantments()
+			.register(ARROWFALL)
+			.translationKey(key("arrowfall"))
+			.weight(2)
+			.maxLevel(5)
+			.cost(15, 10, 50, 15)
+			.anvilCost(4)
+			.slots("mainhand")
+			.supportedItems(BOW_AND_CROSSBOW)
+			.exclusiveSet(ExclusiveSets.ARROW_AREA.deepCopy())
+			.acquisition(TABLE_TRADE_LOOT)
+			.category(EnchantmentCategory.BOW)
+			.submit();
+	}
+
+	private static void benevolentStrike() {
+		MerlinApi.enchantments()
+			.register(BENEVOLENT_STRIKE)
+			.translationKey(key("benevolent_strike"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(1)
+			.slots("mainhand")
+			.supportedItems("#minecraft:swords")
+			.exclusiveSet(ExclusiveSets.COMBAT_STYLE.deepCopy())
+			.acquisition(TRADE_LOOT)
+			.category(EnchantmentCategory.WEAPON)
+			.submit();
+	}
+
+	private static void disarm() {
+		MerlinApi.enchantments()
+			.register(DISARM)
+			.translationKey(key("disarm"))
+			.weight(1)
+			.maxLevel(3)
+			.cost(0, 0, 0, 0)
+			.anvilCost(4)
+			.slots("mainhand")
+			.supportedItems("#minecraft:enchantable/sharp_weapon")
+			.acquisition(TREASURE)
+			.category(EnchantmentCategory.WEAPON)
+			.submit();
+	}
+
+	private static void eyeOfJudgment() {
+		MerlinApi.enchantments()
+			.register(EYE_OF_JUDGMENT)
+			.translationKey(key("eye_of_judgment"))
+			.weight(1)
+			.maxLevel(5)
+			.cost(0, 0, 0, 0)
+			.anvilCost(4)
+			.slots("head")
+			.supportedItems(armorItems("#minecraft:enchantable/head_armor"))
+			.acquisition(TREASURE)
+			.category(EnchantmentCategory.ARMOR_HEAD)
+			.submit();
+	}
+
+	private static void intimidation() {
+		MerlinApi.enchantments()
+			.register(INTIMIDATION)
+			.translationKey(key("intimidation"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(4)
+			.slots("head")
+			.supportedItems(armorItems("#minecraft:enchantable/head_armor"))
+			.acquisition(TREASURE)
+			.category(EnchantmentCategory.ARMOR_HEAD)
+			.submit();
+	}
+
+	private static void lightningRod() {
+		MerlinApi.enchantments()
+			.register(LIGHTNING_ROD)
+			.translationKey(key("lightning_rod"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(4)
+			.slots("head", "chest", "legs", "feet")
+			.supportedItems(LIGHTNING_ROD_SUPPORTED)
+			.acquisition(TRADE_CURSE)
+			.category(EnchantmentCategory.ARMOR)
+			.submit();
+	}
+
+	private static void mutualDestruction() {
+		MerlinApi.enchantments()
+			.register(MUTUAL_DESTRUCTION)
+			.translationKey(key("mutual_destruction"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(1)
+			.slots("chest")
+			.supportedItems(armorItems("#minecraft:enchantable/chest_armor"))
+			.exclusiveSet(ExclusiveSets.DEATH_SAVE.deepCopy())
+			.acquisition(TRADE_LOOT)
+			.category(EnchantmentCategory.ARMOR_CHEST)
+			.submit();
+	}
+
+	private static void pointBlank() {
+		MerlinApi.enchantments()
+			.register(POINT_BLANK)
+			.translationKey(key("point_blank"))
+			.weight(5)
+			.maxLevel(5)
+			.cost(10, 8, 40, 10)
+			.anvilCost(2)
+			.slots("mainhand")
+			.supportedItems(BOW_AND_CROSSBOW)
+			.exclusiveSet(ExclusiveSets.PRECISION.deepCopy())
+			.acquisition(TABLE_TRADE_LOOT)
+			.category(EnchantmentCategory.BOW)
+			.submit();
+	}
+
+	private static void righteousCleave() {
+		MerlinApi.enchantments()
+			.register(RIGHTEOUS_CLEAVE)
+			.translationKey(key("righteous_cleave"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(1)
+			.slots("mainhand")
+			.supportedItems("#minecraft:swords")
+			.exclusiveSet(ExclusiveSets.COMBAT_STYLE.deepCopy())
+			.acquisition(TRADE_LOOT)
+			.category(EnchantmentCategory.WEAPON)
+			.submit();
+	}
+
+	private static void scavenger() {
+		MerlinApi.enchantments()
+			.register(SCAVENGER)
+			.translationKey(key("scavenger"))
+			.weight(4)
+			.maxLevel(1)
+			.cost(5, 0, 25, 0)
+			.anvilCost(2)
+			.slots("mainhand")
+			.supportedItems(BOW_AND_CROSSBOW)
+			.acquisition(TABLE_TRADE_LOOT)
+			.category(EnchantmentCategory.BOW)
+			.submit();
+	}
+
+	private static void sniper() {
+		MerlinApi.enchantments()
+			.register(SNIPER)
+			.translationKey(key("sniper"))
+			.weight(5)
+			.maxLevel(5)
+			.cost(10, 8, 40, 10)
+			.anvilCost(2)
+			.slots("mainhand")
+			.supportedItems(BOW_AND_CROSSBOW)
+			.exclusiveSet(ExclusiveSets.PRECISION.deepCopy())
+			.acquisition(TABLE_TRADE_LOOT)
+			.category(EnchantmentCategory.BOW)
+			.submit();
+	}
+
+	private static void verdict() {
+		MerlinApi.enchantments()
+			.register(VERDICT)
+			.translationKey(key("verdict"))
+			.weight(1)
+			.maxLevel(5)
+			.cost(0, 0, 0, 0)
+			.anvilCost(4)
+			.slots("mainhand")
+			.supportedItems("#minecraft:swords")
+			.acquisition(TREASURE)
+			.category(EnchantmentCategory.WEAPON)
+			.submit();
+	}
+
+	private static void wildfire() {
+		MerlinApi.enchantments()
+			.register(WILDFIRE)
+			.translationKey(key("wildfire"))
+			.weight(1)
+			.maxLevel(1)
+			.cost(0, 0, 0, 0)
+			.anvilCost(2)
+			.slots("feet")
+			.supportedItems(armorItems("#minecraft:enchantable/foot_armor"))
+			.exclusiveSet(ExclusiveSets.BOOTS.deepCopy())
+			.acquisition(TRADE_LOOT)
+			.category(EnchantmentCategory.ARMOR_FEET)
 			.submit();
 	}
 

@@ -31,12 +31,29 @@
     "HideSkinPowderSnowMixin",
     "HideSkinFreezeMixin",
     "EnchantmentVanillaTweakMixin",
+    "ShieldThornsMixin",
+    "MixinItemEntityPickup",
+    "MixinVillagerReputation",
+    "MixinVillagerHurtBy",
+    "MixinServerLevelLightning",
+    "MixinLivingEntityDeath",
+    "MixinServerPlayerDeath",
+    "MixinMobIntimidation",
+    "MixinIronGolemAttack",
+    "MixinDefendVillageTargetGoal",
+    "MixinFireBlock",
+    "MixinItemStackEnchantmentDescriptions",
+    "MixinArrowfallProjectileHit",
+    "MixinScavengerDrop",
+    "MixinScavengerAddEntity",
+    "MixinArrowAdvancement",
     "HuntingArrowMixin"
   ],
   "client": [
     "InvisibleAirFirstPersonMixin",
     "InvisibleAirArmPoseMixin",
-    "InvisibleAirItemInHandMixin"
+    "InvisibleAirItemInHandMixin",
+    "MixinShouldEntityAppearGlowing"
   ],
   "injectors": {
     "defaultRequire": 1

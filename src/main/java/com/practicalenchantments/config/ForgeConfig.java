@@ -16,6 +16,11 @@ import org.slf4j.LoggerFactory;
 public final class ForgeConfig {
 	private static final Logger LOGGER = LoggerFactory.getLogger("practical_enchantments");
 	private static final Map<String, ForgeConfigSpec.ConfigValue<?>> VALUES = new LinkedHashMap<>();
+	/** 2.0 改名的旧键 -> 新键。只在旧配置文件里存在旧键、且新键仍是默认值时才回填一次。 */
+	private static final Map<String, String> LEGACY_KEYS = Map.of(
+			"armor.flight.airborne_durability_base", "armor.chinese.airborne_durability_base",
+			"armor.flight.damage_step", "armor.chinese.damage_step");
+	private static final Map<String, String> LEGACY_RAW = new LinkedHashMap<>();
 	public static final ForgeConfigSpec SPEC;
 
 	static {
@@ -55,6 +60,12 @@ public final class ForgeConfig {
 	public static void preload() {
 		Map<String, String> raw = new LinkedHashMap<>();
 		readToml(Path.of("config", "practical_enchantments-server.toml"), raw);
+		for (String legacy : LEGACY_KEYS.values()) {
+			String value = raw.get(legacy);
+			if (value != null) {
+				LEGACY_RAW.put(legacy, value);
+			}
+		}
 		Tunables.applyAll(raw::get);
 	}
 
@@ -63,10 +74,38 @@ public final class ForgeConfig {
 			Tunables.applyAll(key -> null);
 			return;
 		}
-		Tunables.applyAll(key -> {
-			ForgeConfigSpec.ConfigValue<?> value = VALUES.get(key);
-			return value == null ? null : String.valueOf(value.get());
-		});
+		Tunables.applyAll(ForgeConfig::specValue);
+		if (migrateLegacyKeys()) {
+			Tunables.applyAll(ForgeConfig::specValue);
+		}
+	}
+
+	private static String specValue(String key) {
+		ForgeConfigSpec.ConfigValue<?> value = VALUES.get(key);
+		return value == null ? null : String.valueOf(value.get());
+	}
+
+	/** 把旧键的值搬进新键；新键一旦存在（或被写过）就再也不会覆盖，重复执行无副作用。 */
+	private static boolean migrateLegacyKeys() {
+		boolean changed = false;
+		for (Map.Entry<String, String> entry : LEGACY_KEYS.entrySet()) {
+			String legacyValue = LEGACY_RAW.get(entry.getValue());
+			ConfigOption option = ConfigSchema.get(entry.getKey());
+			ForgeConfigSpec.ConfigValue<?> value = VALUES.get(entry.getKey());
+			if (legacyValue == null || option == null || value == null) {
+				continue;
+			}
+			if (!option.defaultValue().equals(String.valueOf(value.get()))) {
+				continue;
+			}
+			setTyped(value, option, legacyValue);
+			changed = true;
+		}
+		if (changed) {
+			SPEC.save();
+			LOGGER.info("[PracticalEnchantments] 已将旧配置键 {} 迁移到 {}", LEGACY_KEYS.values(), LEGACY_KEYS.keySet());
+		}
+		return changed;
 	}
 
 	/** 界面保存：逐项写回 SPEC 后落盘并刷新运行时快照。 */

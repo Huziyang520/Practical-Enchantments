@@ -3,8 +3,8 @@
 package com.practicalenchantments.mixin;
 
 import com.huziyang520.merlinlib.mixin.AbstractArrowAccessor;
-import com.practicalenchantments.enchantment.DeathSaveSupport;
 import com.practicalenchantments.enchantment.TridentPullSupport;
+import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -41,7 +41,7 @@ public abstract class TridentSmashMixin {
 		}
 
 		ItemStack weapon = ((AbstractArrowAccessor) trident).merlinlib$getPickupItem();
-		int smashLevel = DeathSaveSupport.getLevel(weapon, "smashing");
+		int smashLevel = EnchantmentLevels.of(weapon, "smashing");
 		if (smashLevel <= 0) {
 			return;
 		}
@@ -67,8 +67,8 @@ public abstract class TridentSmashMixin {
 		state.spawnAfterBreak(level, pos, virtualPickaxe, true);
 		level.destroyBlock(pos, false);
 
-		if (DeathSaveSupport.getLevelFull(weapon, "minecraft:loyalty") > 0
-			&& DeathSaveSupport.getLevel(weapon, "penetration") > 0
+		if (EnchantmentLevels.ofFull(weapon, "minecraft:loyalty") > 0
+			&& EnchantmentLevels.of(weapon, "penetration") > 0
 			&& owner instanceof net.minecraft.world.entity.player.Player player) {
 			TridentPullSupport.startItemPull(player.getUUID());
 		}

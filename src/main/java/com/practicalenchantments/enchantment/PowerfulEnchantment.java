@@ -8,6 +8,7 @@ import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.content.BleedContent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -29,6 +30,9 @@ public final class PowerfulEnchantment {
 			return;
 		}
 		int level = ctx.level();
+		if (event.attacker() instanceof net.minecraft.server.level.ServerPlayer player) {
+			PeAdvancementTriggers.powerfulCrossbowHit(player);
+		}
 		push(event, target, level);
 		target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Tunables.secondsToTicks(Tunables.powerfulSlowSecondsBase()
  					+ Tunables.powerfulSlowSecondsPerLevel() * level), level - 1, false, true));

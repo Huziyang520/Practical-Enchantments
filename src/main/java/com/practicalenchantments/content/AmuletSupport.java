@@ -3,6 +3,7 @@
 package com.practicalenchantments.content;
 
 import com.practicalenchantments.config.Tunables;
+import com.practicalenchantments.support.EnchantmentLevels;
 import com.huziyang520.merlinlib.platform.Services;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -60,13 +61,29 @@ public final class AmuletSupport {
 		return best[0];
 	}
 
-	public static int wornLevel(Player player, Enchantment enchantment) {
-		int best = amuletLevel(player, enchantment);
+	public static int wornLevel(LivingEntity entity, Enchantment enchantment) {
+		int best = amuletLevel(entity, enchantment);
 		for (EquipmentSlot slot : WORN_SLOTS) {
-			best = Math.max(best, EnchantmentHelper.getEnchantments(player.getItemBySlot(slot))
+			best = Math.max(best, EnchantmentHelper.getEnchantments(entity.getItemBySlot(slot))
 					.getOrDefault(enchantment, 0));
 		}
 		return best;
+	}
+
+	/** 按附魔 id 查等级：数据包重载后附魔实例可能换了一份，不能只按实例比。 */
+	public static int wornLevel(LivingEntity entity, String fullId) {
+		int best = 0;
+		for (EquipmentSlot slot : WORN_SLOTS) {
+			best = Math.max(best, EnchantmentLevels.ofFull(entity.getItemBySlot(slot), fullId));
+		}
+		int[] amulet = {0};
+		curiosScan(entity, stack -> {
+			if (isAmulet(stack)) {
+				amulet[0] = Math.max(amulet[0], EnchantmentLevels.ofFull(stack, fullId));
+			}
+			return false;
+		});
+		return Math.max(best, amulet[0]);
 	}
 
 	public static float penaltyFactor(ItemStack stack) {

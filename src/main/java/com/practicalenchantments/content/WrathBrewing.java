@@ -1,4 +1,4 @@
-// 癫狂药水的酿造：1.20.1 没有数据包酿造，走 Forge 的酿造注册表。
+// 药水的酿造：1.20.1 没有数据包酿造，走 Forge 的酿造注册表。
 
 package com.practicalenchantments.content;
 
@@ -16,19 +16,48 @@ public final class WrathBrewing {
 	}
 
 	public static void register() {
-		Potion wrath = ForgeRegistries.POTIONS.getValue(WrathContent.POTION_ID);
-		Potion longWrath = ForgeRegistries.POTIONS.getValue(WrathContent.LONG_POTION_ID);
-		if (wrath == null || longWrath == null) {
-			return;
+		Potion wrath = potion(WrathContent.POTION_ID);
+		Potion longWrath = potion(WrathContent.LONG_POTION_ID);
+		if (wrath != null && longWrath != null) {
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(Potions.AWKWARD)),
+					Ingredient.of(Items.MAGMA_BLOCK),
+					potion(wrath));
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(wrath)),
+					Ingredient.of(Items.REDSTONE),
+					potion(longWrath));
 		}
-		BrewingRecipeRegistry.addRecipe(
-				Ingredient.of(potion(Potions.AWKWARD)),
-				Ingredient.of(Items.MAGMA_BLOCK),
-				potion(wrath));
-		BrewingRecipeRegistry.addRecipe(
-				Ingredient.of(potion(wrath)),
-				Ingredient.of(Items.REDSTONE),
-				potion(longWrath));
+
+		Potion dizziness = potion(PeEffects.DIZZINESS_POTION);
+		Potion longDizziness = potion(PeEffects.LONG_DIZZINESS_POTION);
+		if (dizziness != null && longDizziness != null) {
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(Potions.AWKWARD)),
+					Ingredient.of(Items.WARPED_FUNGUS),
+					potion(dizziness));
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(dizziness)),
+					Ingredient.of(Items.REDSTONE),
+					potion(longDizziness));
+		}
+
+		Potion panic = potion(PeEffects.PANIC_POTION);
+		Potion longPanic = potion(PeEffects.LONG_PANIC_POTION);
+		if (panic != null && longPanic != null) {
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(Potions.AWKWARD)),
+					Ingredient.of(Items.CRIMSON_FUNGUS),
+					potion(panic));
+			BrewingRecipeRegistry.addRecipe(
+					Ingredient.of(potion(panic)),
+					Ingredient.of(Items.REDSTONE),
+					potion(longPanic));
+		}
+	}
+
+	private static Potion potion(net.minecraft.resources.ResourceLocation id) {
+		return ForgeRegistries.POTIONS.getValue(id);
 	}
 
 	private static ItemStack potion(Potion potion) {

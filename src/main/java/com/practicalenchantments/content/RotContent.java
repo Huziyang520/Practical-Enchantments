@@ -2,11 +2,11 @@
 
 package com.practicalenchantments.content;
 
+import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
 import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.effect.LayeredEffect;
 import com.huziyang520.merlinlib.effect.MerlinMobEffect;
-import com.practicalenchantments.support.ImmunityReset;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -56,6 +57,11 @@ public final class RotContent {
 	}
 
 	public static void add(LivingEntity target, int count) {
+		add(target, count, null);
+	}
+
+	/** applier 不为空时累计它的施加层数，用于「百毒不侵」进度。 */
+	public static void add(LivingEntity target, int count, @org.jetbrains.annotations.Nullable ServerPlayer applier) {
 		if (effect == null || target == null || count <= 0 || target.level().isClientSide()) {
 			return;
 		}
@@ -63,6 +69,9 @@ public final class RotContent {
 		for (int i = 0; i < count; i++) {
 			LAYERS.push(target);
 			LAYERS.syncDisplay(target, holder);
+		}
+		if (applier != null) {
+			PeAdvancementTriggers.rotApplied(applier, count);
 		}
 	}
 
@@ -77,6 +86,10 @@ public final class RotContent {
 		if (layers <= 0) {
 			scheduleDisplay(level, entity, holder);
 			return false;
+		}
+		// 指令施加的满层只出现在这一 tick，必须在衰减前判一次
+		if (entity instanceof ServerPlayer player) {
+			PeAdvancementTriggers.rotHeld(player, layers);
 		}
 		if (entity.tickCount % Tunables.rotDamageIntervalTicks() == 0) {
 			// 每层各自结算：各自的伤害、各自的护甲磨损，磨损量再按当前层数叠加一次
@@ -151,7 +164,7 @@ public final class RotContent {
 		if (amount <= 0.0F || entity.isDeadOrDying()) {
 			return;
 		}
-		ImmunityReset.zero(entity);
+		MerlinApi.combat().clearInvulnerability(entity);
 		entity.hurt(source(level), amount);
 	}
 
