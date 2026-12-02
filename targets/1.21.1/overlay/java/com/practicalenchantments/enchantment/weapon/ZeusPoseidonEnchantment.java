@@ -18,8 +18,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Items;
@@ -30,7 +30,6 @@ public final class ZeusPoseidonEnchantment {
 	private static final int TICKS_PER_SECOND = 20;
 	private static final String STORM_COOLDOWN = "zeus_poseidon_storm";
 	private static final Map<UUID, Deque<Long>> RECENT_STRIKES = new ConcurrentHashMap<>();
-	private static final Map<UUID, Long> STORM_READY_AT = new ConcurrentHashMap<>();
 
 	private ZeusPoseidonEnchantment() {
 	}
@@ -73,12 +72,13 @@ public final class ZeusPoseidonEnchantment {
 			if (strikes.size() < Tunables.zeusStormStrikes()) {
 				return;
 			}
-			if (STORM_READY_AT.getOrDefault(attacker.getUUID(), 0L) > now) {
+			if (!MerlinApi.cooldowns().ready(attacker, STORM_COOLDOWN, cooldownTicks)) {
 				return;
 			}
 			strikes.clear();
-			STORM_READY_AT.put(attacker.getUUID(), now + cooldownTicks);
-			event.level().setWeatherParameters(0,
+			MerlinApi.cooldowns().trigger(attacker, STORM_COOLDOWN, cooldownTicks);
+			// 1.21.1 的天气接口在 ServerLevel 上，MinecraftServer 没有。
+			((net.minecraft.server.level.ServerLevel) event.level()).setWeatherParameters(0,
 					Tunables.zeusStormDurationSeconds() * TICKS_PER_SECOND, true, true);
 		}
 	}

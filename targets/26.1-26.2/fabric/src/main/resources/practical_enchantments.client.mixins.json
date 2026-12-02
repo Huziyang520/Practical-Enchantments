@@ -8,7 +8,8 @@
     "InvisibleAirFirstPersonMixin",
     "InvisibleAirItemInHandMixin",
     "InvisibleAirPlayerItemInHandMixin",
-    "InvisibleAirArmPoseMixin"
+    "InvisibleAirArmPoseMixin",
+    "DizzinessInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1

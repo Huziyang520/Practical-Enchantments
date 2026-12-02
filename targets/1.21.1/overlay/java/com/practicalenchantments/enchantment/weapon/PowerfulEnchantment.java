@@ -8,6 +8,7 @@ import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.content.BleedContent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -34,10 +35,14 @@ public final class PowerfulEnchantment {
 		if (target == null) {
 			return;
 		}
+		if (event.attacker() instanceof net.minecraft.server.level.ServerPlayer player) {
+			PeAdvancementTriggers.powerfulCrossbowHit(player);
+		}
 		int level = ctx.level();
 		push(event, target, level);
-		target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Tunables.secondsToTicks(Tunables.powerfulSlowSecondsBase()
- 					+ Tunables.powerfulSlowSecondsPerLevel() * level), level - 1, false, true));
+		target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+			Tunables.secondsToTicks(Tunables.powerfulSlowSecondsBase() + Tunables.powerfulSlowSecondsPerLevel() * level),
+			level - 1, false, true));
 		BleedContent.add(target, (level + 1) / Tunables.powerfulBleedLayersDivisor());
 	}
 
@@ -53,6 +58,7 @@ public final class PowerfulEnchantment {
 			dx /= length;
 			dz /= length;
 		}
-		MerlinApi.combat().knockback(target, Tunables.powerfulKnockbackBase() + Tunables.powerfulKnockbackPerLevel() * level, dx, dz);
+		MerlinApi.combat().knockback(target,
+			Tunables.powerfulKnockbackBase() + Tunables.powerfulKnockbackPerLevel() * level, dx, dz);
 	}
 }

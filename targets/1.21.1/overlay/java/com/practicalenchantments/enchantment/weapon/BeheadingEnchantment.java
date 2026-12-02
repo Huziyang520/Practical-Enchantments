@@ -7,6 +7,8 @@ import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.enchantment.support.HeadDrops;
+import com.practicalenchantments.enchantment.support.KillMarks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,15 +18,13 @@ import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class BeheadingEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":beheading";
-	
+
 	private BeheadingEnchantment() {
 	}
 
@@ -38,14 +38,17 @@ public final class BeheadingEnchantment {
 			return;
 		}
 		LivingEntity victim = event.victim();
-		Item head = headFor(victim);
+		if (KillMarks.isVerdictClaimed(victim) || KillMarks.isVerdictPending(victim)) {
+			return;
+		}
+		Item head = HeadDrops.headFor(victim);
 		if (head == null) {
 			return;
 		}
 		float base = victim instanceof WitherSkeleton ? (float) Tunables.beheadingWitherSkeletonBase() : 0.0F;
 		float chance = base + (float) Tunables.beheadingChancePerLevel() * ctx.level();
 		if (event.killer().getRandom().nextFloat() < chance) {
-			Block.popResource(event.level(), victim.blockPosition(), new ItemStack(head));
+			HeadDrops.drop(event.level(), victim, (ServerPlayer) event.killer());
 		}
 	}
 

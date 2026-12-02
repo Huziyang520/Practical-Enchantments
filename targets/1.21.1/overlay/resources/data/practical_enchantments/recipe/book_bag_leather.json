@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "tag": "practical_enchantments:book_bag_core"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "LCL",
+    "LSL"
+  ],
+  "result": {
+    "id": "practical_enchantments:book_bag_leather"
+  }
+}

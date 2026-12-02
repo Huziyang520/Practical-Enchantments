@@ -51,7 +51,7 @@ public final class FlawedObsidianBlock extends Block {
 
 	@Override
 	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-		return new ItemStack(PeContent.FLAWED_OBSIDIAN_ITEM.get());
+		return new ItemStack(PeContent.item(PeContent.FLAWED_OBSIDIAN));
 	}
 	@Override
 	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool) {

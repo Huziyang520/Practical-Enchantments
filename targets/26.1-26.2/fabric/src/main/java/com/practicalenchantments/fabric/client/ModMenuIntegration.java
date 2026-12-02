@@ -1,4 +1,4 @@
-// Mod Menu 集成：配置按钮走 Forge Config API Port 的界面。
+// Mod Menu 集成：给本模组在模组列表上加一个配置按钮，走 Forge Config API Port 的界面。
 
 package com.practicalenchantments.fabric.client;
 

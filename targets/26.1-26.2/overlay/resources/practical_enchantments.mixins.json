@@ -29,7 +29,27 @@
     "CrossbowRepeatingMixin",
     "HideSkinPowderSnowMixin",
     "HideSkinFreezeMixin",
-    "EnchantmentVanillaTweakMixin"
+    "EnchantmentVanillaTweakMixin",
+    "ThornsShieldSlotMixin",
+    "ShieldThornsMixin",
+    "MixinItemEntityPickup",
+    "MixinVillagerReputation",
+    "MixinVillagerHurtBy",
+    "MixinServerLevelLightning",
+    "MixinLivingEntityDeath",
+    "MixinServerPlayerDeath",
+    "MixinMobIntimidation",
+    "MixinIronGolemAttack",
+    "MixinDefendVillageTargetGoal",
+    "MixinFireBlock",
+    "MixinItemStackEnchantmentDescriptions",
+    "MixinArrowfallProjectileHit",
+    "MixinScavengerDrop",
+    "MixinScavengerAddEntity",
+    "MixinArrowAdvancement"
+  ],
+  "client": [
+    "MixinShouldEntityAppearGlowing"
   ],
   "injectors": {
     "defaultRequire": 1

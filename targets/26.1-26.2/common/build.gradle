@@ -12,10 +12,10 @@ neoForge {
 	}
 }
 
+// 只列「26.1.2 API 写法必须不同」的文件：能直接编译的一律走 shared，避免行为漂移。
 def overlaidJava = [
-		'com/practicalenchantments/enchantment/support/DeathSaveSupport.java',
 		'com/practicalenchantments/enchantment/support/TridentPullSupport.java',
-		'com/practicalenchantments/enchantment/weapon/PenetrationEnchantment.java',
+		'com/practicalenchantments/enchantment/weapon/IncinerateEnchantment.java',
 		'com/practicalenchantments/mixin/CubeMobSplitMixin.java',
 		'com/practicalenchantments/client/EvolutionTableRenderer.java',
 		'com/practicalenchantments/content/BookBagStorage.java',

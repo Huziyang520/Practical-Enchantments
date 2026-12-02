@@ -3,16 +3,18 @@
 package com.practicalenchantments.enchantment.weapon;
 
 import com.practicalenchantments.config.Tunables;
+import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
-import com.practicalenchantments.enchantment.support.DeathSaveSupport;
-import com.practicalenchantments.enchantment.support.TridentPullSupport;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.advancement.PeAdvancementTriggers;
+import com.practicalenchantments.enchantment.support.TridentPullSupport;
+import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class PenetrationEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":penetration";
@@ -30,12 +32,15 @@ public final class PenetrationEnchantment {
 			return;
 		}
 		float extra = (float) (Tunables.penetrationDamageBase() + Tunables.penetrationDamagePerLevel() * (ctx.level() - 1));
-		event.target().invulnerableTime = 0;
-		event.target().hurt(
-			event.attacker().damageSources().mobAttack(event.attacker()), extra);
+		MerlinApi.combat().clearInvulnerability(event.target());
+		event.target().hurt(event.attacker().damageSources().mobAttack(event.attacker()), extra);
 
-		if (DeathSaveSupport.getLevelFull(event.weapon(), "minecraft:loyalty") > 0) {
+		if (Tunables.penetrationPullRequiresLoyalty()
+				&& EnchantmentLevels.ofFull(event.weapon(), "minecraft:loyalty") > 0) {
 			TridentPullSupport.captureMob(event.attacker().getUUID(), event.target());
+			if (event.attacker() instanceof net.minecraft.server.level.ServerPlayer player) {
+				PeAdvancementTriggers.tridentPull(player);
+			}
 		}
 	}
 }

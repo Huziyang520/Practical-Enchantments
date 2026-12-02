@@ -19,7 +19,7 @@ public final class InvisibleAirEnchantment {
 	public static boolean hasInMainHand(Player player) {
 		for (var entry : player.getMainHandItem().getEnchantments().entrySet()) {
 			var key = entry.getKey().unwrapKey();
-			if (key.isPresent() && key.get().location().toString().equals(ID) && entry.getIntValue() > 0) {
+			if (key.isPresent() && key.get().location().toString().equals(ID) && entry.getValue() > 0) {
 				return true;
 			}
 		}

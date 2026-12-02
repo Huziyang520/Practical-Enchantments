@@ -4,28 +4,28 @@ package com.practicalenchantments.enchantment.support;
 
 import com.huziyang520.merlinlib.api.AiHook;
 import com.huziyang520.merlinlib.api.MerlinApi;
-import com.practicalenchantments.content.AmuletSupport;
 import com.practicalenchantments.PracticalEnchantments;
-import net.minecraft.core.component.DataComponents;
+import com.practicalenchantments.content.AmuletSupport;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.world.entity.animal.Cat;
-import net.minecraft.world.entity.animal.Ocelot;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.AbstractSkeleton;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Phantom;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.monster.AbstractSkeleton;
 import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
 
 public final class AiRules {
 	private static boolean hidesFrom(ItemStack head, Mob mob) {
