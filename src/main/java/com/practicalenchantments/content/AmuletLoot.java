@@ -23,6 +23,18 @@ public final class AmuletLoot {
 			LootTables.BASTION_TREASURE,
 			LootTables.END_CITY_TREASURE,
 			LootTables.ANCIENT_CITY);
+	// 护身符挂在胸甲/头盔等护甲标签上，能承载的只有下列附魔；战利品里的护身符各带其中一个。
+	private static final List<String> AMULET_ENCHANTMENTS = List.of(
+			"practical_enchantments:aerial_haste",
+			"practical_enchantments:bright",
+			"practical_enchantments:cat_attraction",
+			"practical_enchantments:cat_charm",
+			"practical_enchantments:demonic_pact",
+			"practical_enchantments:eye_of_judgment",
+			"practical_enchantments:flight",
+			"practical_enchantments:hide_skin",
+			"practical_enchantments:intimidation",
+			"practical_enchantments:mutual_destruction");
 	private static boolean registered;
 
 	private AmuletLoot() {
@@ -42,8 +54,10 @@ public final class AmuletLoot {
 	private static void inject(ResourceLocation amulet, List<String> tables, float chance) {
 		MerlinApi.loot().register(LootInjectionBuilder.create()
 				.toTables(tables.toArray(new String[0]))
-				.asPlainItem(PeContent.item(amulet))
-				.chance(chance)
+				.asItem(PeContent.item(amulet))
+				.withEnchantments(AMULET_ENCHANTMENTS.toArray(new String[0]))
+				// 一条附魔一个条目，按条目数摊薄，护身符的整体出现率与不带附魔时持平。
+				.chance(chance / AMULET_ENCHANTMENTS.size())
 				.weight(1)
 				.quality(1));
 	}
