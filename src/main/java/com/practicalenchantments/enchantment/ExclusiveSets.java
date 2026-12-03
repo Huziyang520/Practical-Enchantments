@@ -27,7 +27,9 @@ public final class ExclusiveSets {
 
 	public static final JsonArray DEATH_SAVE = array(
 		"practical_enchantments:demonic_pact",
-		"practical_enchantments:mutual_destruction");
+		"practical_enchantments:mutual_destruction",
+		// 可选外部附魔：未安装时这个 id 不存在，互斥集里留着也不影响
+		"co_create_enchantments:undying_drop");
 
 	public static final JsonArray LOOTING = array(
 		"practical_enchantments:incinerate",
@@ -54,7 +56,10 @@ public final class ExclusiveSets {
 
 	public static final JsonArray BOOTS = array(
 		"minecraft:depth_strider",
-		"minecraft:frost_walker");
+		"minecraft:frost_walker",
+		"minecraft:soul_speed",
+		"minecraft:swift_sneak",
+		"practical_enchantments:wildfire");
 
 	private ExclusiveSets() {
 	}

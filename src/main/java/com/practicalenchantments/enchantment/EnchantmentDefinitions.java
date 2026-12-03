@@ -19,6 +19,8 @@ public final class EnchantmentDefinitions {
 	private static final Acquisition TRADE_LOOT = new Acquisition(false, true, false, true, false, false);
 	private static final Acquisition TREASURE = new Acquisition(false, false, false, false, true, false);
 	private static final Acquisition TRADE_CURSE = new Acquisition(false, true, false, false, false, true);
+	// 基准的 lightning_rod：同时在 treasure / curse / tradeable 三个标签里
+	private static final Acquisition TRADE_TREASURE_CURSE = new Acquisition(false, true, false, false, true, true);
 
 	private static final JsonArray BOW_AND_CROSSBOW = JsonParser.parseString(
 		"[\"minecraft:bow\",\"minecraft:crossbow\"]").getAsJsonArray();
@@ -404,7 +406,8 @@ public final class EnchantmentDefinitions {
 			.cost(1, 0, 21, 0)
 			.anvilCost(1)
 			.slots("armor")
-			.supportedItems("#minecraft:enchantable/armor")
+			// 基准的 #practical_enchantments:enchantable/armor 同时含护甲与护身符；1.20.1 的 armor 标签只认 ArmorItem，故把护身符并列写上
+			.supportedItems(armorItems("#minecraft:enchantable/armor"))
 			.acquisition(TRADE_ONLY)
 			.category(EnchantmentCategory.ARMOR)
 			.submit();
@@ -653,7 +656,7 @@ public final class EnchantmentDefinitions {
 			.anvilCost(4)
 			.slots("head", "chest", "legs", "feet")
 			.supportedItems(LIGHTNING_ROD_SUPPORTED)
-			.acquisition(TRADE_CURSE)
+			.acquisition(TRADE_TREASURE_CURSE)
 			.category(EnchantmentCategory.ARMOR)
 			.submit();
 	}
