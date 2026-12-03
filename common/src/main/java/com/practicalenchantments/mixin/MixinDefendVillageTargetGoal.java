@@ -7,20 +7,20 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.DefendVillageTargetGoal;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(DefendVillageTargetGoal.class)
 public class MixinDefendVillageTargetGoal {
-	@Shadow
-	private LivingEntity potentialTarget;
-
 	@Inject(method = "canUse", at = @At("RETURN"), cancellable = true)
 	private void pe$skipIntimidatingPlayer(CallbackInfoReturnable<Boolean> info) {
-		if (info.getReturnValueZ() && this.potentialTarget instanceof ServerPlayer player
-				&& IntimidationEnchantment.protects(player)) {
+		if (!info.getReturnValueZ()) {
+			return;
+		}
+		LivingEntity potentialTarget = ((DefendVillageTargetGoalAccessor) (Object) this)
+				.practicalEnchantments$potentialTarget();
+		if (potentialTarget instanceof ServerPlayer player && IntimidationEnchantment.protects(player)) {
 			info.setReturnValue(false);
 		}
 	}
