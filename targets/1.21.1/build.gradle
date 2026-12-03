@@ -257,6 +257,10 @@ tasks.named('processResources', ProcessResources).configure {
 }
 
 tasks.named('jar', Jar).configure {
+	// 单模块构建不是主工程的子工程，rootProject.file('LICENSE') 指不到，直接指回主工程那份。
+	from('../../LICENSE') {
+		rename { "${it}_${mod_name}" }
+	}
 	manifest {
 		attributes([
 				'Specification-Title'     : mod_name,
