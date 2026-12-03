@@ -47,7 +47,8 @@
     "MixinArrowfallProjectileHit",
     "MixinScavengerDrop",
     "MixinScavengerAddEntity",
-    "MixinArrowAdvancement"
+    "MixinArrowAdvancement",
+    "PotionDurationScaleMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"
