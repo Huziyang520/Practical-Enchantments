@@ -9,7 +9,7 @@
     "description": {
       "translate": "advancements.practical_enchantments.root.description"
     },
-    "background": "practical_enchantments:gui/advancements/backgrounds/bookshelf",
+    "background": "practical_enchantments:textures/gui/advancements/backgrounds/bookshelf.png",
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false,
