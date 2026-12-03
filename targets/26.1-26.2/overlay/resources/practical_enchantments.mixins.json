@@ -41,6 +41,7 @@
     "MixinMobIntimidation",
     "MixinIronGolemAttack",
     "MixinDefendVillageTargetGoal",
+    "DefendVillageTargetGoalAccessor",
     "MixinFireBlock",
     "MixinItemStackEnchantmentDescriptions",
     "MixinArrowfallProjectileHit",
