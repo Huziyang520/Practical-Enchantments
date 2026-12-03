@@ -33,8 +33,10 @@ tasks.register('sharedJava', Sync) {
 }
 
 tasks.register('sharedResources', Sync) {
-	from('../../../common/src/main/resources') { exclude 'practical_enchantments.mixins.json' }
+	// overlay 先写入，同名资源由它决定（EXCLUDE 会跳过后续重复）
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from('../overlay/resources')
+	from('../../../common/src/main/resources') { exclude 'practical_enchantments.mixins.json' }
 	into sharedResources
 }
 
