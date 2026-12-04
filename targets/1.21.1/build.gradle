@@ -184,7 +184,7 @@ tasks.register('sharedResources', Sync) {
 		// mixin 配置由 overlay 提供（compatibilityLevel 与登记表按线不同）
 		exclude 'practical_enchantments.mixins.json'
 
-		// 1.21.1 不读 assets/<ns>/items/（1.21.4 才引入）；invisible_air 那条两侧一致，保留
+		// 1.21.1 不读 assets/<ns>/items/（1.21.4 才引入），物品模型走 models/item/，故整目录排除
 		exclude 'assets/practical_enchantments/items/diamond_amulet.json'
 		exclude 'assets/practical_enchantments/items/golden_amulet.json'
 		exclude 'assets/practical_enchantments/items/iron_amulet.json'
