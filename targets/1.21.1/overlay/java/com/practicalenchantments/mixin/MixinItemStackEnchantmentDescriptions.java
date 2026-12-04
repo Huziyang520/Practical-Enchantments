@@ -3,6 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.PracticalEnchantments;
+import com.huziyang520.merlinlib.platform.Services;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
@@ -24,10 +25,16 @@ public class MixinItemStackEnchantmentDescriptions {
 			"wildfire", "benevolent_strike", "righteous_cleave", "intimidation", "lightning_rod",
 			"scavenger", "disarm");
 
+	// EnchantmentDescriptions 自己也读同一批 .desc 键，装了它时此处不能再补，否则整行重复。
+	private static final boolean EXTERNAL_DESCRIPTIONS = Services.PLATFORM.isModLoaded("enchdesc");
+
 	// 1.21.1 没有 TooltipDisplay/addDetailsToTooltip，改在 getTooltipLines 返回后追加。
 	@Inject(method = "getTooltipLines", at = @At("RETURN"))
 	private void pe$appendDescriptions(Item.TooltipContext context, Player player, TooltipFlag flag,
 			CallbackInfoReturnable<List<Component>> info) {
+		if (EXTERNAL_DESCRIPTIONS) {
+			return;
+		}
 		if (!flag.isAdvanced()) {
 			return;
 		}
