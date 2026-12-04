@@ -1,0 +1,235 @@
+// Practical Enchantments —— 1.20.1 编译目标（Forge 单端，FG6）。
+//
+// 源码来源：../../common（26.3 主线 common）经 Sync 到 build/shared，与 overlay/ 合并。
+// 只有与 common 逐字节相同的文件才从 common 取（清单见 overlay-lists.gradle）；其余版本差异全部落 overlay/。
+//
+// 工艺：ForgeGradle 6 + Gradle 8.11 + JDK 17。1.20.1 运行期是 SRG 名，mixin 需要 refmap，
+// 由 Mixin 注解处理器生成（FG6 自身不生成）。
+
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+apply from: 'overlay-lists.gradle'
+
+base {
+    archivesName = "${mod_id}-${version}-forge-${minecraft_version}"
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    archiveVersion = ''
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', ''
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // MerlinLib 1.20.1：先构建 MerlinLib/master/targets/1.20.1。
+    // FG6 只在打包阶段把 ML jar reobf 成 SRG，所以编译期直接吃 ML 的官方名 class 输出。
+    compileOnly files("../../../../MerlinLib/master/targets/1.20.1/build/classes/java/main")
+
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+
+    // 可选配置/联动前置：编译期取实例里那份 jar，运行期缺失不加载。
+    compileOnly files('libs/jupiter-2.3.7-1.20.1-forge.jar')
+    compileOnly files('libs/jei-1.20.1-forge-15.74.0.234.jar')
+    compileOnly files('libs/Jade-1.20.1-Forge-11.13.3.jar')
+}
+
+// ---------------------------------------------------------------------------
+// 共享源码：26.3 common（仅取逐字节相同文件）+ overlay
+// ---------------------------------------------------------------------------
+def sharedJava = layout.buildDirectory.dir('shared/java')
+def sharedResources = layout.buildDirectory.dir('shared/resources')
+
+tasks.register('sharedJava', Sync) {
+    from('../../common/src/main/java') { include sharedJavaFromCommon }
+    from('overlay/java')
+    into sharedJava
+}
+
+tasks.register('sharedResources', Sync) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from('overlay/resources')
+    from('../../common/src/main/resources') { include sharedResourcesFromCommon }
+    into sharedResources
+}
+
+tasks.named('compileJava') { dependsOn 'sharedJava' }
+tasks.named('processResources') { dependsOn 'sharedResources' }
+
+sourceSets {
+    main {
+        java {
+            setSrcDirs([])
+            srcDir sharedJava
+        }
+        resources {
+            setSrcDirs([])
+            srcDir sharedResources
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// refmap（同 MerlinLib 工程）
+// ---------------------------------------------------------------------------
+def srgToMcpFile = file("${project.buildDir}/createSrgToMcp/output.srg")
+def refmapTsrgFile = file("${project.buildDir}/tmp/mojmap-to-srg.tsrg")
+def refmapFile = file("${project.buildDir}/mixin-refmap/${mod_id}.refmap.json")
+
+tasks.register('convertSrgToTsrg') {
+    dependsOn 'createSrgToMcp'
+    def input = srgToMcpFile
+    def output = refmapTsrgFile
+    inputs.file(input)
+    outputs.file(output)
+
+    doLast {
+        def members = [:].withDefault { [] }
+        int classCount = 0
+        int memberCount = 0
+
+        input.eachLine('UTF-8') { line ->
+            if (line.startsWith('MD: ')) {
+                def parts = line.substring(4).split(' ')
+                if (parts.length >= 4) {
+                    int srgSlash = parts[0].lastIndexOf('/')
+                    int mojSlash = parts[2].lastIndexOf('/')
+                    if (srgSlash > 0 && mojSlash > 0) {
+                        def owner = parts[0].substring(0, srgSlash)
+                        def srgName = parts[0].substring(srgSlash + 1)
+                        def mojName = parts[2].substring(mojSlash + 1)
+                        if (srgName != mojName) {
+                            members[owner] << "\t${mojName} ${parts[1]} ${srgName}".toString()
+                            memberCount++
+                        }
+                    }
+                }
+            } else if (line.startsWith('FD: ')) {
+                def parts = line.substring(4).split(' ')
+                if (parts.length >= 2) {
+                    int srgSlash = parts[0].lastIndexOf('/')
+                    int mojSlash = parts[1].lastIndexOf('/')
+                    if (srgSlash > 0 && mojSlash > 0) {
+                        def owner = parts[0].substring(0, srgSlash)
+                        def srgName = parts[0].substring(srgSlash + 1)
+                        def mojName = parts[1].substring(mojSlash + 1)
+                        if (srgName != mojName) {
+                            members[owner] << "\t${mojName} ${srgName}".toString()
+                            memberCount++
+                        }
+                    }
+                }
+            }
+        }
+
+        output.parentFile.mkdirs()
+        output.withWriter('UTF-8') { writer ->
+            writer.writeLine('tsrg2 mojmap srg')
+            members.keySet().sort().each { owner ->
+                writer.writeLine("${owner} ${owner}")
+                members[owner].each { writer.writeLine(it) }
+                classCount++
+            }
+        }
+        logger.lifecycle("convertSrgToTsrg: ${classCount} class(es), ${memberCount} member(s) -> ${output}")
+    }
+}
+
+tasks.named('compileJava', JavaCompile).configure {
+    dependsOn 'convertSrgToTsrg'
+    options.annotationProcessorPath = configurations.annotationProcessor
+    options.compilerArgs += [
+            "-AoutRefMapFile=${refmapFile}",
+            "-AmappingTypes=tsrg",
+            "-AreobfTsrgFile=${refmapTsrgFile}",
+            "-AoutTsrgFile=${file("${project.buildDir}/tmp/refmap-out.tsrg")}",
+            "-AdefaultObfuscationEnv=searge",
+    ]
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    dependsOn tasks.named('compileJava')
+    from("${project.buildDir}/mixin-refmap")
+
+    var replaceProperties = [
+            minecraft_version         : minecraft_version,
+            minecraft_version_range   : minecraft_version_range,
+            forge_version             : forge_version,
+            forge_loader_version_range: forge_loader_version_range,
+            merlinlib_version         : merlinlib_version,
+            mod_id                    : mod_id,
+            mod_name                  : mod_name,
+            mod_author                : mod_author,
+            license                   : license,
+            credits                   : credits,
+            version                   : version,
+            description               : project.description,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    from('../../LICENSE') {
+        rename { "${it}_${mod_name}" }
+    }
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_author,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor' : mod_author,
+                'Built-On-Minecraft'    : minecraft_version,
+                'MixinConfigs'          : "${mod_id}.mixins.json",
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
