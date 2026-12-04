@@ -29,12 +29,28 @@ public class MixinItemStackEnchantmentDescriptions {
 			"scavenger", "disarm");
 
 	// EnchantmentDescriptions 自己也读同一批 .desc 键，装了它时此处不能再补，否则整行重复。
-	private static final boolean EXTERNAL_DESCRIPTIONS = Services.PLATFORM.isModLoaded("enchdesc");
+	// 判断必须懒执行：本 mixin 并入 ItemStack，其 <clinit> 在 Bootstrap 极早期运行，此时平台尚未就绪会 NPE。
+	private static volatile Boolean externalDescriptions;
+
+	private static boolean externalDescriptions() {
+		Boolean cached = externalDescriptions;
+		if (cached == null) {
+			boolean loaded = false;
+			try {
+				loaded = Services.PLATFORM.isModLoaded("enchdesc");
+			} catch (RuntimeException | LinkageError ignored) {
+				// 平台未就绪时按未安装处理；真正调用 tooltip 时早已就绪。
+			}
+			cached = loaded;
+			externalDescriptions = loaded;
+		}
+		return cached;
+	}
 
 	@Inject(method = "getTooltipLines", at = @At("RETURN"))
 	private void pe$appendDescriptions(Player player, TooltipFlag flag,
 									   CallbackInfoReturnable<List<Component>> cir) {
-		if (EXTERNAL_DESCRIPTIONS) {
+		if (externalDescriptions()) {
 			return;
 		}
 		List<Component> lines = cir.getReturnValue();
