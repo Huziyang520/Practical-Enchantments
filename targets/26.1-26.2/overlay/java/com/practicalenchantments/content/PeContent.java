@@ -146,8 +146,8 @@ public final class PeContent {
 		return EvolutionTableBlockEntity.TYPE;
 	}
 
-	// 该版本的 BlockEntityType 有两个 2 参构造器：(supplier, Set<Block>) 与 (supplier, Block...)；
-	// 必须按参数类型挑，按数量挑会拿到变长数组那个，运行期直接 ClassCastException。
+	// 26.1.2 的 BlockEntityType 只有 (supplier, Set<Block>) 这一个 2 参构造器，且它是 private；
+	// 26.3 已改为 public，故这里用反射按参数类型拿构造器（按数量拿会踩空）。
 	@SuppressWarnings("unchecked")
 	private static BlockEntityType<EvolutionTableBlockEntity> createBlockEntityType(java.util.Set<Block> blocks) {
 		try {
