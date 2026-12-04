@@ -63,7 +63,8 @@ public final class AetherSkySlayer {
 		if (target.onGround()) {
 			return;
 		}
-		event.damage().add(1.0F + ctx.level());
+		event.damage().add((float) (Tunables.skySlayerDamageBase()
+				+ Tunables.skySlayerDamagePerLevel() * ctx.level()));
 		if (ctx.level() >= 2) {
 			target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Tunables.secondsToTicks(Tunables.skySlayerSlowSeconds()), ctx.level() - 2));
 		}

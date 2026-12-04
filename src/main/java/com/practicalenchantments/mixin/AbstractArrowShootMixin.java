@@ -31,6 +31,8 @@ public abstract class AbstractArrowShootMixin {
 		if (weapon == null || weapon.isEmpty()) {
 			return;
 		}
+		// 命中时早已离开射击上下文，把武器记到这支箭上，落矢/拾荒才能在 onHit 里读到
+		ShotContext.bind(self, weapon);
 		double factor = SwiftArrowEnchantment.speedFactor(weapon);
 		boolean bow = weapon.getItem() instanceof BowItem;
 		if (bow && VanillaTweaks.quickChargeBow()) {

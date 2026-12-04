@@ -1,4 +1,4 @@
-// Practical Enchantments 的 22 个附魔定义（1.20.1）。
+// Practical Enchantments 的 42 个附魔定义（1.20.1）。
 
 package com.practicalenchantments.enchantment;
 
@@ -215,7 +215,7 @@ public final class EnchantmentDefinitions {
 			.weight(1)
 			.maxLevel(1)
 			.cost(0, 0, 0, 0)
-			.anvilCost(0)
+			.anvilCost(4)
 			.slots("chest")
 			.supportedItems(armorItems("#minecraft:enchantable/chest_armor"))
 			.acquisition(NEITHER)
@@ -585,6 +585,7 @@ public final class EnchantmentDefinitions {
 		MerlinApi.enchantments()
 			.register(ZEUS_POSEIDON)
 			.translationKey(key("zeus_poseidon"))
+			.fallback("宙斯与波塞冬")
 			.weight(1)
 			.maxLevel(1)
 			.cost(25, 0, 50, 0)
@@ -805,7 +806,7 @@ public final class EnchantmentDefinitions {
 			.cost(0, 0, 0, 0)
 			.anvilCost(2)
 			.slots("feet")
-			.supportedItems(armorItems("#minecraft:enchantable/foot_armor"))
+			.supportedItems("#minecraft:enchantable/foot_armor")
 			.exclusiveSet(ExclusiveSets.BOOTS.deepCopy())
 			.acquisition(TRADE_LOOT)
 			.category(EnchantmentCategory.ARMOR_FEET)

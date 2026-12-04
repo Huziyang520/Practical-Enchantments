@@ -55,7 +55,8 @@ public final class LumberjackEnchantment {
 					if (brokenCount >= Tunables.lumberjackMaxBlocks()) break;
 					BlockState neighborState = level.getBlockState(neighbor);
 
-					if (neighborState.is(BlockTags.LOGS) || neighborState.is(BlockTags.LEAVES)) {
+					if (neighborState.is(BlockTags.LOGS)
+							|| (Tunables.lumberjackBreakLeaves() && neighborState.is(BlockTags.LEAVES))) {
 						processed.add(neighbor);
 						queue.add(neighbor);
 						level.destroyBlock(neighbor, true, player);

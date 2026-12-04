@@ -18,8 +18,6 @@ public final class HeavyBlowEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":heavy_blow";
 	private static final Map<UUID, Boolean> LAST_HIT = new ConcurrentHashMap<>();
 	private static final Map<UUID, Integer> LAST_HIT_TICK = new ConcurrentHashMap<>();
-	private static final float HIT_FACTOR = 0.9F;
-	private static final float MISS_FACTOR = 1.6F;
 
 	private HeavyBlowEnchantment() {
 	}
@@ -45,7 +43,9 @@ public final class HeavyBlowEnchantment {
 
 	public static float cooldownFactor(Player player) {
 		Boolean hit = LAST_HIT.get(player.getUUID());
-		return Boolean.TRUE.equals(hit) ? HIT_FACTOR : MISS_FACTOR;
+		return Boolean.TRUE.equals(hit)
+				? (float) Tunables.heavyBlowHitCooldownFactor()
+				: (float) Tunables.heavyBlowMissCooldownFactor();
 	}
 
 	private static int levelOf(ItemStack stack) {

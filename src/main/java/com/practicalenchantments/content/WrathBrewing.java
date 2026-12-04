@@ -54,6 +54,21 @@ public final class WrathBrewing {
 					Ingredient.of(Items.REDSTONE),
 					potion(longPanic));
 		}
+
+		// 基准里「喷溅药水 + 红石 → 延时喷溅」是独立配方，原版容器转换只做 potion→splash→lingering，不覆盖这一条
+		addSplashLong(dizziness, longDizziness);
+		addSplashLong(panic, longPanic);
+		addSplashLong(wrath, longWrath);
+	}
+
+	private static void addSplashLong(Potion from, Potion to) {
+		if (from == null || to == null) {
+			return;
+		}
+		BrewingRecipeRegistry.addRecipe(
+				Ingredient.of(PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), from)),
+				Ingredient.of(Items.REDSTONE),
+				PotionUtils.setPotion(new ItemStack(Items.SPLASH_POTION), to));
 	}
 
 	private static Potion potion(net.minecraft.resources.ResourceLocation id) {
