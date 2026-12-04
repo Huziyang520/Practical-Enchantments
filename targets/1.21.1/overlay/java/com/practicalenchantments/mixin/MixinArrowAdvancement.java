@@ -4,7 +4,6 @@ package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public class MixinArrowAdvancement {
 	@Inject(method = "actuallyHurt", at = @At("RETURN"))
-	private void pe$arrowProgress(ServerLevel level, DamageSource source, float amount, CallbackInfo info) {
+	private void pe$arrowProgress(DamageSource source, float amount, CallbackInfo info) {
 		if (!(source.getDirectEntity() instanceof AbstractArrow arrow)
 				|| !(source.getEntity() instanceof ServerPlayer player)) {
 			return;
