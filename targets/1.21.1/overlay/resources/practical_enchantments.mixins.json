@@ -37,7 +37,7 @@
     "MixinServerLevelLightning",
     "MixinLivingEntityDeath",
     "MixinServerPlayerDeath",
-    "MixinMobIntimidation",
+    "MixinIntimidationCanAttack",
     "MixinIronGolemAttack",
     "MixinDefendVillageTargetGoal",
     "DefendVillageTargetGoalAccessor",

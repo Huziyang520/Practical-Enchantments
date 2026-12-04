@@ -4,7 +4,6 @@ package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.IronGolem;
@@ -16,8 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(IronGolem.class)
 public class MixinIronGolemAttack {
 	@Inject(method = "doHurtTarget", at = @At("HEAD"), cancellable = true)
-	private void pe$cancelAttackOnIntimidatingPlayer(ServerLevel level, Entity target,
-													 CallbackInfoReturnable<Boolean> info) {
+	private void pe$cancelAttackOnIntimidatingPlayer(Entity target, CallbackInfoReturnable<Boolean> info) {
 		if (!Tunables.intimidationPreventGolemAnger()) {
 			return;
 		}

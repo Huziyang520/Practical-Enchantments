@@ -137,7 +137,7 @@ def overlaidJava = [
 		'com/practicalenchantments/mixin/MixinArrowfallProjectileHit.java',
 		'com/practicalenchantments/mixin/MixinIronGolemAttack.java',
 		'com/practicalenchantments/mixin/MixinItemStackEnchantmentDescriptions.java',
-		'com/practicalenchantments/mixin/MixinMobIntimidation.java',
+		'com/practicalenchantments/mixin/MixinIntimidationCanAttack.java',
 		'com/practicalenchantments/mixin/MixinVillagerHurtBy.java',
 		'com/practicalenchantments/mixin/MixinVillagerReputation.java',
 		'com/practicalenchantments/mixin/PlayerGetDestroySpeedMixin.java',

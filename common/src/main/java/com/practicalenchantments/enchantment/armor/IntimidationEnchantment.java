@@ -13,6 +13,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -29,14 +30,15 @@ public final class IntimidationEnchantment {
 	}
 
 	public static boolean protects(LivingEntity entity) {
-		return HOLDER != null && entity instanceof ServerPlayer player
-				&& AmuletSupport.wornLevel(player, HOLDER) > 0;
+		return entity instanceof ServerPlayer player && AmuletSupport.wornLevel(player, ID) > 0;
 	}
 
 	private static void onAttack(BuiltInEvents.PostAttackEvent event, EnchantmentContext ctx) {
 		if (event.attacker() instanceof ServerPlayer player && event.target() instanceof IronGolem golem) {
+			// 只清 getTarget 压不住 TargetGoal 每 tick 写回；stopBeingAngry 连同 lastHurtByMob 与持久愤怒一起熄掉
 			if (Tunables.intimidationPreventGolemAnger() && ctx.level() > 0) {
-				golem.setTarget(null);
+				((NeutralMob) golem).stopBeingAngry();
+				golem.getNavigation().stop();
 			}
 			if (ctx.level() > 0) {
 				PeAdvancementTriggers.intimidateIronGolem(player);
