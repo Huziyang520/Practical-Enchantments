@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "practical_enchantments:book_bag_iron"
+    }
+  },
+  "pattern": [
+    " M ",
+    "MBM",
+    " M "
+  ],
+  "result": {
+    "item": "practical_enchantments:book_bag_gold"
+  }
+}
