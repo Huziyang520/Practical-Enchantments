@@ -21,6 +21,7 @@
     "HeavyBlowHitMixin",
     "InvisibleAirSpawnMixin",
     "AmuletPenaltyMixin",
+    "AmuletRepairCostMixin",
     "AmuletUpgradeKeepMixin",
     "BookBagCraftKeepMixin",
     "BookBagSmithingKeepMixin",
