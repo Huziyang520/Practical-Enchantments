@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.enchantment.IntimidationEnchantment;
+import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;

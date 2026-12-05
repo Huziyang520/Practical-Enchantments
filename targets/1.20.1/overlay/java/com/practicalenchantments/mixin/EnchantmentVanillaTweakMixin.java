@@ -4,7 +4,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.VanillaTweaks;
-import com.practicalenchantments.enchantment.HideSkinEnchantment;
+import com.practicalenchantments.enchantment.armor.HideSkinEnchantment;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;

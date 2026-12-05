@@ -4,6 +4,7 @@ ext.sharedJavaFromCommon = [
         'com/practicalenchantments/config/ConfigOption.java',
         'com/practicalenchantments/config/ConfigSchema.java',
         'com/practicalenchantments/config/VanillaTweaks.java',
+        'com/practicalenchantments/enchantment/armor/ObsidianWalkerLoot.java',
         'com/practicalenchantments/enchantment/support/WildfireTracker.java',
         'com/practicalenchantments/mixin/DefendVillageTargetGoalAccessor.java',
         'com/practicalenchantments/mixin/MixinFireBlock.java',

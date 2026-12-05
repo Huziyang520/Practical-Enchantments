@@ -4,7 +4,7 @@ package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.AmuletSupport;
-import com.practicalenchantments.enchantment.AerialHasteEnchantment;
+import com.practicalenchantments.enchantment.armor.AerialHasteEnchantment;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
