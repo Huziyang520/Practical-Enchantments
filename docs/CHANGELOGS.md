@@ -1,3 +1,15 @@
+### 2.0.0 (2026-12-05)
+
+- Requires MerlinLib 1.4.0 or newer.
+- Shipped for 1.20.1 (Forge), 1.21.1 (NeoForge), 26.1 - 26.2 (NeoForge, Fabric) and 26.3 (NeoForge, Fabric).
+- Thirteen new enchantments: Eye of Judgment, Verdict, Point Blank, Sniper, Arrowfall, Mutual Destruction, Wildfire, Benevolent Strike, Righteous Cleave, Intimidation, Lightning Rod, Scavenger and Disarm.
+- Two new effects, each with its own potion: Panic (dropped items cannot be picked up) and Dizziness (left and right, forward and back are swapped, and sprinting is disabled).
+- Flight: the previous "Chinese" enchantment now grants creative flight, and its in-game description says so.
+- Gentle Descent and Undying Drop are no longer part of this mod.
+- New advancements for the new enchantments and effects.
+- The 26.1 - 26.2 and 1.21.1 lines are brought up to the 26.3 baseline, with each version using its own brewing, advancement and loot formats.
+- Enchantment description lines are no longer duplicated when another enchantment-description mod is installed.
+
 ### 1.9.0 (2026-11-21)
 
 - Requires MerlinLib 1.3.1 or newer.
