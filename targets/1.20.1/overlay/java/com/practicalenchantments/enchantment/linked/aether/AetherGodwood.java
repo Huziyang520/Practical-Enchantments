@@ -11,7 +11,7 @@ import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.enchantment.ExclusiveSets;
-import com.practicalenchantments.enchantment.KillMarks;
+import com.practicalenchantments.enchantment.support.KillMarks;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.enchantment.IntimidationEnchantment;
+import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.village.ReputationEventType;

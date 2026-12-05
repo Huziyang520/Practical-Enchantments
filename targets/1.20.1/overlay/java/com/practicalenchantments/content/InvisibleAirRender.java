@@ -2,7 +2,7 @@
 
 package com.practicalenchantments.content;
 
-import com.practicalenchantments.enchantment.InvisibleAirEnchantment;
+import com.practicalenchantments.enchantment.weapon.InvisibleAirEnchantment;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

@@ -2,7 +2,7 @@
 
 package com.practicalenchantments.mixin;
 
-import com.practicalenchantments.enchantment.MutualDestructionEnchantment;
+import com.practicalenchantments.enchantment.armor.MutualDestructionEnchantment;
 import com.practicalenchantments.enchantment.support.CombatMarkTracker;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

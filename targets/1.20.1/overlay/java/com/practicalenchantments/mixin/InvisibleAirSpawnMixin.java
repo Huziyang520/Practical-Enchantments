@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.enchantment.InvisibleAirEnchantment;
+import com.practicalenchantments.enchantment.weapon.InvisibleAirEnchantment;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;

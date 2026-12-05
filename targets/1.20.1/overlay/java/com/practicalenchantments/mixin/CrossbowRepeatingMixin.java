@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.enchantment.RepeatingCrossbowEnchantment;
+import com.practicalenchantments.enchantment.weapon.RepeatingCrossbowEnchantment;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;

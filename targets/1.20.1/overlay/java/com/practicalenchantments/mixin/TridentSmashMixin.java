@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.huziyang520.merlinlib.mixin.AbstractArrowAccessor;
-import com.practicalenchantments.enchantment.TridentPullSupport;
+import com.practicalenchantments.enchantment.support.TridentPullSupport;
 import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

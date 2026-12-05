@@ -4,7 +4,7 @@ package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.config.VanillaTweaks;
-import com.practicalenchantments.enchantment.SwiftArrowEnchantment;
+import com.practicalenchantments.enchantment.weapon.SwiftArrowEnchantment;
 import com.practicalenchantments.support.EnchantIds;
 import com.practicalenchantments.support.ShotContext;
 import net.minecraft.world.entity.projectile.AbstractArrow;

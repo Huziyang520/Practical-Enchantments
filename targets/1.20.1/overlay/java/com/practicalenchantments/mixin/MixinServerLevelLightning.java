@@ -3,7 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.enchantment.LightningRodEnchantment;
+import com.practicalenchantments.enchantment.armor.LightningRodEnchantment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
