@@ -7,6 +7,8 @@
 | Wrath | `wrath` | beneficial | 45 s · 75 s with redstone | +10% movement speed, +20% attack damage |
 | Bleed | `bleed` | harmful | 5 s per stack | Damage over time that ignores armour, up to 5 stacks |
 | Rot | `rot` | harmful | 25 s per stack | Damage over time that also wears armour down |
+| Panic | `panic` | harmful | 45 s · 75 s with redstone | Dropped items cannot be picked up |
+| Dizziness | `dizziness` | harmful | 30 s · 60 s with redstone | Movement inputs are reversed and sprinting is disabled |
 
 ## Details
 
@@ -36,6 +38,7 @@
 - **Icon colour:** poison green
 - **In-game name:** Rot
 - **Potion:** none
+
 ### Wrath (`practical_enchantments:wrath`)
 
 - **Kind:** beneficial
@@ -44,6 +47,26 @@
   so they stack with other speed and damage bonuses.
 - **Icon colour:** rust red
 - **In-game name:** Wrath
+
+### Panic (`practical_enchantments:panic`)
+
+- **Kind:** harmful, no amplifier
+- **Lasts:** 45 seconds from a potion, 75 seconds from the extended brewing
+- **Effect:** every attempt to pick an item up fails — walking over a drop, pulling one in with a magnet or
+  catching one thrown to you all do nothing while it lasts. The items stay on the ground.
+- **Icon colour:** dark red
+- **In-game name:** Panic
+- **Potion:** Potion of Panic, brewed from an Awkward Potion and a Crimson Fungus
+
+### Dizziness (`practical_enchantments:dizziness`)
+
+- **Kind:** harmful, no amplifier
+- **Lasts:** 30 seconds from a potion, 60 seconds from the extended brewing
+- **Effect:** left and right are swapped, forward and back are swapped, and sprinting is switched off every
+  tick. Only your own movement input is reversed, so the server and other players see the same positions.
+- **Icon colour:** sea green
+- **In-game name:** Dizziness
+- **Potion:** Potion of Dizziness, brewed from an Awkward Potion and a Warped Fungus
 
 ## Potions
 
@@ -54,6 +77,16 @@
 | Splash Potion of Wrath | same potions, splash form | Applies Wrath to everything caught in the cloud |
 | Lingering Potion of Wrath | same potions, lingering form | Leaves a cloud that keeps applying Wrath |
 | Arrow of Wrath | same potions, arrow form | Applies Wrath where it lands |
+| Potion of Panic | `practical_enchantments:panic` | Panic for 45 seconds |
+| Potion of Panic (extended) | `practical_enchantments:long_panic` | Panic for 75 seconds |
+| Splash Potion of Panic | same potions, splash form | Applies Panic to everything caught in the cloud |
+| Lingering Potion of Panic | same potions, lingering form | Leaves a cloud that keeps applying Panic |
+| Arrow of Panic | same potions, arrow form | Applies Panic where it lands |
+| Potion of Dizziness | `practical_enchantments:dizziness` | Dizziness for 30 seconds |
+| Potion of Dizziness (extended) | `practical_enchantments:long_dizziness` | Dizziness for 60 seconds |
+| Splash Potion of Dizziness | same potions, splash form | Applies Dizziness to everything caught in the cloud |
+| Lingering Potion of Dizziness | same potions, lingering form | Leaves a cloud that keeps applying Dizziness |
+| Arrow of Dizziness | same potions, arrow form | Applies Dizziness where it lands |
 
 ### Brewing
 
@@ -61,6 +94,10 @@
 |---|---|---|
 | Awkward Potion | Magma Block | Potion of Wrath |
 | Potion of Wrath | Redstone Dust | Potion of Wrath, 75 seconds |
+| Awkward Potion | Crimson Fungus | Potion of Panic |
+| Potion of Panic | Redstone Dust | Potion of Panic, 75 seconds |
+| Awkward Potion | Warped Fungus | Potion of Dizziness |
+| Potion of Dizziness | Redstone Dust | Potion of Dizziness, 60 seconds |
 
-Gunpowder turns either potion into its splash form and Dragon's Breath turns the splash form into the
-lingering one.
+Gunpowder turns any of these potions into its splash form and Dragon's Breath turns the splash form into
+the lingering one.

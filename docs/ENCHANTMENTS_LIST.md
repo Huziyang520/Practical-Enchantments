@@ -9,71 +9,28 @@
 | Bright | `bright` | Helmets | single | trade · loot | — |
 | Cat Attraction | `cat_attraction` | Leggings | single | trade · loot | — |
 | Cat Charm | `cat_charm` | Helmets | single | trade · loot | — |
-| Chinese | `chinese` | Chestplates | single | loot | — |
-| Demonic Pact | `demonic_pact` | Chestplates | Ⅰ–Ⅲ | loot | Undying Drop |
+| Flight | `flight` | Chestplates | single | not obtainable | — |
+| Demonic Pact | `demonic_pact` | Chestplates | Ⅰ–Ⅲ | loot | Mutual Destruction |
 | Destruction | `destruction` | Mining tools | single | trade · loot | Fortune, Silk Touch |
 | Disguise | `disguise` | Heads (7 kinds) | single | trade · loot | — |
 | Execute | `execute` | Swords, axes, spears | single | loot | — |
 | Frenzy | `frenzy` | Swords, axes, spears | Ⅰ–Ⅱ | trade · loot | — |
-| Gentle Descent | `gentle_descent` | Boots | single | not obtainable | Feather Falling |
 | Incinerate | `incinerate` | Swords, axes, spears | single | trade · loot | Looting |
 | Life Steal | `life_steal` | Swords, axes, spears | Ⅰ–Ⅴ | table · trade · loot | — |
 | Lumberjack | `lumberjack` | Axes | single | trade · loot | Fortune, Silk Touch |
 | Penetration | `penetration` | Tridents | Ⅰ–Ⅴ | table · loot | Riptide |
-| Powerful | `powerful` | Crossbows, blowguns | Ⅰ–Ⅴ | trade · loot | Multishot, Repeating Crossbow |
+| Powerful | `powerful` | Crossbows, blowguns | Ⅰ–Ⅴ | trade · loot | Multishot, Repeating Crossbow, Point Blank, Sniper |
 | Smashing | `smashing` | Tridents | Ⅰ–Ⅴ | table · loot | — |
 | Soul Siphon | `soul_siphon` | Swords, axes, spears | Ⅰ–Ⅴ | table · trade · loot | — |
-| Undying Drop | `undying_drop` | Armour (any piece) | Ⅰ–Ⅲ | not obtainable | Demonic Pact |
 | Venom | `venom` | Swords | Ⅰ–Ⅱ | table · trade · loot | Wither Aspect, Fire Aspect |
 | Wither Aspect | `wither_aspect` | Swords | Ⅰ–Ⅱ | trade · loot | Venom, Fire Aspect |
 | Ember Quench | `tf_quench` | Tools | single | Twilight Forest loot | — |
 | Swift Arrow | `swift_arrow` | Bows, crossbows | Ⅰ–Ⅲ | table · trade · loot | — |
 | Trauma | `trauma` | Swords, axes, spears | Ⅰ–Ⅱ | table · trade · loot | Venom, Wither Aspect, Fire Aspect |
 | Hide Skin | `hide_skin` | Armour (leather excluded) | single | trade · loot | — |
-| Repeating Crossbow | `repeating_crossbow` | Crossbows | Ⅰ–Ⅴ | trade · loot | Powerful, Multishot |
+| Repeating Crossbow | `repeating_crossbow` | Crossbows | Ⅰ–Ⅴ | trade · loot | Powerful, Multishot, Arrowfall |
 | Hunting Arrow | `hunting_arrow` | Bows, crossbows | single | Twilight Forest loot | — |
 | Twilight Slayer | `tf_night_slayer` | Swords, axes | Ⅰ–Ⅴ | Twilight Forest loot | — |
-| Swift Arrow | `swift_arrow` | Bows, crossbows | Ⅰ–Ⅲ | table · trade · loot | — |
-| Trauma | `trauma` | Swords, axes, spears | Ⅰ–Ⅱ | table · trade · loot | Venom, Wither Aspect, Fire Aspect |
-| Hide Skin | `hide_skin` | Armour (leather excluded) | single | trade · loot | — |
-| Repeating Crossbow | `repeating_crossbow` | Crossbows | Ⅰ–Ⅴ | trade · loot | Powerful, Multishot |
-| Hunting Arrow | `hunting_arrow` | Bows, crossbows | single | Twilight Forest loot | — |
-
-### Swift Arrow (`practical_enchantments:swift_arrow`)
-
-- **Applies to:** bows and crossbows · **Levels:** Ⅰ–Ⅲ
-- **Obtained by:** enchanting table, librarian trades, dungeon 16%, fletcher 14%, shipwreck treasure 12%
-- **Effect:** arrows leave the bow faster, which also flattens their arc. Each level adds 25% to the launch speed.
-- **In-game description:** (empty)
-
-### Trauma (`practical_enchantments:trauma`)
-
-- **Applies to:** swords, axes, spears · **Levels:** Ⅰ–Ⅱ
-- **Obtained by:** enchanting table, librarian trades, woodland mansion 8%, pillager outpost 10%, bastion treasure 6%
-- **Effect:** hits add one stack of Bleed per level; spears add one extra stack. Conflicts with Venom, Wither Aspect and Fire Aspect.
-- **In-game description:** (empty)
-
-### Hide Skin (`practical_enchantments:hide_skin`)
-
-- **Applies to:** armour of every slot, except leather armour and PE amulets · **Levels:** single
-- **Obtained by:** librarian trades, ten different chest tables, 10–18% each
-- **Effect:** the piece behaves like leather gear — boots let you stand on powder snow — and a single Hide Skin piece anywhere on the body stops freezing damage entirely.
-- **In-game description:** (empty)
-
-### Repeating Crossbow (`practical_enchantments:repeating_crossbow`)
-
-- **Applies to:** crossbows · **Levels:** Ⅰ–Ⅴ
-- **Obtained by:** librarian trades, ancient city, end city, nether fortress, bastion treasure, pillager outpost, abandoned camp
-- **Effect:** one loading puts 1 + level arrows of the same kind into the crossbow, spending the extra arrows from the inventory. Each shot still needs no re-draw until the loaded arrows run out. Loading is 12/9/6/3/0% faster per level.
-- **Conflicts with:** Powerful, Multishot.
-- **In-game description:** (empty)
-
-### Hunting Arrow (`practical_enchantments:hunting_arrow`)
-
-- **Applies to:** bows and crossbows · **Levels:** single
-- **Obtained by:** aurora cache and aurora room in the Twilight Forest, or a 65% drop from the Snow Queen
-- **Effect:** arrows become Twilight Forest seeker arrows, which home in on hostile mobs.
-- **In-game description:** (empty)
 | Godwood Aura | `aether_godwood` | Weapons, tools | single | Aether loot | — |
 | Sky Slayer | `aether_sky_slayer` | Bows | Ⅰ–Ⅴ | Aether loot | — |
 | Provocation | `provocation` | Swords, axes, spears | Ⅰ–Ⅲ | trade · loot | — |
@@ -81,6 +38,19 @@
 | Zeus and Poseidon | `zeus_poseidon` | Tridents | single | evolution table only | Channeling |
 | Invisible Air | `invisible_air` | Swords | single | mob drop | — |
 | Obsidian Walker | `obsidian_walker` | Boots | single | End city, bastion treasure | Frost Walker, Depth Strider |
+| Eye of Judgment | `eye_of_judgment` | Helmets | Ⅰ–Ⅴ | loot | — |
+| Verdict | `verdict` | Swords | Ⅰ–Ⅴ | loot | — |
+| Point Blank | `point_blank` | Bows, crossbows | Ⅰ–Ⅴ | table · trade · loot | Sniper, Powerful |
+| Sniper | `sniper` | Bows, crossbows | Ⅰ–Ⅴ | table · trade · loot | Point Blank, Powerful |
+| Arrowfall | `arrowfall` | Bows, crossbows | Ⅰ–Ⅴ | table · trade · loot | Multishot, Repeating Crossbow |
+| Mutual Destruction | `mutual_destruction` | Chestplates | single | loot | Demonic Pact |
+| Wildfire | `wildfire` | Boots | single | loot | Frost Walker, Depth Strider, Soul Speed, Swift Sneak |
+| Benevolent Strike | `benevolent_strike` | Swords | single | loot | Righteous Cleave |
+| Righteous Cleave | `righteous_cleave` | Swords | single | loot | Benevolent Strike |
+| Intimidation | `intimidation` | Helmets | single | loot | — |
+| Lightning Rod | `lightning_rod` | Armour (any piece) | single | loot | — |
+| Scavenger | `scavenger` | Bows, crossbows | single | table · trade · loot | — |
+| Disarm | `disarm` | Swords, axes, spears | Ⅰ–Ⅲ | loot | — |
 
 ## Details
 
@@ -119,18 +89,18 @@
 - **Effect:** creepers and phantoms keep their distance and actively move away from you.
 - **In-game description:** Like a little cat staying by your side~
 
-### Chinese (`practical_enchantments:chinese`)
+### Flight (`practical_enchantments:flight`)
 
 - **Applies to:** chestplates · **Levels:** single
-- **Obtained by:** ancient city 10% (nothing else)
-- **Effect:** unlocks creative flight while the chestplate is worn. Nothing else from creative mode is unlocked, and the flight ends the moment the chestplate comes off. Durability is spent three times as fast while you are hit in mid-air.
-- **In-game description:** https://youtu.be/9pGHMwTDgaA?si=klCUKUcBkWB3kGA1
+- **Obtained by:** not obtainable in survival (creative / commands); items carrying the old Chinese enchantment keep it
+- **Effect:** unlocks creative flight while the chestplate is worn. Nothing else from creative mode is unlocked, and the flight ends the moment the chestplate comes off. While you are hit in mid-air the chestplate loses **2** durability per 4 points of damage.
+- **In-game description:** Grants creative flight
 
 ### Demonic Pact (`practical_enchantments:demonic_pact`)
 
 - **Applies to:** chestplates · **Levels:** Ⅰ–Ⅲ
 - **Obtained by:** ancient city 14%, buried treasure 10%
-- **Conflicts with:** Undying Drop
+- **Conflicts with:** Mutual Destruction
 - **Effect:** on lethal damage, emeralds are taken from your inventory to keep you alive, exactly like a totem of undying, and you are given Darkness.
   The price is **64 − 8 × (level − 1)** emeralds (Ⅰ 64, Ⅱ 56, Ⅲ 48) — never less than 16 —
   the Darkness lasts **20 − 4 × (level − 1)** seconds, and the enchantment then goes on a **60 second
@@ -168,15 +138,6 @@
 - **Effect:** killing something grants Speed — Ⅱ for 6 seconds at level Ⅰ, Ⅲ for 8 seconds at level Ⅱ.
   On an axe the duration is doubled. Each kill restarts the timer.
 - **In-game description:** Grants a Speed effect after killing an enemy
-
-### Gentle Descent (`practical_enchantments:gentle_descent`)
-
-- **Applies to:** boots · **Levels:** single
-- **Obtained by:** not obtainable in survival (creative / commands)
-- **Conflicts with:** Feather Falling
-- **Effect:** permanent Slow Falling while worn, with the fall damage that comes with it. Sneaking
-  switches it off, so a quick descent is one key away.
-- **In-game description:** Grants permanent Slow Falling, canceled by sneaking
 
 ### Incinerate (`practical_enchantments:incinerate`)
 
@@ -217,7 +178,7 @@
 
 - **Applies to:** crossbows · **Levels:** Ⅰ–Ⅴ
 - **Obtained by:** librarian trades, pillager outpost 12%, village fletcher 8%, dungeon 6%, bastion remnant 5%
-- **Conflicts with:** Multishot
+- **Conflicts with:** Multishot, Repeating Crossbow, Point Blank, Sniper
 - **Effect:** bolts knock the target back and make it bleed. The push grows with the level; the target
   gets Slowness for 2 + 2 × level seconds at amplifier level − 1, plus ⌈level / 2⌉ stacks of Bleed.
   Bows are not affected.
@@ -241,16 +202,6 @@
   **2 × level** per hit. The base is the damage before armour reduction.
 - **In-game description:** Converts damage about to be dealt into experience
 
-### Undying Drop (`practical_enchantments:undying_drop`)
-
-- **Applies to:** any armour piece · **Levels:** Ⅰ–Ⅲ
-- **Obtained by:** not obtainable in survival (creative / commands)
-- **Conflicts with:** Demonic Pact
-- **Effect:** on lethal damage the totem of undying save triggers, but **every item in your inventory
-  and armour slots is dropped on the ground and the enchanted armour piece is destroyed**. Darkness
-  lasts **20 − 4 × (level − 1)** seconds.
-- **In-game description:** Trades dropping all inventory items for one chance to escape death
-
 ### Venom (`practical_enchantments:venom`)
 
 - **Applies to:** swords · **Levels:** Ⅰ–Ⅱ
@@ -269,7 +220,6 @@
   damage: **−1** at level Ⅰ and **−0.5** at level Ⅱ. Wither hurts everything, undead included, and can
   kill.
 - **In-game description:** Inflicts Wither on the target
-
 
 ### Swift Arrow (`practical_enchantments:swift_arrow`)
 
@@ -297,7 +247,7 @@
 - **Applies to:** crossbows · **Levels:** Ⅰ–Ⅴ
 - **Obtained by:** librarian trades, ancient city, end city, nether fortress, bastion treasure, pillager outpost, abandoned camp
 - **Effect:** one loading puts 1 + level arrows of the same kind into the crossbow, spending the extra arrows from the inventory. Each shot still needs no re-draw until the loaded arrows run out. Loading is 12/9/6/3/0% faster per level.
-- **Conflicts with:** Powerful, Multishot.
+- **Conflicts with:** Powerful, Multishot, Arrowfall.
 - **In-game description:** (empty)
 
 ### Hunting Arrow (`practical_enchantments:hunting_arrow`)
@@ -306,6 +256,7 @@
 - **Obtained by:** aurora cache and aurora room in the Twilight Forest, or a 65% drop from the Snow Queen
 - **Effect:** arrows become Twilight Forest seeker arrows, which home in on hostile mobs.
 - **In-game description:** (empty)
+
 ### Ember Quench (`practical_enchantments:tf_quench`)
 
 - **Applies to:** tools · **Levels:** single
@@ -384,8 +335,125 @@
 |---|---|---|
 | **Flawed Obsidian** | `practical_enchantments:flawed_obsidian` | The block Obsidian Walker leaves on lava. It cracks through three stages about a second apart and then melts back into lava, and mining it turns it into lava too. |
 
-## Order
+### Eye of Judgment (`practical_enchantments:eye_of_judgment`)
 
-New enchantments go at the end of the table and at the end of the details, in this file and in
-`ENCHANTMENTS_LIST_CN.md` alike, with the same row order in both. Entries are appended, never inserted
-in the middle, so the order stays stable and a diff shows only what was added.
+- **Applies to:** helmets · **Levels:** Ⅰ–Ⅴ
+- **Obtained by:** ancient city 5%, end city treasure 4%, bastion treasure 4%, buried treasure 3%
+- **Effect:** every living creature within **12 + 8 × (level − 1)** blocks — 12 at Ⅰ, 44 at Ⅴ — is drawn
+  with a white outline that shows through walls. The scan runs every 5 ticks and covers up to 256
+  creatures. It is drawn on your client only, so it changes nothing on the server.
+- **In-game description:** Sense nearby creatures through walls
+
+### Verdict (`practical_enchantments:verdict`)
+
+- **Applies to:** swords · **Levels:** Ⅰ–Ⅴ
+- **Obtained by:** ancient city 6%, woodland mansion 6%, end city treasure 5%, pillager outpost 5%, bastion treasure 5%, buried treasure 4%
+- **Effect:** the **first three hits** on a creature — the first four at level Ⅳ and Ⅴ — each have a
+  **1 % + 0.4 % × (level − 1)** chance (2.6 % at Ⅴ) to pass sentence: **200 damage** that ignores the
+  target's invulnerability, and a kill made this way always drops the head. The count is kept per player
+  and per creature and is cleared when that creature dies.
+- **In-game description:** Attacks have a chance to instantly kill the target.
+
+### Point Blank (`practical_enchantments:point_blank`)
+
+- **Applies to:** bows and crossbows · **Levels:** Ⅰ–Ⅴ
+- **Obtained by:** enchanting table, librarian trades, random enchantment books in chests
+- **Conflicts with:** Sniper, Powerful
+- **Effect:** an arrow that hits within **8 blocks** deals **10 % + 15 % × level** more damage — 25 % at Ⅰ,
+  85 % at Ⅴ. The bonus multiplies the final damage, so it stacks with Power.
+- **In-game description:** Deal more damage to targets at close range
+
+### Sniper (`practical_enchantments:sniper`)
+
+- **Applies to:** bows and crossbows · **Levels:** Ⅰ–Ⅴ
+- **Obtained by:** enchanting table, librarian trades, random enchantment books in chests
+- **Conflicts with:** Point Blank, Powerful
+- **Effect:** an arrow that hits from further than **50 blocks** deals **20 % + 20 % × level** more damage —
+  40 % at Ⅰ, 120 % at Ⅴ — plus another **20 %** for every further 50 blocks, up to a cap of **300 %**.
+- **In-game description:** Deal more damage to targets at long range
+
+### Arrowfall (`practical_enchantments:arrowfall`)
+
+- **Applies to:** bows and crossbows · **Levels:** Ⅰ–Ⅴ
+- **Obtained by:** enchanting table, librarian trades, end city treasure 4%, ancient city 4%, woodland mansion 3%
+- **Conflicts with:** Multishot, Repeating Crossbow
+- **Effect:** your arrow's impact point calls down more arrows: **1 + level** of them (2 at Ⅰ, 6 at Ⅴ) fall
+  from 3–6 blocks up, within a 3 block radius, 10–20 ticks after the hit, at **half** the damage of a normal
+  arrow. A **10 % + 10 % × (level − 1)** chance adds another 1–level arrows, and a **1 % × level** chance
+  turns the whole thing into a rain of **20–30** arrows instead. The falling arrows copy the ammunition you
+  fired and never trigger Arrowfall again.
+- **In-game description:** Spawn extra falling arrows around the arrow impact point
+
+### Mutual Destruction (`practical_enchantments:mutual_destruction`)
+
+- **Applies to:** chestplates · **Levels:** single
+- **Obtained by:** dungeon 8%, abandoned mineshaft 6%, village weaponsmith 6%
+- **Conflicts with:** Demonic Pact
+- **Effect:** when the wearer dies the body explodes: power **6**, setting fire, breaking blocks and
+  knocking creatures back. It fires once per death.
+- **In-game description:** Die together with your enemies, or maybe something else?
+
+### Wildfire (`practical_enchantments:wildfire`)
+
+- **Applies to:** boots · **Levels:** single
+- **Obtained by:** nether fortress 5%, bastion treasure 4%
+- **Conflicts with:** Frost Walker, Depth Strider, Soul Speed, Swift Sneak
+- **Effect:** walking on the ground leaves fire behind. Every 4 ticks the spot you just left is set alight,
+  and each fire burns out after **3 seconds** instead of spreading. Nothing is left behind while you sneak,
+  swim, ride or glide, and the fire does not burn the blocks under it.
+- **In-game description:** Leave fire behind as you walk.
+
+### Benevolent Strike (`practical_enchantments:benevolent_strike`)
+
+- **Applies to:** swords · **Levels:** single
+- **Obtained by:** village weaponsmith 6%, pillager outpost 5%
+- **Conflicts with:** Righteous Cleave
+- **Effect:** every hit leaves an **unrighteous** mark on the target, up to **5** marks. A hit on a creature
+  that carries an **unbenevolent** mark deals **+60 %** damage and consumes one of those marks.
+- **In-game description:** Unrighteousness is not only the way of the world, but also a weapon for killing
+
+### Righteous Cleave (`practical_enchantments:righteous_cleave`)
+
+- **Applies to:** swords · **Levels:** single
+- **Obtained by:** village weaponsmith 6%, pillager outpost 5%
+- **Conflicts with:** Benevolent Strike
+- **Effect:** the mirror image: every hit leaves an **unbenevolent** mark on the target, up to **5** marks.
+  A hit on a creature that carries an **unrighteous** mark deals **+70 %** damage and consumes one of them.
+- **In-game description:** Benevolence and righteousness are not only the way of the world, but also a weapon for killing
+
+### Intimidation (`practical_enchantments:intimidation`)
+
+- **Applies to:** helmets · **Levels:** single
+- **Obtained by:** woodland mansion 6%, pillager outpost 5%, ancient city 5%, end city treasure 5%
+- **Effect:** villagers you hit forget who hit them and lose no reputation, so no golem comes after you;
+  iron golems cannot pick you as a target at all, and the village defence goal skips you. Other players are
+  not affected.
+- **In-game description:** Villagers dare not disobey or resist you
+
+### Lightning Rod (`practical_enchantments:lightning_rod`)
+
+- **Applies to:** armour of any slot · **Levels:** single
+- **Obtained by:** end city treasure 5%
+- **Effect:** during a thunderstorm, natural lightning strikes you instead of the ground: the nearest wearer
+  who can see the sky within **32 blocks** of where the bolt would have landed becomes its target. It is a
+  curse, so it never shows up at the enchanting table and does not count as a benefit.
+- **In-game description:** Wearing it gives the equipment the effect of a lightning rod
+
+### Scavenger (`practical_enchantments:scavenger`)
+
+- **Applies to:** bows and crossbows · **Levels:** single
+- **Obtained by:** enchanting table, librarian trades, pillager outpost 4%, fletcher 4%
+- **Effect:** a creature killed by your arrow drops its loot at your feet instead of where it died — within
+  0.6 blocks of you, one tick after the kill. Players are not affected, and Incinerate still cancels the
+  drops entirely.
+- **In-game description:** Kills drop their loot at your feet.
+
+### Disarm (`practical_enchantments:disarm`)
+
+- **Applies to:** swords, axes and spears · **Levels:** Ⅰ–Ⅲ
+- **Obtained by:** ancient city 6%, end city treasure 5%, bastion treasure 5%
+- **Effect:** every melee hit gives the target **Panic** for **4 + 3 × level** seconds (7/10/13) and has a
+  **20 % + 8 % × (level − 1)** chance (20/28/36 %) to knock an item loose: **75 %** of the time the held
+  item, otherwise a random inventory or armour slot. The wither, the ender dragon and the warden keep their
+  gear but still panic. Projectiles do not disarm.
+- **In-game description:** Chance to make the target drop a held or worn item.
