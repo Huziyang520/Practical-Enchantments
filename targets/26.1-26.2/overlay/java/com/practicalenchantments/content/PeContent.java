@@ -6,6 +6,7 @@ import com.huziyang520.merlinlib.platform.Services;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -73,7 +75,9 @@ public final class PeContent {
 			Identifier amulet = AMULETS.get(index);
 			Rarity rarity = AMULET_RARITY[index];
 			Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, amulet,
-					() -> new Item(itemProperties(amulet).stacksTo(1).rarity(rarity)));
+					// 护身符进不了附魔台，但战利品注入与升级复制都要它存附魔：没有这个默认组件，enchant() 是空操作。
+					() -> new Item(itemProperties(amulet).stacksTo(1).rarity(rarity)
+							.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)));
 		}
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
 		PeRecipes.register();

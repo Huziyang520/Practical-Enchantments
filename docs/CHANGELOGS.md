@@ -1,3 +1,8 @@
+### 2.0.1 (2026-12-11)
+
+- Amulets found in loot chests carry an enchantment again.
+- Loot enchanted books can now hold every enchantment this mod lists as a loot find, so they also turn up in other mods' chests that roll random books.
+
 ### 2.0.0 (2026-12-05)
 
 - Requires MerlinLib 1.4.0 or newer.
