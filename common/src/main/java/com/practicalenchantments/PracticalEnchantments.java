@@ -19,6 +19,7 @@ import com.practicalenchantments.content.PanicContent;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.PeEvolution;
 import com.practicalenchantments.content.RotContent;
+import com.practicalenchantments.content.TreasureEnchantLoot;
 import com.practicalenchantments.content.WrathContent;
 import com.practicalenchantments.enchantment.armor.AerialHasteEnchantment;
 import com.practicalenchantments.enchantment.armor.BrightEnchantment;
@@ -28,7 +29,6 @@ import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
 import com.practicalenchantments.enchantment.armor.LightningRodEnchantment;
 import com.practicalenchantments.enchantment.armor.MutualDestructionEnchantment;
 import com.practicalenchantments.enchantment.armor.ObsidianWalkerEnchantment;
-import com.practicalenchantments.enchantment.armor.ObsidianWalkerLoot;
 import com.practicalenchantments.enchantment.armor.WildfireEnchantment;
 import com.practicalenchantments.enchantment.linked.LinkedEnchantments;
 import com.practicalenchantments.enchantment.support.AiRules;
@@ -244,7 +244,7 @@ public final class PracticalEnchantments {
 		registerLoot(QUALITY_TREASURE, 0.12F, LootTables.PILLAGER_OUTPOST);
 		registerLoot(QUALITY_TREASURE, 0.15F, "minecraft:chests/abandoned_camp_common_chest");
 		registerTwoPointZeroLoot();
-		ObsidianWalkerLoot.register();
+		TreasureEnchantLoot.register();
 	}
 
 	private static void registerTwoPointZeroLoot() {
@@ -292,13 +292,7 @@ public final class PracticalEnchantments {
 	}
 
 	private static void registerTargeted(String enchantment, String lootTable, float chance, int weight, int quality) {
-		MerlinApi.loot().register(LootInjectionBuilder.create()
-				.toTables(lootTable)
-				.asBook()
-				.withEnchantments(PracticalEnchantments.MOD_ID + ":" + enchantment)
-				.chance(chance)
-				.weight(weight)
-				.quality(quality));
+		MerlinApi.loot().registerEnchantedBook(MOD_ID + ":" + enchantment, chance, weight, quality, lootTable);
 	}
 
 	public static void registerEventCallbacks(HolderLookup.Provider registries) {

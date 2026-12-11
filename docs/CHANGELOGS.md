@@ -1,3 +1,9 @@
+### 2.0.2 (2026-12-11)
+
+- Flight is a treasure find now: its book drops from End City and Bastion Remnant treasure chests.
+- Amulets found in loot chests carry an enchantment again.
+- Loot enchanted books can now hold every enchantment this mod lists as a loot find, so they also turn up in other mods' chests that roll random books.
+
 ### 2.0.1 (2026-12-11)
 
 - Amulets found in loot chests carry an enchantment again.

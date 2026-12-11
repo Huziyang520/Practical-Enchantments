@@ -9,7 +9,7 @@
 | Bright | `bright` | Helmets | single | trade · loot | — |
 | Cat Attraction | `cat_attraction` | Leggings | single | trade · loot | — |
 | Cat Charm | `cat_charm` | Helmets | single | trade · loot | — |
-| Flight | `flight` | Chestplates | single | not obtainable | — |
+| Flight | `flight` | Chestplates | single | End City, Bastion Remnant treasure | — |
 | Demonic Pact | `demonic_pact` | Chestplates | Ⅰ–Ⅲ | loot | Mutual Destruction |
 | Destruction | `destruction` | Mining tools | single | trade · loot | Fortune, Silk Touch |
 | Disguise | `disguise` | Heads (7 kinds) | single | trade · loot | — |
@@ -92,7 +92,7 @@
 ### Flight (`practical_enchantments:flight`)
 
 - **Applies to:** chestplates · **Levels:** single
-- **Obtained by:** not obtainable in survival (creative / commands); items carrying the old Chinese enchantment keep it
+- **Obtained by:** End City treasure (10%) and Bastion Remnant treasure (10%), as an enchanted book; items carrying the old Chinese enchantment keep it
 - **Effect:** unlocks creative flight while the chestplate is worn. Nothing else from creative mode is unlocked, and the flight ends the moment the chestplate comes off. While you are hit in mid-air the chestplate loses **2** durability per 4 points of damage.
 - **In-game description:** Grants creative flight
 

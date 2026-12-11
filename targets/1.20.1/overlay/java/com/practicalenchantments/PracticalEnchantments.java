@@ -16,6 +16,7 @@ import com.practicalenchantments.content.DizzinessContent;
 import com.practicalenchantments.content.PanicContent;
 import com.practicalenchantments.content.RotContent;
 import com.practicalenchantments.content.PeContent;
+import com.practicalenchantments.content.TreasureEnchantLoot;
 import com.practicalenchantments.content.WrathContent;
 import com.practicalenchantments.enchantment.*;
 import com.practicalenchantments.enchantment.linked.LinkedEnchantments;
@@ -35,7 +36,6 @@ import com.practicalenchantments.enchantment.tool.DestructionEnchantment;
 import com.practicalenchantments.enchantment.weapon.PowerfulEnchantment;
 import com.practicalenchantments.enchantment.weapon.PointBlankEnchantment;
 import com.practicalenchantments.enchantment.armor.BrightEnchantment;
-import com.practicalenchantments.enchantment.armor.ObsidianWalkerLoot;
 import com.practicalenchantments.enchantment.armor.WildfireEnchantment;
 import com.practicalenchantments.enchantment.weapon.DisarmEnchantment;
 import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
@@ -232,7 +232,7 @@ public final class PracticalEnchantments {
 		registerLoot(QUALITY_TREASURE, 0.12F, LootTables.BASTION_TREASURE);
 		registerLoot(QUALITY_TREASURE, 0.12F, LootTables.PILLAGER_OUTPOST);
 		registerTwoPointZeroLoot();
-		ObsidianWalkerLoot.register();
+		TreasureEnchantLoot.register();
 	}
 
 	private static void registerTwoPointZeroLoot() {
@@ -280,13 +280,8 @@ public final class PracticalEnchantments {
 	}
 
 	private static void registerTargeted(String enchantment, String lootTable, float chance, int weight, int quality) {
-		MerlinApi.loot().register(LootInjectionBuilder.create()
-				.toTables(lootTable)
-				.asBook()
-				.withEnchantments(PracticalEnchantments.MOD_ID + ":" + enchantment)
-				.chance(chance)
-				.weight(weight)
-				.quality(quality));
+		MerlinApi.loot().registerEnchantedBook(PracticalEnchantments.MOD_ID + ":" + enchantment,
+				chance, weight, quality, lootTable);
 	}
 
 	public static void registerEventCallbacks() {
