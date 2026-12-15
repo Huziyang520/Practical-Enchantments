@@ -65,7 +65,8 @@ public class BookBagMenu extends AbstractContainerMenu {
 		for (int index = 0; index < this.bagSlots; index++) {
 			int column = index % 9;
 			int row = index / 9;
-			this.addSlot(new Slot(this.window, index, GRID_X + column * CELL, GRID_Y + row * CELL) {
+			this.addSlot(new Slot(this.window, index, GRID_X + column * CELL, GRID_Y + row * CELL,
+					Slot.Section.CONTAINER) {
 				@Override
 				public boolean mayPlace(ItemStack stack) {
 					return BookBagStorage.mayStore(stack) && BookBagMenu.this.visibleIndex(this.getContainerSlot()) >= 0;
@@ -80,18 +81,19 @@ public class BookBagMenu extends AbstractContainerMenu {
 		for (int row = 0; row < 3; row++) {
 			for (int column = 0; column < 9; column++) {
 				this.addSlot(playerSlot(inventory, column + row * 9 + 9, GRID_X + column * CELL,
-						this.inventoryY + row * CELL));
+						this.inventoryY + row * CELL, Slot.Section.INVENTORY));
 			}
 		}
 		for (int column = 0; column < 9; column++) {
-			this.addSlot(playerSlot(inventory, column, GRID_X + column * CELL, this.inventoryY + 58));
+			this.addSlot(playerSlot(inventory, column, GRID_X + column * CELL, this.inventoryY + 58,
+					Slot.Section.HOTBAR));
 		}
 		this.addDataSlots(this.data);
 	}
 
 	/** 正在打开的书袋本体不可拿起：判据用物品类型，客户端槽位里是同步副本，比引用永远不相等。 */
-	private Slot playerSlot(Inventory inventory, int index, int x, int y) {
-		return new Slot(inventory, index, x, y) {
+	private Slot playerSlot(Inventory inventory, int index, int x, int y, Slot.Section section) {
+		return new Slot(inventory, index, x, y, section) {
 			@Override
 			public boolean mayPickup(Player player) {
 				return !BookBagMenu.this.isOpenBag(this.getItem());

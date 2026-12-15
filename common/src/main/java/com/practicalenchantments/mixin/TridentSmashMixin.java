@@ -60,7 +60,7 @@ public abstract class TridentSmashMixin {
 
 		Entity owner = trident.getOwner();
 		Block.dropResources(state, level, pos, level.getBlockEntity(pos), owner, virtualPickaxe);
-		state.spawnAfterBreak(level, pos, virtualPickaxe, true);
+		state.spawnAfterBreak(level, pos, virtualPickaxe, true, owner);
 		level.destroyBlock(pos, false);
 
 		if (EnchantmentLevels.ofFull(trident.getWeaponItem(), "minecraft:loyalty") > 0

@@ -44,7 +44,7 @@ public class EvolutionTableMenu extends AbstractContainerMenu {
 		this.data = data;
 		this.blockEntity = blockEntity;
 		checkContainerSize(lapis, 1);
-		this.addSlot(new Slot(lapis, LAPIS_SLOT, LAPIS_X, LAPIS_Y) {
+		this.addSlot(new Slot(lapis, LAPIS_SLOT, LAPIS_X, LAPIS_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
 				return stack.is(Items.LAPIS_LAZULI);
@@ -53,11 +53,11 @@ public class EvolutionTableMenu extends AbstractContainerMenu {
 		for (int row = 0; row < 3; row++) {
 			for (int column = 0; column < 9; column++) {
 				this.addSlot(new Slot(inventory, column + row * 9 + 9, INVENTORY_X + column * 18,
-						INVENTORY_Y + row * 18));
+						INVENTORY_Y + row * 18, Slot.Section.INVENTORY));
 			}
 		}
 		for (int column = 0; column < 9; column++) {
-			this.addSlot(new Slot(inventory, column, INVENTORY_X + column * 18, HOTBAR_Y));
+			this.addSlot(new Slot(inventory, column, INVENTORY_X + column * 18, HOTBAR_Y, Slot.Section.HOTBAR));
 		}
 		this.addDataSlots(data);
 	}

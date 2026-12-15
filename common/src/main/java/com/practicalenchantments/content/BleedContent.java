@@ -110,10 +110,10 @@ public final class BleedContent {
 		MerlinApi.particles().burst(level, ParticleApi.profileId(NAMESPACE, BURST_PROFILE),
 				entity.getX(), burstY, entity.getZ(), 0.95D);
 		chunks(level, entity, Blocks.NETHER_WART_BLOCK.defaultBlockState(), 10, 1.0D);
-		level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-				SoundEvents.SLIME_BLOCK_BREAK, SoundSource.PLAYERS, 1.0F, 0.45F);
-		level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-				SoundEvents.HONEY_BLOCK_BREAK, SoundSource.PLAYERS, 0.85F, 0.4F);
+		SoundEvents.SLIME_BLOCK.breakSound().ifPresent(sound -> level.playSound(null,
+				entity.getX(), entity.getY(), entity.getZ(), sound, SoundSource.PLAYERS, 1.0F, 0.45F));
+		SoundEvents.HONEY_BLOCK.breakSound().ifPresent(sound -> level.playSound(null,
+				entity.getX(), entity.getY(), entity.getZ(), sound, SoundSource.PLAYERS, 0.85F, 0.4F));
 		hurt(level, entity, remaining * Tunables.bleedDamagePerLayerTick());
 	}
 

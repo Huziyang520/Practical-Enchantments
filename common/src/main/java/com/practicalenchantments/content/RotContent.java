@@ -129,9 +129,9 @@ public final class RotContent {
 	}
 
 	private static void rotSound(ServerLevel level, LivingEntity entity) {
-		level.playSound(null, entity.getX(), entity.getY() + entity.getBbHeight() * 0.5D, entity.getZ(),
-				SoundEvents.SLIME_BLOCK_STEP, SoundSource.PLAYERS, 0.18F,
-				0.5F + entity.getRandom().nextFloat() * 0.2F);
+		SoundEvents.SLIME_BLOCK.stepSound().ifPresent(sound -> level.playSound(null,
+				entity.getX(), entity.getY() + entity.getBbHeight() * 0.5D, entity.getZ(), sound,
+				SoundSource.PLAYERS, 0.18F, 0.5F + entity.getRandom().nextFloat() * 0.2F));
 	}
 
 	private static void scheduleDisplay(ServerLevel level, LivingEntity entity, Holder<MobEffect> holder) {

@@ -42,7 +42,7 @@ public final class FcapConfig {
 				// 换一个仍然存在的类型
 			}
 		}
-		return ModConfig.Type.COMMON;
+		return ModConfig.Type.SYNCED;
 	}
 
 	private static ModConfigSpec build() {

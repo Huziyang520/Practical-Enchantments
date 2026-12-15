@@ -28,6 +28,7 @@ dependencies {
 	compileOnly(files("libs/forge-config-api-port-${forge_config_api_port_version}.jar"))
 	// MerlinLib Fabric
 	implementation "com.huziyang520.merlinlib:merlinlib-fabric-26.4:${merlinlib_version}"
+	include "com.huziyang520.merlinlib:merlinlib-fabric-26.4:${merlinlib_version}"
 }
 
 loom {

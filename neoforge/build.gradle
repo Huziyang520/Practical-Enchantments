@@ -45,6 +45,7 @@ dependencies {
 	compileOnly files("../common/libs/jei.jar")
 	// MerlinLib NeoForge
 	implementation "com.huziyang520.merlinlib:merlinlib-neoforge-26.4:${merlinlib_version}"
+	jarJar "com.huziyang520.merlinlib:merlinlib-neoforge-26.4:${merlinlib_version}"
 	compileOnly files("../fabric/libs/Jade-mc26.4-NeoForge-26.4.1.jar")
 }
 
