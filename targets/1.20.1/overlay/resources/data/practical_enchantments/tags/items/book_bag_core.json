@@ -1,9 +1,0 @@
-{
-  "values": [
-    "minecraft:barrel",
-    {
-      "id": "#forge:barrels",
-      "required": false
-    }
-  ]
-}

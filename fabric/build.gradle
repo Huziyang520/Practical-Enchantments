@@ -5,8 +5,7 @@ plugins {
 }
 
 repositories {
-	// 可选前置：Cloth Config 与 Mod Menu 只在这两个仓库里（配置里已把官方源放在镜像之前）。
-	maven { url = 'https://maven.shedaniel.me/' }
+	// 可选前置 Mod Menu 只在这个仓库里（配置里已把官方源放在镜像之前）。
 	maven { url = 'https://maven.terraformersmc.com/releases/' }
 	// Forge Config API Port：Fabric 侧的配置与界面，运行时由 MerlinLib 带给本模组。
 	maven {
@@ -19,19 +18,16 @@ dependencies {
 	// JEI：仅编译期，运行期缺失也不影响其它功能
 	compileOnly files("../common/libs/jei.jar")
 	minecraft("com.mojang:minecraft:${minecraft_version}")
-	compileOnly files("libs/Jade-mc26.3-Fabric-26.3.5.jar")
+	compileOnly files("libs/Jade-mc26.4-Fabric-26.4.1.jar")
 	implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
 	implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
-	// 可选前置（compileOnly，都不进 jar）：Cloth Config 与 Jupiter 提供配置界面，Mod Menu 提供入口按钮。
-	// Jupiter 没有任何 maven 托管，jar 放在 libs/（已被 .gitignore 排除），缺失时只是没有那个界面。
-	compileOnly("me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}")
+	// 可选前置（compileOnly，不进 jar）：Mod Menu 提供配置入口按钮。
 	compileOnly("com.terraformersmc:modmenu:${modmenu_version}")
-	compileOnly(files("libs/jupiter-2.4.3-26.2-universal.jar"))
 	// Forge Config API Port：编译期需要它的 ModConfigSpec 与 ConfigurationScreen，运行期不打包。
 	// 代理环境下 api.modrinth.com 的 TLS 握手会被打断，故用本地 jar（libs/ 不入库，见 fabric/README 说明）。
-	compileOnly(files("libs/forge-config-api-port-26.3.1.jar"))
+	compileOnly(files("libs/forge-config-api-port-${forge_config_api_port_version}.jar"))
 	// MerlinLib Fabric
-	implementation "com.huziyang520.merlinlib:merlinlib-fabric-26.3:${merlinlib_version}"
+	implementation "com.huziyang520.merlinlib:merlinlib-fabric-26.4:${merlinlib_version}"
 }
 
 loom {

@@ -7,12 +7,14 @@ import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.fabricmc.loader.api.FabricLoader;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 
 @Environment(EnvType.CLIENT)
 public final class ModMenuIntegration implements ModMenuApi {
 	@Override
 	public ConfigScreenFactory<?> getModConfigScreenFactory() {
-		return parent -> new ConfigurationScreen(PracticalEnchantments.MOD_ID, parent);
+		return parent -> FabricLoader.getInstance().getModContainer(PracticalEnchantments.MOD_ID)
+				.map(container -> new ConfigurationScreen(container, parent)).orElse(null);
 	}
 }

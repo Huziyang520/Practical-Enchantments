@@ -6,10 +6,10 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.ConfigOption;
 import com.practicalenchantments.config.ConfigSchema;
 import com.practicalenchantments.config.Tunables;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class FcapConfig {

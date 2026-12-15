@@ -7,10 +7,10 @@ import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.content.BookBagStorage;
 import com.practicalenchantments.network.BagSearchSender;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -63,8 +63,8 @@ public class BookBagScreen extends AbstractContainerScreen<BookBagMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int rows = this.menu.visibleRows();
 		blit(graphics, 0, 0, 0, BookBagMenu.PANEL_HEADER);
 		for (int row = 0; row < rows; row++) {
@@ -82,14 +82,14 @@ public class BookBagScreen extends AbstractContainerScreen<BookBagMenu> {
 	}
 
 	private void blit(GuiGraphicsExtractor graphics, int x, int y, int v, int height) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos + x, this.topPos + y,
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos + x, this.topPos + y,
 				0.0F, (float) v, PANEL_WIDTH, height, 256, 256);
 	}
 
 	private void drawCells(GuiGraphicsExtractor graphics, int rows) {
 		for (int row = 0; row < rows; row++) {
 			for (int column = 0; column < 9; column++) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE,
+				graphics.blit(GuiPipeline.TEXTURED, TEXTURE,
 						this.leftPos + BookBagMenu.GRID_X - 1 + column * BookBagMenu.CELL,
 						this.topPos + BookBagMenu.GRID_Y - 1 + row * BookBagMenu.CELL,
 						(float) CELL_U, (float) CELL_V, CELL_SOURCE, CELL_SOURCE, 256, 256);
@@ -114,8 +114,8 @@ public class BookBagScreen extends AbstractContainerScreen<BookBagMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractLabels(graphics, mouseX, mouseY);
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
 		Component count = Component.translatable("gui." + PracticalEnchantments.MOD_ID + ".bag.count",
 				this.usedSlots(), this.menu.capacity());
 		graphics.text(this.font, count, this.imageWidth - 8 - this.font.width(count), 6, TEXT_COLOR, false);
