@@ -9,6 +9,9 @@ configurations {
 	commonResources {
 		canBeResolved = true
 	}
+	commonStubs {
+		canBeResolved = true
+	}
 }
 
 dependencies {
@@ -20,6 +23,18 @@ dependencies {
 	}
 	commonJava(project(path: ':common', configuration: 'commonJava'))
 	commonResources(project(path: ':common', configuration: 'commonResources'))
+}
+
+// A composite build can borrow this convention for a library target that ships javac-only stubs
+// (26.2 package layout); wire them onto the compile classpath when the common project offers them.
+if (project(':common').configurations.findByName('commonStubs') != null) {
+	dependencies {
+		commonStubs(project(path: ':common', configuration: 'commonStubs'))
+	}
+	tasks.named('compileJava', JavaCompile) {
+		dependsOn(configurations.commonStubs)
+		classpath += configurations.commonStubs
+	}
 }
 
 tasks.named('compileJava', JavaCompile) {

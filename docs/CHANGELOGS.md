@@ -1,3 +1,6 @@
+### 2.0.3 (2026-12-15)
+
+- Every enchantment description now ends with a full stop.
 ### 2.0.2 (2026-12-11)
 
 - Flight is a treasure find now: its book drops from End City and Bastion Remnant treasure chests.
