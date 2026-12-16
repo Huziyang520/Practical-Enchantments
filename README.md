@@ -131,13 +131,14 @@ Other versions are not planned.
 
 ---
 
-> **📦 Project Card / 项目卡片**
+> 📦 **Practical Enchantments**
 >
-> | | |
-> |:---|:---|
-> | **Project / 项目** | Practical Enchantments |
-> | **Prerequisites / 前置模组** | MerlinLib |
-> | **Repository / 仓库** | [Huziyang520/Practical-Enchantments](https://github.com/Huziyang520/Practical-Enchantments) |
-> | **Issue tracker / 问题追踪** | [GitHub Issues](https://github.com/Huziyang520/Practical-Enchantments/issues) |
-> | **Backup feedback / 备用反馈** | [issue.mengcai.online](https://issue.mengcai.online/) |
-> | **Author / 作者** | Huziyang520 |
+> 🧩 **Prerequisites:** MerlinLib
+>
+> 🗂️ **Repository:** [Huziyang520/Practical-Enchantments](https://github.com/Huziyang520/Practical-Enchantments)
+>
+> 🐛 **Issues:** [GitHub Issues](https://github.com/Huziyang520/Practical-Enchantments/issues)
+>
+> 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/)
+>
+> 👤 **Author:** Huziyang520
