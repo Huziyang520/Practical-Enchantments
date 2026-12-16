@@ -59,6 +59,7 @@
 | 1.21.1 | NeoForge |
 | 26.1 – 26.2 | NeoForge + Fabric |
 | 26.3 | NeoForge + Fabric |
+| 26.4 | NeoForge + Fabric |
 
 Other versions are not planned.
 
