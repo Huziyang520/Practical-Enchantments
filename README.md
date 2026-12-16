@@ -49,7 +49,7 @@
 ### 🔧 Development Status
 
 - **Dependency:** requires only [MerlinLib](https://github.com/Huziyang520/MerlinLib), installed on both client and server.
-- **Settings:** NeoForge-side settings can all be modified in-game. For Forge and Fabric, choosing any one of Cloth Config, Jupiter, or MezzConfig will provide a visual configuration interface in-game.
+- **Settings:** On Fabric, install Forge Config API Port to open the settings screen from the mod list.
 - **Mod crossover:** the mod includes crossover content with other mods. Twilight Forest and The Aether are already supported, and more is planned. Crossover content only shows up in-game when the corresponding mod is installed.
 - **Supported versions** :
 
@@ -110,7 +110,7 @@ Other versions are not planned.
 ### 🔧 开发情况
 
 - **前置模组：** 仅需 [MerlinLib](https://github.com/Huziyang520/MerlinLib)，客户端与服务端都需要安装。
-- **设置：** NeoForge 端设置都能在游戏内修改。Forge 和 Fabric 端在 Cloth Config、Jupiter 或 MezzConfig 中任选其一即可在游戏内拥有可视化配置界面。
+- **设置：** Fabric 端需安装 Forge Config API Port，即可从模组列表打开设置界面。
 - **模组联动：** 本模组与部分模组有联动内容，目前已支持暮色森林与天境，后续还有计划。联动内容需安装对应模组后才会在游戏内可见。
 - **支持版本**：
 
@@ -120,6 +120,7 @@ Other versions are not planned.
 | 1.21.1 | NeoForge |
 | 26.1 – 26.2 | NeoForge + Fabric |
 | 26.3 | NeoForge + Fabric |
+| 26.4 | NeoForge + Fabric |
 
 其余版本暂无支持计划。
 
@@ -127,3 +128,16 @@ Other versions are not planned.
 
 - 本模组的任何问题，欢迎你在能想到的任何地方反馈给作者。
 - 如果你对新的附魔有好的创意，欢迎在 GitHub 或本页评论区告诉作者！
+
+---
+
+> **📦 Project Card / 项目卡片**
+>
+> | | |
+> |:---|:---|
+> | **Project / 项目** | Practical Enchantments |
+> | **Prerequisites / 前置模组** | MerlinLib |
+> | **Repository / 仓库** | [Huziyang520/Practical-Enchantments](https://github.com/Huziyang520/Practical-Enchantments) |
+> | **Issue tracker / 问题追踪** | [GitHub Issues](https://github.com/Huziyang520/Practical-Enchantments/issues) |
+> | **Backup feedback / 备用反馈** | [issue.mengcai.online](https://issue.mengcai.online/) |
+> | **Author / 作者** | Huziyang520 |
