@@ -1,4 +1,4 @@
-// 生存/冒险模式下真的飞起来就记「允许起飞」，不区分飞行来自哪个模组或哪件装备。
+// 飞行判断
 
 package com.practicalenchantments.advancement;
 
@@ -19,7 +19,7 @@ public final class PeFlightWatcher {
 		if (!(event.entity() instanceof ServerPlayer player)) {
 			return;
 		}
-		// 创造/旁观本身就能飞，不算；其余情况只要是「创造式飞行」状态即在飞。
+
 		if (player.isCreative() || player.isSpectator()) {
 			return;
 		}

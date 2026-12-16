@@ -136,6 +136,15 @@ public final class Tunables {
 	private static volatile int zeusStormWindowSeconds;
 	private static volatile int zeusStormDurationSeconds;
 	private static volatile int zeusStormCooldownSeconds;
+	private static volatile int thorExtraChancePercent;
+	private static volatile int thorExtraMin;
+	private static volatile int thorExtraMax;
+	private static volatile double thorExtraRadius;
+	private static volatile double thorGuaranteedDamage;
+	private static volatile int thorFireDamageReductionPercent;
+	private static volatile int thorEvolutionLapisCost;
+	private static volatile int thorEvolutionTicks;
+	private static volatile int thorEvolutionEvolveChancePercent;
 	private static volatile int eyeOfJudgmentRadiusBase;
 	private static volatile int eyeOfJudgmentRadiusPerLevel;
 	private static volatile int eyeOfJudgmentScanIntervalTicks;
@@ -322,11 +331,20 @@ public final class Tunables {
 		zeusEvolutionTicks = integer(source, "evolution_table.zeus_poseidon.ticks");
 		zeusEvolutionEvolveChancePercent = integer(source, "evolution_table.zeus_poseidon.evolve_chance_percent");
 		zeusEvolutionTransmuteChancePercent = integer(source, "evolution_table.zeus_poseidon.transmute_chance_percent");
+		thorEvolutionLapisCost = integer(source, "evolution_table.thor.lapis_cost");
+		thorEvolutionTicks = integer(source, "evolution_table.thor.ticks");
+		thorEvolutionEvolveChancePercent = integer(source, "evolution_table.thor.evolve_chance_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
 		zeusStormStrikes = integer(source, "weapon.zeus_poseidon.storm_strikes");
 		zeusStormWindowSeconds = integer(source, "weapon.zeus_poseidon.storm_window_seconds");
 		zeusStormDurationSeconds = integer(source, "weapon.zeus_poseidon.storm_duration_seconds");
 		zeusStormCooldownSeconds = integer(source, "weapon.zeus_poseidon.storm_cooldown_seconds");
+		thorExtraChancePercent = integer(source, "weapon.thor.extra_chance_percent");
+		thorExtraMin = integer(source, "weapon.thor.extra_min");
+		thorExtraMax = integer(source, "weapon.thor.extra_max");
+		thorExtraRadius = decimal(source, "weapon.thor.extra_radius");
+		thorGuaranteedDamage = decimal(source, "weapon.thor.guaranteed_damage");
+		thorFireDamageReductionPercent = integer(source, "weapon.thor.fire_damage_reduction_percent");
 		eyeOfJudgmentRadiusBase = integer(source, "armor.eye_of_judgment.radius_base");
 		eyeOfJudgmentRadiusPerLevel = integer(source, "armor.eye_of_judgment.radius_per_level");
 		eyeOfJudgmentScanIntervalTicks = integer(source, "armor.eye_of_judgment.scan_interval_ticks");
@@ -385,6 +403,9 @@ public final class Tunables {
 		// 低血线必须低于中血线：配反了就把低血线压到中线以下
 		if (executeLowHpThreshold >= executeMidHpThreshold) {
 			executeLowHpThreshold = Math.max(0.0D, executeMidHpThreshold - 0.01D);
+		}
+		if (thorExtraMax < thorExtraMin) {
+			thorExtraMax = thorExtraMin;
 		}
 		if (brightNightEnd <= brightNightStart) {
 			brightNightEnd = Math.min(24000, brightNightStart + 1);
@@ -865,6 +886,42 @@ public final class Tunables {
 
 	public static int zeusStormCooldownSeconds() {
 		return zeusStormCooldownSeconds;
+	}
+
+	public static int thorExtraChancePercent() {
+		return thorExtraChancePercent;
+	}
+
+	public static int thorExtraMin() {
+		return thorExtraMin;
+	}
+
+	public static int thorExtraMax() {
+		return thorExtraMax;
+	}
+
+	public static double thorExtraRadius() {
+		return thorExtraRadius;
+	}
+
+	public static double thorGuaranteedDamage() {
+		return thorGuaranteedDamage;
+	}
+
+	public static int thorFireDamageReductionPercent() {
+		return thorFireDamageReductionPercent;
+	}
+
+	public static int thorEvolutionLapisCost() {
+		return thorEvolutionLapisCost;
+	}
+
+	public static int thorEvolutionTicks() {
+		return thorEvolutionTicks;
+	}
+
+	public static int thorEvolutionEvolveChancePercent() {
+		return thorEvolutionEvolveChancePercent;
 	}
 
 	public static int eyeOfJudgmentRadius(int level) {

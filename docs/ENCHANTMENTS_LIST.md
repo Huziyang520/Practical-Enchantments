@@ -51,6 +51,8 @@
 | Lightning Rod | `lightning_rod` | Armour (any piece) | single | loot | — |
 | Scavenger | `scavenger` | Bows, crossbows | single | table · trade · loot | — |
 | Disarm | `disarm` | Swords, axes, spears | Ⅰ–Ⅲ | loot | — |
+| Isolation | `isolation` | Melee and ranged weapons | single | table · trade · loot | — |
+| Thor | `thor` | Axes, maces | single | evolution table only | — |
 
 ## Details
 
@@ -457,3 +459,24 @@
   item, otherwise a random inventory or armour slot. The wither, the ender dragon and the warden keep their
   gear but still panic. Projectiles do not disarm.
 - **In-game description:** Chance to make the target drop a held or worn item.
+
+### Isolation (`practical_enchantments:isolation`)
+
+- **Applies to:** melee and ranged weapons · **Levels:** single
+- **Obtained by:** enchanting table, librarian trades, loot
+- **Effect:** hitting a **leader zombie** (a zombie or zombie variant with the vanilla leader bonus) with an
+  Isolation weapon stops it from calling zombie reinforcements. Hitting a **zombified piglin** or **piglin**
+  still angers that mob, but its nearby kin are not drawn into the fight. Ranged weapons work the same way.
+- **In-game description:** Prevents zombie reinforcements and the spread of anger among piglins.
+
+### Thor (`practical_enchantments:thor`)
+
+- **Applies to:** axes and maces · **Levels:** single
+- **Obtained by:** evolution table only — an axe or mace with Sharpness V or Breach III or higher, **64 lapis**,
+  **12 seconds**, **90%** chance. Failure keeps the original enchantment; success keeps the source enchantment
+  and adds Thor.
+- **Effect:** while held, you cannot be set on fire, fire damage is reduced by **90%**, and lightning damage is
+  ignored. A melee critical hit calls a lightning bolt down on the target; there is a **10%** chance to call
+  **3–8** extra bolts within **8 blocks** of the target, and extra bolts are guaranteed when the hit deals at
+  least **30** damage. Weather and open sky do not matter.
+- **In-game description:** Critical hits call down lightning, and holding it grants immunity to lightning damage.

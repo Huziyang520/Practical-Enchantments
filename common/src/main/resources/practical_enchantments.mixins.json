@@ -46,7 +46,16 @@
     "MixinArrowfallProjectileHit",
     "MixinScavengerDrop",
     "MixinScavengerAddEntity",
-    "MixinArrowAdvancement"
+    "MixinArrowAdvancement",
+    "ThorEntityMixin",
+    "ThorLivingMixin",
+    "ThorAttackMixin",
+    "IsolationMarkMixin",
+    "IsolationZombieMixin",
+    "IsolationHurtByTargetMixin",
+    "TargetGoalAccessor",
+    "IsolationZombifiedPiglinMixin",
+    "IsolationPiglinAiMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"

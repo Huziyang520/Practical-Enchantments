@@ -30,7 +30,7 @@ public final class NeoConfig {
 			for (ConfigOption option : ConfigSchema.in(section)) {
 				String parent = option.parent();
 				if (!parent.equals(open)) {
-					if (open != null) {
+					if (open != null && !open.isEmpty()) {
 						builder.pop();
 					}
 					if (!parent.isEmpty()) {

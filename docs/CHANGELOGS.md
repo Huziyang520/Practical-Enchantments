@@ -1,3 +1,11 @@
+### 2.1.0 (2026-12-16)
+
+- Two new enchantments: Isolation (melee and ranged weapons) and Thor (axes and maces).
+- Isolation stops leader zombies from calling reinforcements and stops zombie piglins and piglins from spreading their anger to nearby kin.
+- Thor prevents ignition, reduces fire damage and grants lightning immunity while held; critical hits call down lightning, with a chance of extra bolts around the target.
+- Thor can be evolved from an axe or mace with Sharpness V or Breach III or higher, keeping the source enchantment.
+- Evolution rules carry their own lapis cost, duration and chances, configurable per enchantment.
+
 ### 2.0.3 (2026-12-15)
 
 - Every enchantment description now ends with a full stop.

@@ -49,19 +49,35 @@ public final class EvolutionCategory extends AbstractRecipeCategory<EvolutionRul
 	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, EvolutionRule rule, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.INPUT, 1, SLOT_Y)
-				.addItemStack(enchantedBook(rule.from()));
+				.addItemStack(inputStack(rule))
+				.addRichTooltipCallback((view, tooltip) -> {
+					if (rule.minSourceLevel() > 1) {
+						tooltip.add(Component.translatable("practical_enchantments.jei.evolution.min_level",
+								rule.minSourceLevel()));
+					}
+				});
 		builder.addSlot(RecipeIngredientRole.INPUT, 23, SLOT_Y)
 				.addItemStack(new ItemStack(Items.LAPIS_LAZULI, Math.max(1, rule.lapisCost())));
 		builder.addSlot(RecipeIngredientRole.OUTPUT, OUTPUT_X, SLOT_Y)
-				.addItemStack(enchantedBook(rule.to()))
-				.addRichTooltipCallback((view, tooltip) -> tooltip.add(chance("evolve", rule.evolveChance())));
-		builder.addSlot(RecipeIngredientRole.OUTPUT, TRANSMUTE_X, SLOT_Y)
-				.addItemStack(new ItemStack(Items.ENCHANTED_BOOK))
+				.addItemStack(enchantedBook(rule.to(), 1))
 				.addRichTooltipCallback((view, tooltip) -> {
-					tooltip.add(Component.translatable("practical_enchantments.jei.evolution.transmuted"));
-					tooltip.add(chance("transmute", rule.transmuteChance()));
-					tooltip.add(chance("fail", rule.failureChance()));
+					tooltip.add(chance("evolve", rule.evolveChance()));
+					if (rule.keepSource()) {
+						tooltip.add(Component.translatable("practical_enchantments.jei.evolution.keep_source"));
+					}
+					if (rule.transmuteChance() <= 0.0F) {
+						tooltip.add(chance("fail", rule.failureChance()));
+					}
 				});
+		if (rule.transmuteChance() > 0.0F) {
+			builder.addSlot(RecipeIngredientRole.OUTPUT, TRANSMUTE_X, SLOT_Y)
+					.addItemStack(new ItemStack(Items.ENCHANTED_BOOK))
+					.addRichTooltipCallback((view, tooltip) -> {
+						tooltip.add(Component.translatable("practical_enchantments.jei.evolution.transmuted"));
+						tooltip.add(chance("transmute", rule.transmuteChance()));
+						tooltip.add(chance("fail", rule.failureChance()));
+					});
+		}
 	}
 
 	@Override
@@ -78,7 +94,36 @@ public final class EvolutionCategory extends AbstractRecipeCategory<EvolutionRul
 				String.valueOf(Math.round(chance * 100.0F)));
 	}
 
-	private static ItemStack enchantedBook(Identifier enchantment) {
+	private static ItemStack inputStack(EvolutionRule rule) {
+		HolderLookup.Provider registries = registryAccess();
+		if (registries == null) {
+			return new ItemStack(Items.ENCHANTED_BOOK);
+		}
+		Holder<Enchantment> holder = registries.lookupOrThrow(Registries.ENCHANTMENT)
+				.get(ResourceKey.create(Registries.ENCHANTMENT, rule.from())).orElse(null);
+		if (holder == null) {
+			return new ItemStack(Items.ENCHANTED_BOOK);
+		}
+		ItemStack stack;
+		if (rule.requiredItemTag() == null) {
+			stack = new ItemStack(Items.ENCHANTED_BOOK);
+		} else {
+			var item = registries.lookupOrThrow(Registries.ITEM).get(rule.requiredItemTag())
+					.flatMap(tag -> tag.stream().findFirst()).map(net.minecraft.core.Holder::value).orElse(null);
+			if (item == null) {
+				return new ItemStack(Items.ENCHANTED_BOOK);
+			}
+			stack = new ItemStack(item);
+		}
+		int level = Math.max(1, Math.min(holder.value().getMaxLevel(), rule.minSourceLevel()));
+		ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+		mutable.set(holder, level);
+		stack.set(stack.is(Items.ENCHANTED_BOOK)
+				? DataComponents.STORED_ENCHANTMENTS : DataComponents.ENCHANTMENTS, mutable.toImmutable());
+		return stack;
+	}
+
+	private static ItemStack enchantedBook(Identifier enchantment, int requestedLevel) {
 		ItemStack stack = new ItemStack(Items.ENCHANTED_BOOK);
 		HolderLookup.Provider registries = registryAccess();
 		if (registries == null) {
@@ -90,7 +135,7 @@ public final class EvolutionCategory extends AbstractRecipeCategory<EvolutionRul
 			return stack;
 		}
 		ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-		mutable.set(holder, 1);
+		mutable.set(holder, Math.max(1, Math.min(holder.value().getMaxLevel(), requestedLevel)));
 		stack.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
 		return stack;
 	}

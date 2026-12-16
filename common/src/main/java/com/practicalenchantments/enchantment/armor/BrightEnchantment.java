@@ -1,4 +1,4 @@
-// 明朗附魔 只回收自己授予的那份夜视：玩家自己用 /effect give、药水、信标或其它模组 拿到的夜视（尤其是 infinite 永久夜视）一律不覆盖、不删除。
+// 明朗
 
 package com.practicalenchantments.enchantment.armor;
 

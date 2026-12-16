@@ -1,4 +1,4 @@
-// Jade 实体提示的服务端数据：只负责把仁击 / 义斩层数写进 server data。
+// 仁击 / 义斩层数
 
 package com.practicalenchantments.compat.jade;
 

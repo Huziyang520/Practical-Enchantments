@@ -190,13 +190,22 @@ public final class ConfigSchema {
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_window_seconds", 90, 5, 600),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_duration_seconds", 300, 10, 3600),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 12000, 0, 86400),
+			ConfigOption.integer("weapon", "thor.extra_chance_percent", 10, 0, 100),
+			ConfigOption.integer("weapon", "thor.extra_min", 3, 1, 16),
+			ConfigOption.integer("weapon", "thor.extra_max", 8, 1, 16),
+			ConfigOption.decimal("weapon", "thor.extra_radius", 8.0, 1, 32),
+			ConfigOption.decimal("weapon", "thor.guaranteed_damage", 30.0, 1, 1000),
+			ConfigOption.integer("weapon", "thor.fire_damage_reduction_percent", 90, 0, 100),
 			ConfigOption.bool("evolution_table", "enabled", true),
 			ConfigOption.bool("evolution_table", "absorb_drops", true),
 			ConfigOption.integer("evolution_table", "zeus_poseidon.lapis_cost", 12, 0, 64),
 			ConfigOption.integer("evolution_table", "zeus_poseidon.lapis_cost_step", 0, 0, 64),
 			ConfigOption.integer("evolution_table", "zeus_poseidon.ticks", 240, 20, 72000),
 			ConfigOption.integer("evolution_table", "zeus_poseidon.evolve_chance_percent", 75, 0, 100),
-			ConfigOption.integer("evolution_table", "zeus_poseidon.transmute_chance_percent", 5, 0, 100)
+			ConfigOption.integer("evolution_table", "zeus_poseidon.transmute_chance_percent", 5, 0, 100),
+			ConfigOption.integer("evolution_table", "thor.lapis_cost", 64, 0, 64),
+			ConfigOption.integer("evolution_table", "thor.ticks", 240, 20, 72000),
+			ConfigOption.integer("evolution_table", "thor.evolve_chance_percent", 90, 0, 100)
 	);
 
 	private static final Map<String, ConfigOption> BY_KEY;

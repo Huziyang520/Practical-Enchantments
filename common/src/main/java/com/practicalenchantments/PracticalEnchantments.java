@@ -52,6 +52,7 @@ import com.practicalenchantments.enchantment.weapon.ScavengerEnchantment;
 import com.practicalenchantments.enchantment.weapon.SmashingEnchantment;
 import com.practicalenchantments.enchantment.weapon.SniperEnchantment;
 import com.practicalenchantments.enchantment.weapon.SoulSiphonEnchantment;
+import com.practicalenchantments.enchantment.weapon.ThorEnchantment;
 import com.practicalenchantments.enchantment.weapon.TraumaEnchantment;
 import com.practicalenchantments.enchantment.weapon.VenomEnchantment;
 import com.practicalenchantments.enchantment.weapon.VerdictEnchantment;
@@ -334,6 +335,7 @@ public final class PracticalEnchantments {
 		LightningRodEnchantment.registerCallbacks(registrar, registries);
 		ScavengerEnchantment.registerCallbacks(registrar, registries);
 		DisarmEnchantment.registerCallbacks(registrar, registries);
+		ThorEnchantment.register(registries);
 	}
 
 	private static void registerLoot(int quality, float chance, String lootTable) {
