@@ -192,13 +192,11 @@ public final class ConfigSchema {
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 12000, 0, 86400),
 			ConfigOption.bool("evolution_table", "enabled", true),
 			ConfigOption.bool("evolution_table", "absorb_drops", true),
-			ConfigOption.integer("evolution_table", "base_success_percent", 75, 0, 100),
-			ConfigOption.integer("evolution_table", "base_transmute_percent", 5, 0, 100),
-			ConfigOption.integer("evolution_table", "lapis_cost_base", 8, 0, 64),
-			ConfigOption.integer("evolution_table", "lapis_cost_step", 4, 0, 64),
-			ConfigOption.integer("evolution_table", "lapis_cost_cap", 64, 1, 64),
-			ConfigOption.integer("evolution_table", "ticks_per_lapis", 20, 1, 200),
-			ConfigOption.integer("evolution_table", "duration_cap_ticks", 320, 20, 72000)
+			ConfigOption.integer("evolution_table", "zeus_poseidon.lapis_cost", 12, 0, 64),
+			ConfigOption.integer("evolution_table", "zeus_poseidon.lapis_cost_step", 0, 0, 64),
+			ConfigOption.integer("evolution_table", "zeus_poseidon.ticks", 240, 20, 72000),
+			ConfigOption.integer("evolution_table", "zeus_poseidon.evolve_chance_percent", 75, 0, 100),
+			ConfigOption.integer("evolution_table", "zeus_poseidon.transmute_chance_percent", 5, 0, 100)
 	);
 
 	private static final Map<String, ConfigOption> BY_KEY;

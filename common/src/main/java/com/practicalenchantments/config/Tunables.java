@@ -2,12 +2,17 @@
 
 package com.practicalenchantments.config;
 
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
 public final class Tunables {
 	/** 配置来源：键 → 原始文本，缺键返回 null 时用登记表里的默认值。 */
 	@FunctionalInterface
 	public interface ValueSource {
 		String get(String key);
 	}
+
+	private static final List<Runnable> RELOAD_LISTENERS = new CopyOnWriteArrayList<>();
 
 	private static volatile boolean infinityCrossbow;
 	private static volatile boolean infinityNoArrow;
@@ -121,13 +126,11 @@ public final class Tunables {
 	private static volatile int tfNightSlayerNightEnd;
 	private static volatile boolean evolutionTableEnabled;
 	private static volatile boolean evolutionTableAbsorbDrops;
-	private static volatile int evolutionBaseSuccessPercent;
-	private static volatile int evolutionBaseTransmutePercent;
-	private static volatile int evolutionLapisCostBase;
-	private static volatile int evolutionLapisCostStep;
-	private static volatile int evolutionLapisCostCap;
-	private static volatile int evolutionTicksPerLapis;
-	private static volatile int evolutionDurationCapTicks;
+	private static volatile int zeusEvolutionLapisCost;
+	private static volatile int zeusEvolutionLapisCostStep;
+	private static volatile int zeusEvolutionTicks;
+	private static volatile int zeusEvolutionEvolveChancePercent;
+	private static volatile int zeusEvolutionTransmuteChancePercent;
 	private static volatile boolean zeusRequireSky;
 	private static volatile int zeusStormStrikes;
 	private static volatile int zeusStormWindowSeconds;
@@ -314,13 +317,11 @@ public final class Tunables {
 		tfNightSlayerNightEnd = integer(source, "linked.tf_night_slayer.night_end");
 		evolutionTableEnabled = bool(source, "evolution_table.enabled");
 		evolutionTableAbsorbDrops = bool(source, "evolution_table.absorb_drops");
-		evolutionBaseSuccessPercent = integer(source, "evolution_table.base_success_percent");
-		evolutionBaseTransmutePercent = integer(source, "evolution_table.base_transmute_percent");
-		evolutionLapisCostBase = integer(source, "evolution_table.lapis_cost_base");
-		evolutionLapisCostStep = integer(source, "evolution_table.lapis_cost_step");
-		evolutionLapisCostCap = integer(source, "evolution_table.lapis_cost_cap");
-		evolutionTicksPerLapis = integer(source, "evolution_table.ticks_per_lapis");
-		evolutionDurationCapTicks = integer(source, "evolution_table.duration_cap_ticks");
+		zeusEvolutionLapisCost = integer(source, "evolution_table.zeus_poseidon.lapis_cost");
+		zeusEvolutionLapisCostStep = integer(source, "evolution_table.zeus_poseidon.lapis_cost_step");
+		zeusEvolutionTicks = integer(source, "evolution_table.zeus_poseidon.ticks");
+		zeusEvolutionEvolveChancePercent = integer(source, "evolution_table.zeus_poseidon.evolve_chance_percent");
+		zeusEvolutionTransmuteChancePercent = integer(source, "evolution_table.zeus_poseidon.transmute_chance_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
 		zeusStormStrikes = integer(source, "weapon.zeus_poseidon.storm_strikes");
 		zeusStormWindowSeconds = integer(source, "weapon.zeus_poseidon.storm_window_seconds");
@@ -393,6 +394,15 @@ public final class Tunables {
 		}
 		VanillaTweaks.apply(infinityCrossbow, infinityNoArrow, infinitySpectral);
 		VanillaTweaks.applyExtra(quickChargeBow, powerCrossbow, thornsShield);
+		for (Runnable listener : RELOAD_LISTENERS) {
+			listener.run();
+		}
+	}
+
+	public static void addReloadListener(Runnable listener) {
+		if (listener != null) {
+			RELOAD_LISTENERS.add(listener);
+		}
 	}
 
 	/** 秒转 tick，所有时长类配置统一走这里换算。 */
@@ -817,32 +827,24 @@ public final class Tunables {
 		return evolutionTableAbsorbDrops;
 	}
 
-	public static int evolutionBaseSuccessPercent() {
-		return evolutionBaseSuccessPercent;
+	public static int zeusEvolutionLapisCost() {
+		return zeusEvolutionLapisCost;
 	}
 
-	public static int evolutionBaseTransmutePercent() {
-		return evolutionBaseTransmutePercent;
+	public static int zeusEvolutionLapisCostStep() {
+		return zeusEvolutionLapisCostStep;
 	}
 
-	public static int evolutionLapisCostBase() {
-		return evolutionLapisCostBase;
+	public static int zeusEvolutionTicks() {
+		return zeusEvolutionTicks;
 	}
 
-	public static int evolutionLapisCostStep() {
-		return evolutionLapisCostStep;
+	public static int zeusEvolutionEvolveChancePercent() {
+		return zeusEvolutionEvolveChancePercent;
 	}
 
-	public static int evolutionLapisCostCap() {
-		return evolutionLapisCostCap;
-	}
-
-	public static int evolutionTicksPerLapis() {
-		return evolutionTicksPerLapis;
-	}
-
-	public static int evolutionDurationCapTicks() {
-		return evolutionDurationCapTicks;
+	public static int zeusEvolutionTransmuteChancePercent() {
+		return zeusEvolutionTransmuteChancePercent;
 	}
 
 	public static boolean zeusRequireSky() {

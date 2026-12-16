@@ -1,5 +1,4 @@
 // 进化规则表：目前只有「引雷 → 宙斯与波塞冬」一条。
-// 成本按原附魔等级缩放（4 级 + 8，上限 64），时长按成本（20 tick/个，上限 16 秒）。
 
 package com.practicalenchantments.content;
 
@@ -17,21 +16,22 @@ public final class PeEvolution {
 	public static final Identifier CHANNELING = Identifier.withDefaultNamespace("channeling");
 	public static final Identifier ZEUS_POSEIDON =
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "zeus_poseidon");
-	public static final int MAX_COST = 64;
-	public static final int MAX_TICKS = 320;
-	public static final EvolutionRule CHANNELING_TO_ZEUS_POSEIDON = channelingRule();
 	private static boolean registered;
 
 	private PeEvolution() {
 	}
 
-	private static EvolutionRule channelingRule() {
-		int cost = Math.min(Tunables.evolutionLapisCostCap(),
-				Tunables.evolutionLapisCostBase() + Tunables.evolutionLapisCostStep() * CHANNELING_MAX_LEVEL);
-		int ticks = Math.min(Tunables.evolutionDurationCapTicks(), Tunables.evolutionTicksPerLapis() * cost);
-		return new EvolutionRule(CHANNELING, ZEUS_POSEIDON,
-				Tunables.evolutionBaseSuccessPercent() / 100.0F,
-				Tunables.evolutionBaseTransmutePercent() / 100.0F, cost, ticks);
+	private static EvolutionRule buildChannelingRule() {
+		int extra = Tunables.zeusEvolutionLapisCostStep() * CHANNELING_MAX_LEVEL;
+		int cost = Tunables.zeusEvolutionLapisCost() + extra;
+		int ticks = Tunables.zeusEvolutionTicks();
+		int evolve = Tunables.zeusEvolutionEvolveChancePercent();
+		int transmute = Math.min(Tunables.zeusEvolutionTransmuteChancePercent(), 100 - evolve);
+		return new EvolutionRule(CHANNELING, ZEUS_POSEIDON, evolve / 100.0F, transmute / 100.0F, cost, ticks);
+	}
+
+	private static void refresh() {
+		MerlinApi.evolution().replace(buildChannelingRule());
 	}
 
 	public static void register() {
@@ -39,7 +39,8 @@ public final class PeEvolution {
 			return;
 		}
 		registered = true;
-		MerlinApi.evolution().register(CHANNELING_TO_ZEUS_POSEIDON);
+		Tunables.addReloadListener(PeEvolution::refresh);
+		refresh();
 		MerlinApi.evolution().exclude(
 				ZEUS_POSEIDON,
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "undying_drop"),
