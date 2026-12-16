@@ -8,5 +8,12 @@ plugins {
 allprojects {
 	repositories {
 		mavenLocal()
+		maven {
+			name = 'BMCLAPI'
+			url = 'https://bmclapi2.bangbang93.com/maven'
+			content {
+				includeGroupByRegex 'net\\.neoforged.*'
+			}
+		}
 	}
 }
