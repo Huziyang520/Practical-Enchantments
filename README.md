@@ -131,14 +131,10 @@ Other versions are not planned.
 
 ---
 
-> 📦 **Practical Enchantments**
->
-> 🧩 **Prerequisites:** MerlinLib
->
-> 🗂️ **Repository:** [Huziyang520/Practical-Enchantments](https://github.com/Huziyang520/Practical-Enchantments)
->
-> 🐛 **Issues:** [GitHub Issues](https://github.com/Huziyang520/Practical-Enchantments/issues)
->
-> 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/)
->
-> 👤 **Author:** Huziyang520
+| 📦 **Practical Enchantments** |
+|:---|
+| 🧩 **Prerequisites:** MerlinLib |
+| 🗂️ **Repository:** [Huziyang520/Practical-Enchantments](https://github.com/Huziyang520/Practical-Enchantments) |
+| 🐛 **Issues:** [GitHub Issues](https://github.com/Huziyang520/Practical-Enchantments/issues) |
+| 💬 **Backup feedback:** [issue.mengcai.online](https://issue.mengcai.online/) |
+| 👤 **Author:** Huziyang520 |
