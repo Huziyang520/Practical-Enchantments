@@ -491,5 +491,5 @@
   up a full block. Sprinting builds speed: every **2.5 seconds** the bonus grows by **10%**; once it reaches **100%** it grows
   by **25%** per 2 seconds and you take **0.2** damage every tick; at **300%** you die. Stopping the sprint
   resets the bonus to **60%**. Sprinting also wears down the chestplate faster. Moving leaves a fading
-  translucent afterimage behind you.
+  translucent, colourful afterimage behind you.
 - **In-game description:** I survived the Sandevistan. That's not normal

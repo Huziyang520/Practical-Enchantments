@@ -1,6 +1,6 @@
 ### 2.2.0 (2026-12-18)
 
-- New enchantment: Sandevistan (chestplates). Walking speed +20% and sprinting speed +60%, and sprinting keeps building speed: every 2.5 seconds the bonus grows by 10%, from 100% by 25% per 2 seconds plus 0.2 damage every tick, and at 300% you die. Sprinting lets you step up a full block, wears the chestplate down faster, and leaves fading translucent afterimages of the player behind you.
+- New enchantment: Sandevistan (chestplates). Walking speed +20% and sprinting speed +60%, and sprinting keeps building speed: every 2.5 seconds the bonus grows by 10%, from 100% by 25% per 2 seconds plus 0.2 damage every tick, and at 300% you die. Sprinting lets you step up a full block, wears the chestplate down faster, and leaves fading, colour-shifting translucent afterimages of the player behind you.
 - Sandevistan can only be evolved from a chestplate with Curse of Binding (32 lapis, 75% chance), and the curse is kept.
 - New advancement: A Friend's Wine — hand another player a bottle of Dizziness potion.
 - Zeus & Poseidon now trigger when a thrown trident strikes a creature directly, and the thunderstorm cooldown default is now 1200 seconds.
