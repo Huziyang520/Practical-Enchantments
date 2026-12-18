@@ -54,6 +54,10 @@ public final class SandevistanEnchantment {
 		if (!(event.entity() instanceof ServerPlayer player)) {
 			return;
 		}
+		if (player.isDeadOrDying()) {
+			clear(player);
+			return;
+		}
 		if (!worn(player)) {
 			clear(player);
 			return;
