@@ -189,7 +189,7 @@ public final class ConfigSchema {
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_strikes", 5, 1, 20),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_window_seconds", 90, 5, 600),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_duration_seconds", 300, 10, 3600),
-			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 12000, 0, 86400),
+			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 1200, 0, 86400),
 			ConfigOption.bool("evolution_table", "enabled", true),
 			ConfigOption.bool("evolution_table", "absorb_drops", true),
 			ConfigOption.integer("evolution_table", "base_success_percent", 75, 0, 100),

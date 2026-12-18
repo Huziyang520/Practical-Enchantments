@@ -1,29 +1,26 @@
 // 宙斯与波塞冬：三叉戟命中生物即召雷，不再要求雷雨；窗口内连续召雷可把天气变成雷暴。
-// 只从进化附魔台获得，与引雷互斥。
+// 只从进化附魔台获得，与引雷互斥。命中入口由投掷三叉戟的实体命中注入直接调用。
 
 package com.practicalenchantments.enchantment.weapon;
 
 import com.huziyang520.merlinlib.api.MerlinApi;
-import com.huziyang520.merlinlib.event.BuiltInEvents;
-import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.Tunables;
+import com.practicalenchantments.support.EnchantmentLevels;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
 
 public final class ZeusPoseidonEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":zeus_poseidon";
@@ -35,32 +32,28 @@ public final class ZeusPoseidonEnchantment {
 	}
 
 	public static void registerCallbacks(EnchantmentEventRegistrar registrar, HolderLookup.Provider registries) {
-		Holder<Enchantment> holder = PracticalEnchantments.resolveEnchantment(registries, ID);
-		registrar.register(holder, BuiltInEvents.PROJECTILE_HIT, ZeusPoseidonEnchantment::onProjectileHit);
 	}
 
-	private static void onProjectileHit(BuiltInEvents.ProjectileHitEvent event, EnchantmentContext ctx) {
-		if (!event.weapon().is(Items.TRIDENT)) {
+	/** Called from the thrown-trident entity-hit injection. */
+	public static void onTridentHit(ServerLevel level, LivingEntity attacker, LivingEntity target, ItemStack weapon) {
+		if (target == null || EnchantmentLevels.of(weapon, "zeus_poseidon") <= 0) {
 			return;
 		}
-		LivingEntity target = event.target();
-		ServerLevel level = event.level();
-		if (target == null || (Tunables.zeusRequireSky() && !level.canSeeSky(target.blockPosition()))) {
+		if (Tunables.zeusRequireSky() && !level.canSeeSky(target.blockPosition())) {
 			return;
 		}
 		LightningBolt bolt = EntityType.LIGHTNING_BOLT.spawn(level, target.blockPosition(), MobSpawnType.TRIGGERED);
-		if (bolt != null && event.attacker() instanceof ServerPlayer player) {
+		if (bolt != null && attacker instanceof ServerPlayer player) {
 			bolt.setCause(player);
 		}
-		countStrike(event);
+		countStrike(level, attacker);
 	}
 
-	private static void countStrike(BuiltInEvents.ProjectileHitEvent event) {
-		LivingEntity attacker = event.attacker();
+	private static void countStrike(ServerLevel level, LivingEntity attacker) {
 		if (attacker == null) {
 			return;
 		}
-		long now = event.level().getGameTime();
+		long now = level.getGameTime();
 		int windowTicks = Tunables.zeusStormWindowSeconds() * TICKS_PER_SECOND;
 		int cooldownTicks = Tunables.zeusStormCooldownSeconds() * TICKS_PER_SECOND;
 		Deque<Long> strikes = RECENT_STRIKES.computeIfAbsent(attacker.getUUID(), key -> new ArrayDeque<>());
@@ -77,8 +70,7 @@ public final class ZeusPoseidonEnchantment {
 			}
 			strikes.clear();
 			MerlinApi.cooldowns().trigger(attacker, STORM_COOLDOWN, cooldownTicks);
-			// 1.21.1 的天气接口在 ServerLevel 上，MinecraftServer 没有。
-			((net.minecraft.server.level.ServerLevel) event.level()).setWeatherParameters(0,
+			level.setWeatherParameters(0,
 					Tunables.zeusStormDurationSeconds() * TICKS_PER_SECOND, true, true);
 		}
 	}

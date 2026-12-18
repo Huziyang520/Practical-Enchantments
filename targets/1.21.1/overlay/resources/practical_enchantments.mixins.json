@@ -46,7 +46,8 @@
     "MixinArrowfallProjectileHit",
     "MixinScavengerDrop",
     "MixinScavengerAddEntity",
-    "MixinArrowAdvancement"
+    "MixinArrowAdvancement",
+    "ZeusTridentHitMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"

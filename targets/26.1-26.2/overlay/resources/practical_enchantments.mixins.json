@@ -48,7 +48,8 @@
     "MixinScavengerDrop",
     "MixinScavengerAddEntity",
     "MixinArrowAdvancement",
-    "PotionDurationScaleMixin"
+    "PotionDurationScaleMixin",
+    "ZeusTridentHitMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"
