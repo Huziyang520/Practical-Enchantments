@@ -64,31 +64,47 @@ public final class SandevistanEnchantment {
 		}
 		ServerLevel level = event.level();
 		State state = STATES.computeIfAbsent(player.getUUID(), key -> new State());
-		applyStepHeight(player);
 		if (!player.isSprinting()) {
 			state.resetSprint();
-			applyWalkSpeed(player);
+			clearStepHeight(player);
+			if (!state.walkApplied) {
+				applyWalkSpeed(player);
+				state.walkApplied = true;
+			}
 			updateAfterimage(player, level, state);
 			return;
 		}
+		applyStepHeight(player);
 		if (state.sprintTicks == 0) {
 			state.bonusPercent = Tunables.sandevistanSprintSpeedPercent();
+			PracticalEnchantments.info("[Sandevistan] sprint starts at {}% ({})",
+					state.bonusPercent, player.getName().getString());
 		}
 		state.sprintTicks++;
 		if (state.sprintTicks % Tunables.sandevistanRampIntervalTicks() == 0) {
+			int before = state.bonusPercent;
 			if (state.bonusPercent < Tunables.sandevistanOverloadThresholdPercent()) {
 				state.bonusPercent += Tunables.sandevistanRampPercent();
 			} else {
 				state.bonusPercent += Tunables.sandevistanOverloadRampPercent();
 			}
+			PracticalEnchantments.info("[Sandevistan] sprint bonus {}% -> {}% ({})",
+					before, state.bonusPercent, player.getName().getString());
 		}
 		if (state.bonusPercent >= Tunables.sandevistanDeathThresholdPercent()) {
 			STATES.remove(player.getUUID());
 			removeSpeedModifiers(player);
+			clearStepHeight(player);
+			PracticalEnchantments.info("[Sandevistan] death at {}% ({})",
+					state.bonusPercent, player.getName().getString());
 			kill(player, level);
 			return;
 		}
-		applySprintSpeed(player, state.bonusPercent);
+		if (state.appliedSprintPercent != state.bonusPercent) {
+			applySprintSpeed(player, state.bonusPercent);
+			state.appliedSprintPercent = state.bonusPercent;
+			state.walkApplied = false;
+		}
 		if (state.bonusPercent >= Tunables.sandevistanOverloadThresholdPercent()) {
 			state.damageTicks++;
 			if (state.damageTicks % TICKS_PER_SECOND == 0) {
@@ -190,6 +206,10 @@ public final class SandevistanEnchantment {
 	private static void clear(ServerPlayer player) {
 		STATES.remove(player.getUUID());
 		removeSpeedModifiers(player);
+		clearStepHeight(player);
+	}
+
+	private static void clearStepHeight(ServerPlayer player) {
 		AttributeInstance step = player.getAttribute(Attributes.STEP_HEIGHT);
 		if (step != null) {
 			step.removeModifier(STEP_MODIFIER);
@@ -213,6 +233,8 @@ public final class SandevistanEnchantment {
 		private int bonusPercent;
 		private int damageTicks;
 		private int afterimageTicks;
+		private int appliedSprintPercent = Integer.MIN_VALUE;
+		private boolean walkApplied;
 		private double lastX;
 		private double lastY;
 		private double lastZ;
@@ -222,6 +244,7 @@ public final class SandevistanEnchantment {
 			this.sprintTicks = 0;
 			this.bonusPercent = Tunables.sandevistanSprintSpeedPercent();
 			this.damageTicks = 0;
+			this.appliedSprintPercent = Integer.MIN_VALUE;
 		}
 
 		private void remember(ServerPlayer player) {

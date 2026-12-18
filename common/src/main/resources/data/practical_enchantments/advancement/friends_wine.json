@@ -2,7 +2,12 @@
   "parent": "practical_enchantments:root",
   "display": {
     "icon": {
-      "id": "minecraft:potion"
+      "id": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "practical_enchantments:dizziness"
+        }
+      }
     },
     "title": {
       "translate": "advancements.practical_enchantments.friends_wine.title"
