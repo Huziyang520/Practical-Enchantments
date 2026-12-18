@@ -15,7 +15,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -37,7 +36,6 @@ public final class SandevistanEnchantment {
 	private static final Identifier STEP_MODIFIER = id("sandevistan_step_height");
 	private static final Identifier DAMAGE_TYPE = id("sandevistan");
 	private static final int TICKS_PER_SECOND = 20;
-	private static final int AFTERIMAGE_COLOR = 0xFFC84D;
 	private static final Map<UUID, State> STATES = new ConcurrentHashMap<>();
 	private static Holder<Enchantment> HOLDER;
 
@@ -71,23 +69,27 @@ public final class SandevistanEnchantment {
 				applyWalkSpeed(player);
 				state.walkApplied = true;
 			}
-			updateAfterimage(player, level, state);
 			return;
 		}
 		applyStepHeight(player);
 		if (state.sprintTicks == 0) {
 			state.bonusPercent = Tunables.sandevistanSprintSpeedPercent();
+			state.nextRampTicks = Tunables.sandevistanRampIntervalTicks();
 			PracticalEnchantments.info("[Sandevistan] sprint starts at {}% ({})",
 					state.bonusPercent, player.getName().getString());
 		}
 		state.sprintTicks++;
-		if (state.sprintTicks % Tunables.sandevistanRampIntervalTicks() == 0) {
+		state.nextRampTicks--;
+		if (state.nextRampTicks <= 0) {
 			int before = state.bonusPercent;
-			if (state.bonusPercent < Tunables.sandevistanOverloadThresholdPercent()) {
+			if (before < Tunables.sandevistanOverloadThresholdPercent()) {
 				state.bonusPercent += Tunables.sandevistanRampPercent();
 			} else {
 				state.bonusPercent += Tunables.sandevistanOverloadRampPercent();
 			}
+			state.nextRampTicks = state.bonusPercent >= Tunables.sandevistanOverloadThresholdPercent()
+					? Tunables.sandevistanOverloadIntervalTicks()
+					: Tunables.sandevistanRampIntervalTicks();
 			PracticalEnchantments.info("[Sandevistan] sprint bonus {}% -> {}% ({})",
 					before, state.bonusPercent, player.getName().getString());
 		}
@@ -108,11 +110,12 @@ public final class SandevistanEnchantment {
 		if (state.bonusPercent >= Tunables.sandevistanOverloadThresholdPercent()) {
 			state.damageTicks++;
 			if (state.damageTicks % TICKS_PER_SECOND == 0) {
-				overloadDamage(player, level);
+				PracticalEnchantments.info("[Sandevistan] overload: {} damage/tick at {}% ({})",
+						Tunables.sandevistanDamagePerTick(), state.bonusPercent, player.getName().getString());
 			}
+			overloadDamage(player, level);
 		}
 		updateDurability(player);
-		updateAfterimage(player, level, state);
 	}
 
 	private static boolean worn(ServerPlayer player) {
@@ -128,7 +131,7 @@ public final class SandevistanEnchantment {
 	}
 
 	private static void overloadDamage(ServerPlayer player, ServerLevel level) {
-		float amount = (float) Tunables.sandevistanDamagePerSecond();
+		float amount = (float) Tunables.sandevistanDamagePerTick();
 		if (amount <= 0.0F || player.isDeadOrDying()) {
 			return;
 		}
@@ -187,22 +190,6 @@ public final class SandevistanEnchantment {
 		}
 	}
 
-	private static void updateAfterimage(ServerPlayer player, ServerLevel level, State state) {
-		if (!state.hasLast) {
-			state.remember(player);
-			return;
-		}
-		double dx = player.getX() - state.lastX;
-		double dz = player.getZ() - state.lastZ;
-		boolean moving = dx * dx + dz * dz > 1.0E-4D;
-		state.afterimageTicks++;
-		if (moving && state.afterimageTicks % Tunables.sandevistanAfterimageIntervalTicks() == 0) {
-			level.sendParticles(new DustParticleOptions(AFTERIMAGE_COLOR, 1.2F),
-					state.lastX, state.lastY + 1.0D, state.lastZ, 1, 0.0D, 0.0D, 0.0D, 0.0D);
-		}
-		state.remember(player);
-	}
-
 	private static void clear(ServerPlayer player) {
 		STATES.remove(player.getUUID());
 		removeSpeedModifiers(player);
@@ -231,27 +218,17 @@ public final class SandevistanEnchantment {
 	private static final class State {
 		private int sprintTicks;
 		private int bonusPercent;
+		private int nextRampTicks;
 		private int damageTicks;
-		private int afterimageTicks;
 		private int appliedSprintPercent = Integer.MIN_VALUE;
 		private boolean walkApplied;
-		private double lastX;
-		private double lastY;
-		private double lastZ;
-		private boolean hasLast;
 
 		private void resetSprint() {
 			this.sprintTicks = 0;
 			this.bonusPercent = Tunables.sandevistanSprintSpeedPercent();
+			this.nextRampTicks = 0;
 			this.damageTicks = 0;
 			this.appliedSprintPercent = Integer.MIN_VALUE;
-		}
-
-		private void remember(ServerPlayer player) {
-			this.lastX = player.getX();
-			this.lastY = player.getY();
-			this.lastZ = player.getZ();
-			this.hasLast = true;
 		}
 	}
 }

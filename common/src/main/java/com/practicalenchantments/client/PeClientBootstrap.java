@@ -8,5 +8,6 @@ public final class PeClientBootstrap {
 
 	public static void tick() {
 		EyeOfJudgmentClient.tick();
+		SandevistanAfterimageClient.tick();
 	}
 }

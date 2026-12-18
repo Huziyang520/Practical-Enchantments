@@ -150,9 +150,10 @@ public final class Tunables {
 	private static volatile int sandevistanRampPercent;
 	private static volatile int sandevistanRampIntervalTicks;
 	private static volatile int sandevistanOverloadRampPercent;
+	private static volatile int sandevistanOverloadIntervalTicks;
 	private static volatile int sandevistanOverloadThresholdPercent;
 	private static volatile int sandevistanDeathThresholdPercent;
-	private static volatile double sandevistanDamagePerSecond;
+	private static volatile double sandevistanDamagePerTick;
 	private static volatile int sandevistanSprintDurabilityChancePercent;
 	private static volatile double sandevistanStepHeight;
 	private static volatile int sandevistanAfterimageIntervalTicks;
@@ -356,9 +357,10 @@ public final class Tunables {
 		sandevistanRampPercent = integer(source, "armor.sandevistan.ramp_percent");
 		sandevistanRampIntervalTicks = integer(source, "armor.sandevistan.ramp_interval_ticks");
 		sandevistanOverloadRampPercent = integer(source, "armor.sandevistan.overload_ramp_percent");
+		sandevistanOverloadIntervalTicks = integer(source, "armor.sandevistan.overload_interval_ticks");
 		sandevistanOverloadThresholdPercent = integer(source, "armor.sandevistan.overload_threshold_percent");
 		sandevistanDeathThresholdPercent = integer(source, "armor.sandevistan.death_threshold_percent");
-		sandevistanDamagePerSecond = decimal(source, "armor.sandevistan.damage_per_second");
+		sandevistanDamagePerTick = decimal(source, "armor.sandevistan.damage_per_tick");
 		sandevistanSprintDurabilityChancePercent = integer(source, "armor.sandevistan.sprint_durability_chance_percent");
 		sandevistanStepHeight = decimal(source, "armor.sandevistan.step_height");
 		sandevistanAfterimageIntervalTicks = integer(source, "armor.sandevistan.afterimage_interval_ticks");
@@ -978,6 +980,10 @@ public final class Tunables {
 		return sandevistanOverloadRampPercent;
 	}
 
+	public static int sandevistanOverloadIntervalTicks() {
+		return Math.max(1, sandevistanOverloadIntervalTicks);
+	}
+
 	public static int sandevistanOverloadThresholdPercent() {
 		return sandevistanOverloadThresholdPercent;
 	}
@@ -986,8 +992,8 @@ public final class Tunables {
 		return sandevistanDeathThresholdPercent;
 	}
 
-	public static double sandevistanDamagePerSecond() {
-		return sandevistanDamagePerSecond;
+	public static double sandevistanDamagePerTick() {
+		return sandevistanDamagePerTick;
 	}
 
 	public static int sandevistanSprintDurabilityChancePercent() {
