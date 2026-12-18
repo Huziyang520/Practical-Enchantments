@@ -55,7 +55,8 @@
     "IsolationHurtByTargetMixin",
     "TargetGoalAccessor",
     "IsolationZombifiedPiglinMixin",
-    "IsolationPiglinAiMixin"
+    "IsolationPiglinAiMixin",
+    "ZeusTridentHitMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"

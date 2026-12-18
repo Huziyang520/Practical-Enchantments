@@ -189,7 +189,7 @@ public final class ConfigSchema {
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_strikes", 5, 1, 20),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_window_seconds", 90, 5, 600),
 			ConfigOption.integer("weapon", "zeus_poseidon.storm_duration_seconds", 300, 10, 3600),
-			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 12000, 0, 86400),
+			ConfigOption.integer("weapon", "zeus_poseidon.storm_cooldown_seconds", 1200, 0, 86400),
 			ConfigOption.integer("weapon", "thor.extra_chance_percent", 10, 0, 100),
 			ConfigOption.integer("weapon", "thor.extra_min", 3, 1, 16),
 			ConfigOption.integer("weapon", "thor.extra_max", 8, 1, 16),
