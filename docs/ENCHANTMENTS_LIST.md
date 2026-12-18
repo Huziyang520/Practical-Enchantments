@@ -53,6 +53,7 @@
 | Disarm | `disarm` | Swords, axes, spears | Ⅰ–Ⅲ | loot | — |
 | Isolation | `isolation` | Melee and ranged weapons | single | table · trade · loot | — |
 | Thor | `thor` | Axes, maces | single | evolution table only | — |
+| Sandevistan | `sandevistan` | Chestplates | single | evolution table only | — |
 
 ## Details
 
@@ -480,3 +481,15 @@
   **3–8** extra bolts within **8 blocks** of the target, and extra bolts are guaranteed when the hit deals at
   least **30** damage. Weather and open sky do not matter.
 - **In-game description:** Critical hits call down lightning, and holding it grants immunity to lightning damage.
+
+### Sandevistan (`practical_enchantments:sandevistan`)
+
+- **Applies to:** chestplates · **Levels:** single
+- **Obtained by:** evolution table only — a chestplate with Curse of Binding, **32 lapis**, **12 seconds**,
+  **75%** chance. Success keeps Curse of Binding; failure keeps the source enchantment.
+- **Effect:** while worn, walking speed is **+20%** and sprinting speed is **+60%**, and you can step up a full
+  block. Sprinting builds speed: every **5 seconds** the bonus grows by **5%**; once it reaches **100%** it grows
+  by **10%** per 5 seconds and you take **2** damage every second; at **200%** you die. Stopping the sprint
+  resets the bonus to **60%**. Sprinting also wears down the chestplate faster. Moving leaves an afterimage
+  behind you.
+- **In-game description:** I survived the Sandevistan. That's not normal

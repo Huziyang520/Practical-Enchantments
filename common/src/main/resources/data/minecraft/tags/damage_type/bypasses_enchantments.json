@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "practical_enchantments:verdict"
+    "practical_enchantments:verdict",
+    "practical_enchantments:sandevistan"
   ]
 }

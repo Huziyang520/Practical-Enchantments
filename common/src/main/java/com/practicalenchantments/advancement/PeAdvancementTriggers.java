@@ -97,6 +97,10 @@ public final class PeAdvancementTriggers {
 		AdvancementApi.trigger(player, PeAdvancementIds.C_INTIMIDATE_IRON_GOLEM);
 	}
 
+	public static void friendsWine(ServerPlayer giver) {
+		AdvancementApi.trigger(giver, PeAdvancementIds.C_FRIENDS_WINE);
+	}
+
 	private static boolean holdsEnchantedItem(ServerPlayer player) {
 		for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
 			if (hasEnchantment(stack)) {

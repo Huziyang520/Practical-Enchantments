@@ -29,6 +29,7 @@ import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
 import com.practicalenchantments.enchantment.armor.LightningRodEnchantment;
 import com.practicalenchantments.enchantment.armor.MutualDestructionEnchantment;
 import com.practicalenchantments.enchantment.armor.ObsidianWalkerEnchantment;
+import com.practicalenchantments.enchantment.armor.SandevistanEnchantment;
 import com.practicalenchantments.enchantment.armor.WildfireEnchantment;
 import com.practicalenchantments.enchantment.linked.LinkedEnchantments;
 import com.practicalenchantments.enchantment.support.AiRules;
@@ -336,6 +337,7 @@ public final class PracticalEnchantments {
 		ScavengerEnchantment.registerCallbacks(registrar, registries);
 		DisarmEnchantment.registerCallbacks(registrar, registries);
 		ThorEnchantment.register(registries);
+		SandevistanEnchantment.registerCallbacks(registrar, registries);
 	}
 
 	private static void registerLoot(int quality, float chance, String lootTable) {

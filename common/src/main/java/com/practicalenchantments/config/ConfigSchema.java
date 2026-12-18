@@ -196,6 +196,17 @@ public final class ConfigSchema {
 			ConfigOption.decimal("weapon", "thor.extra_radius", 8.0, 1, 32),
 			ConfigOption.decimal("weapon", "thor.guaranteed_damage", 30.0, 1, 1000),
 			ConfigOption.integer("weapon", "thor.fire_damage_reduction_percent", 90, 0, 100),
+			ConfigOption.integer("armor", "sandevistan.walk_speed_percent", 20, 0, 200),
+			ConfigOption.integer("armor", "sandevistan.sprint_speed_percent", 60, 0, 200),
+			ConfigOption.integer("armor", "sandevistan.ramp_percent", 5, 0, 100),
+			ConfigOption.integer("armor", "sandevistan.ramp_interval_ticks", 100, 20, 12000),
+			ConfigOption.integer("armor", "sandevistan.overload_ramp_percent", 10, 0, 100),
+			ConfigOption.integer("armor", "sandevistan.overload_threshold_percent", 100, 1, 1000),
+			ConfigOption.integer("armor", "sandevistan.death_threshold_percent", 200, 1, 2000),
+			ConfigOption.decimal("armor", "sandevistan.damage_per_second", 2.0, 0, 100),
+			ConfigOption.integer("armor", "sandevistan.sprint_durability_chance_percent", 4, 0, 100),
+			ConfigOption.decimal("armor", "sandevistan.step_height", 1.0, 0.6, 2),
+			ConfigOption.integer("armor", "sandevistan.afterimage_interval_ticks", 2, 1, 20),
 			ConfigOption.bool("evolution_table", "enabled", true),
 			ConfigOption.bool("evolution_table", "absorb_drops", true),
 			ConfigOption.integer("evolution_table", "zeus_poseidon.lapis_cost", 12, 0, 64),
@@ -205,7 +216,10 @@ public final class ConfigSchema {
 			ConfigOption.integer("evolution_table", "zeus_poseidon.transmute_chance_percent", 5, 0, 100),
 			ConfigOption.integer("evolution_table", "thor.lapis_cost", 64, 0, 64),
 			ConfigOption.integer("evolution_table", "thor.ticks", 240, 20, 72000),
-			ConfigOption.integer("evolution_table", "thor.evolve_chance_percent", 90, 0, 100)
+			ConfigOption.integer("evolution_table", "thor.evolve_chance_percent", 90, 0, 100),
+			ConfigOption.integer("evolution_table", "sandevistan.lapis_cost", 32, 0, 64),
+			ConfigOption.integer("evolution_table", "sandevistan.ticks", 240, 20, 72000),
+			ConfigOption.integer("evolution_table", "sandevistan.evolve_chance_percent", 75, 0, 100)
 	);
 
 	private static final Map<String, ConfigOption> BY_KEY;

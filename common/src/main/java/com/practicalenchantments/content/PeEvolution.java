@@ -1,4 +1,4 @@
-// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V+ / 破甲 III+ 的斧或重锤 → 索尔。
+// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V+ / 破甲 III+ 的斧或重锤 → 索尔，绑定诅咒的胸甲 → 斯安威斯坦。
 
 package com.practicalenchantments.content;
 
@@ -24,8 +24,13 @@ public final class PeEvolution {
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "zeus_poseidon");
 	public static final Identifier THOR =
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor");
+	public static final Identifier SANDEVISTAN =
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan");
+	public static final Identifier BINDING_CURSE = Identifier.withDefaultNamespace("binding_curse");
 	public static final TagKey<Item> THOR_WEAPONS = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_weapons"));
+	public static final TagKey<Item> SANDEVISTAN_CHESTPLATES = TagKey.create(Registries.ITEM,
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan_chestplates"));
 	private static boolean registered;
 
 	private PeEvolution() {
@@ -49,6 +54,14 @@ public final class PeEvolution {
 		MerlinApi.evolution().replace(buildChannelingRule());
 		MerlinApi.evolution().replace(buildThorRule(SHARPNESS, SHARPNESS_MIN_LEVEL));
 		MerlinApi.evolution().replace(buildThorRule(BREACH, BREACH_MIN_LEVEL));
+		MerlinApi.evolution().replace(buildSandevistanRule());
+	}
+
+	private static EvolutionRule buildSandevistanRule() {
+		return new EvolutionRule(BINDING_CURSE, SANDEVISTAN,
+				Tunables.sandevistanEvolutionEvolveChancePercent() / 100.0F, 0.0F,
+				Tunables.sandevistanEvolutionLapisCost(), Tunables.sandevistanEvolutionTicks(),
+				1, true, SANDEVISTAN_CHESTPLATES);
 	}
 
 	public static void register() {

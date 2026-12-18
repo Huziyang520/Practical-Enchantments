@@ -145,6 +145,20 @@ public final class Tunables {
 	private static volatile int thorEvolutionLapisCost;
 	private static volatile int thorEvolutionTicks;
 	private static volatile int thorEvolutionEvolveChancePercent;
+	private static volatile int sandevistanWalkSpeedPercent;
+	private static volatile int sandevistanSprintSpeedPercent;
+	private static volatile int sandevistanRampPercent;
+	private static volatile int sandevistanRampIntervalTicks;
+	private static volatile int sandevistanOverloadRampPercent;
+	private static volatile int sandevistanOverloadThresholdPercent;
+	private static volatile int sandevistanDeathThresholdPercent;
+	private static volatile double sandevistanDamagePerSecond;
+	private static volatile int sandevistanSprintDurabilityChancePercent;
+	private static volatile double sandevistanStepHeight;
+	private static volatile int sandevistanAfterimageIntervalTicks;
+	private static volatile int sandevistanEvolutionLapisCost;
+	private static volatile int sandevistanEvolutionTicks;
+	private static volatile int sandevistanEvolutionEvolveChancePercent;
 	private static volatile int eyeOfJudgmentRadiusBase;
 	private static volatile int eyeOfJudgmentRadiusPerLevel;
 	private static volatile int eyeOfJudgmentScanIntervalTicks;
@@ -334,6 +348,20 @@ public final class Tunables {
 		thorEvolutionLapisCost = integer(source, "evolution_table.thor.lapis_cost");
 		thorEvolutionTicks = integer(source, "evolution_table.thor.ticks");
 		thorEvolutionEvolveChancePercent = integer(source, "evolution_table.thor.evolve_chance_percent");
+		sandevistanEvolutionLapisCost = integer(source, "evolution_table.sandevistan.lapis_cost");
+		sandevistanEvolutionTicks = integer(source, "evolution_table.sandevistan.ticks");
+		sandevistanEvolutionEvolveChancePercent = integer(source, "evolution_table.sandevistan.evolve_chance_percent");
+		sandevistanWalkSpeedPercent = integer(source, "armor.sandevistan.walk_speed_percent");
+		sandevistanSprintSpeedPercent = integer(source, "armor.sandevistan.sprint_speed_percent");
+		sandevistanRampPercent = integer(source, "armor.sandevistan.ramp_percent");
+		sandevistanRampIntervalTicks = integer(source, "armor.sandevistan.ramp_interval_ticks");
+		sandevistanOverloadRampPercent = integer(source, "armor.sandevistan.overload_ramp_percent");
+		sandevistanOverloadThresholdPercent = integer(source, "armor.sandevistan.overload_threshold_percent");
+		sandevistanDeathThresholdPercent = integer(source, "armor.sandevistan.death_threshold_percent");
+		sandevistanDamagePerSecond = decimal(source, "armor.sandevistan.damage_per_second");
+		sandevistanSprintDurabilityChancePercent = integer(source, "armor.sandevistan.sprint_durability_chance_percent");
+		sandevistanStepHeight = decimal(source, "armor.sandevistan.step_height");
+		sandevistanAfterimageIntervalTicks = integer(source, "armor.sandevistan.afterimage_interval_ticks");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
 		zeusStormStrikes = integer(source, "weapon.zeus_poseidon.storm_strikes");
 		zeusStormWindowSeconds = integer(source, "weapon.zeus_poseidon.storm_window_seconds");
@@ -406,6 +434,12 @@ public final class Tunables {
 		}
 		if (thorExtraMax < thorExtraMin) {
 			thorExtraMax = thorExtraMin;
+		}
+		if (sandevistanDeathThresholdPercent <= sandevistanOverloadThresholdPercent) {
+			sandevistanDeathThresholdPercent = sandevistanOverloadThresholdPercent + 1;
+		}
+		if (sandevistanStepHeight < 0.6D) {
+			sandevistanStepHeight = 0.6D;
 		}
 		if (brightNightEnd <= brightNightStart) {
 			brightNightEnd = Math.min(24000, brightNightStart + 1);
@@ -922,6 +956,62 @@ public final class Tunables {
 
 	public static int thorEvolutionEvolveChancePercent() {
 		return thorEvolutionEvolveChancePercent;
+	}
+
+	public static int sandevistanWalkSpeedPercent() {
+		return sandevistanWalkSpeedPercent;
+	}
+
+	public static int sandevistanSprintSpeedPercent() {
+		return sandevistanSprintSpeedPercent;
+	}
+
+	public static int sandevistanRampPercent() {
+		return sandevistanRampPercent;
+	}
+
+	public static int sandevistanRampIntervalTicks() {
+		return Math.max(1, sandevistanRampIntervalTicks);
+	}
+
+	public static int sandevistanOverloadRampPercent() {
+		return sandevistanOverloadRampPercent;
+	}
+
+	public static int sandevistanOverloadThresholdPercent() {
+		return sandevistanOverloadThresholdPercent;
+	}
+
+	public static int sandevistanDeathThresholdPercent() {
+		return sandevistanDeathThresholdPercent;
+	}
+
+	public static double sandevistanDamagePerSecond() {
+		return sandevistanDamagePerSecond;
+	}
+
+	public static int sandevistanSprintDurabilityChancePercent() {
+		return sandevistanSprintDurabilityChancePercent;
+	}
+
+	public static double sandevistanStepHeight() {
+		return sandevistanStepHeight;
+	}
+
+	public static int sandevistanAfterimageIntervalTicks() {
+		return Math.max(1, sandevistanAfterimageIntervalTicks);
+	}
+
+	public static int sandevistanEvolutionLapisCost() {
+		return sandevistanEvolutionLapisCost;
+	}
+
+	public static int sandevistanEvolutionTicks() {
+		return sandevistanEvolutionTicks;
+	}
+
+	public static int sandevistanEvolutionEvolveChancePercent() {
+		return sandevistanEvolutionEvolveChancePercent;
 	}
 
 	public static int eyeOfJudgmentRadius(int level) {
