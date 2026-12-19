@@ -1,8 +1,9 @@
 ### 2.3.0 (2026-12-19)
 
-- Sandevistan afterimages are paler: colour saturation (default 55%) and opacity (default 60%) are now settings.
-- Sandevistan now tears at the screen once its sprint speed bonus passes the glitch line (100% by default): glitch lines and colour blocks flicker across the screen and get denser and brighter as the bonus climbs towards the death line. The glitch line and its intensity are settings too.
+- Sandevistan afterimages are paler: their colour saturation is now a setting (default 45%).
+- Sandevistan now tears at the screen once its sprint speed bonus passes the glitch line (100% by default): glitch blocks, tear bands and jagged lines flicker across the screen and get bigger and deeper as the bonus climbs towards the death line. The glitch line and its intensity are settings too.
 - New hidden advancement: Born Fearless — reach a 200% Sandevistan sprint speed bonus.
+- Advancement descriptions no longer end with a full stop, and the root advancement now uses the leather book bag icon.
 
 ### 2.2.0 (2026-12-18)
 

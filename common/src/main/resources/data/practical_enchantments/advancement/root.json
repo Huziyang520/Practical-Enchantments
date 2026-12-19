@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:enchanted_book"
+      "id": "practical_enchantments:book_bag_leather"
     },
     "title": {
       "translate": "advancements.practical_enchantments.root.title"
