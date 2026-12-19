@@ -12,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 public final class PeEffects {
 	public static final Identifier PANIC = id("panic");
 	public static final Identifier DIZZINESS = id("dizziness");
+	public static final Identifier SUPER_ARMOR = id("super_armor");
 	public static final Identifier PANIC_POTION = id("panic");
 	public static final Identifier LONG_PANIC_POTION = id("long_panic");
 	public static final Identifier DIZZINESS_POTION = id("dizziness");
@@ -26,6 +27,10 @@ public final class PeEffects {
 
 	public static boolean hasDizziness(LivingEntity entity) {
 		return has(entity, DIZZINESS);
+	}
+
+	public static boolean hasSuperArmor(LivingEntity entity) {
+		return has(entity, SUPER_ARMOR);
 	}
 
 	public static boolean has(LivingEntity entity, Identifier effectId) {

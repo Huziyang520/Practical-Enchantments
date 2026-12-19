@@ -57,7 +57,9 @@
     "IsolationZombifiedPiglinMixin",
     "IsolationPiglinAiMixin",
     "ZeusTridentHitMixin",
-    "FriendsWinePickupMixin"
+    "FriendsWinePickupMixin",
+    "SuperArmorMixin",
+    "SuperArmorHurtFlashMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing"

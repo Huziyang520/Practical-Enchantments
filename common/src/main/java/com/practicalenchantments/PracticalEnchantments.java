@@ -15,6 +15,7 @@ import com.practicalenchantments.content.AmuletLoot;
 import com.practicalenchantments.content.BleedContent;
 import com.practicalenchantments.content.BookBagLoot;
 import com.practicalenchantments.content.DizzinessContent;
+import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.content.PanicContent;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.PeEvolution;
@@ -93,6 +94,7 @@ public final class PracticalEnchantments {
 		RotContent.register();
 		PanicContent.register();
 		DizzinessContent.register();
+		SuperArmorContent.register();
 		AmuletScanSource.register();
 		LinkedEnchantments.registerContent();
 		WrathContent.register();

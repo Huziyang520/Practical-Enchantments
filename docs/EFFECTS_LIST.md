@@ -9,6 +9,7 @@
 | Rot | `rot` | harmful | 25 s per stack | Damage over time that also wears armour down |
 | Panic | `panic` | harmful | 45 s · 75 s with redstone | Dropped items cannot be picked up |
 | Dizziness | `dizziness` | harmful | 30 s · 60 s with redstone | Movement inputs are reversed and sprinting is disabled |
+| Super Armor | `super_armor` | beneficial | while sprinting with Sandevistan | Taking damage costs health and nothing else |
 
 ## Details
 
@@ -67,6 +68,16 @@
 - **Icon colour:** sea green
 - **In-game name:** Dizziness
 - **Potion:** Potion of Dizziness, brewed from an Awkward Potion and a Warped Fungus
+
+### Super Armor (`practical_enchantments:super_armor`)
+
+- **Kind:** beneficial, no amplifier
+- **Source:** applied while sprinting with Sandevistan worn, and removed when the sprint ends
+- **Effect:** taking damage costs health and nothing else — no knockback, no hurt flash or camera shake,
+  no hurt sound, and the sprint is not interrupted
+- **Icon colour:** warm orange
+- **In-game name:** Super Armor
+- **Potion:** none
 
 ## Potions
 

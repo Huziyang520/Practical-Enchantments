@@ -492,5 +492,7 @@
   by **25%** per 2 seconds and you take **0.2** damage every tick; at **300%** you die. Stopping the sprint
   resets the bonus to **60%**. Sprinting also wears down the chestplate faster. Moving leaves a fading
   translucent, colourful afterimage behind you. Once the sprint bonus passes a set line, glitch lines flicker
-  across the screen and grow stronger with speed.
+  across the screen and grow stronger with speed. Sprinting also grants the **Super Armor** effect: while it
+  is active, taking damage costs health and nothing else — no knockback, no hurt flash or sound, and no
+  interrupted sprint.
 - **In-game description:** I survived the Sandevistan. That's not normal

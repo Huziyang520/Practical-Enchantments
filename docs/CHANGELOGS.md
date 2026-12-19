@@ -1,7 +1,9 @@
 ### 2.3.0 (2026-12-19)
 
 - Sandevistan afterimages are paler: their colour saturation is now a setting (default 45%).
+- Sandevistan afterimages now replay the renderer's layers, so armour, held items and equipped trinkets or backpacks are shown too.
 - Sandevistan now tears at the screen once its sprint speed bonus passes the glitch line (100% by default): glitch blocks, tear bands and jagged lines flicker across the screen and get bigger and deeper as the bonus climbs towards the death line. The glitch line and its intensity are settings too.
+- Sandevistan sprinting now grants Super Armor: while it is active, taking damage costs health and nothing else — no knockback, no hurt flash or sound, and no interrupted sprint.
 - New hidden advancement: Born Fearless — reach a 200% Sandevistan sprint speed bonus.
 - Advancement descriptions no longer end with a full stop, and the root advancement now uses the leather book bag icon.
 

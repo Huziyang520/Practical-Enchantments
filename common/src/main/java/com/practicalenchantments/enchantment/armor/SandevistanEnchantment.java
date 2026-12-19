@@ -10,6 +10,7 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.AmuletSupport;
+import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.network.SandevistanSyncSender;
 import com.practicalenchantments.support.EnchantmentLevels;
 import java.util.Map;
@@ -65,6 +66,7 @@ public final class SandevistanEnchantment {
 		ServerLevel level = event.level();
 		State state = STATES.computeIfAbsent(player.getUUID(), key -> new State());
 		if (!player.isSprinting()) {
+			SuperArmorContent.remove(player);
 			state.resetSprint();
 			sync(player, state, 0);
 			clearStepHeight(player);
@@ -75,6 +77,7 @@ public final class SandevistanEnchantment {
 			return;
 		}
 		applyStepHeight(player);
+		SuperArmorContent.apply(player);
 		if (state.sprintTicks == 0) {
 			state.bonusPercent = Tunables.sandevistanSprintSpeedPercent();
 			state.nextRampTicks = Tunables.sandevistanRampIntervalTicks();
@@ -198,6 +201,7 @@ public final class SandevistanEnchantment {
 	}
 
 	private static void clear(ServerPlayer player) {
+		SuperArmorContent.remove(player);
 		State state = STATES.remove(player.getUUID());
 		if (state != null) {
 			sync(player, state, 0);
