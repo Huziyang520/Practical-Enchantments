@@ -1,10 +1,6 @@
 # Practical Enchantments
 
-![Practical Enchantments](https://raw.githubusercontent.com/Huziyang520/Practical-Enchantments/master/promo/banner.png)
-
 **English** | [简体中文](#简体中文)
-
-![Amulets, book bags and the bag interface](https://raw.githubusercontent.com/Huziyang520/Practical-Enchantments/master/promo/items.png)
 
 ---
 
@@ -57,9 +53,7 @@
 |---|---|
 | 1.20.1 | Forge |
 | 1.21.1 | NeoForge |
-| 26.1 – 26.2 | NeoForge + Fabric |
-| 26.3 | NeoForge + Fabric |
-| 26.4 | NeoForge + Fabric |
+| 26.X | NeoForge + Fabric |
 
 Other versions are not planned.
 
@@ -118,9 +112,7 @@ Other versions are not planned.
 |---|---|
 | 1.20.1 | Forge |
 | 1.21.1 | NeoForge |
-| 26.1 – 26.2 | NeoForge + Fabric |
-| 26.3 | NeoForge + Fabric |
-| 26.4 | NeoForge + Fabric |
+| 26.X | NeoForge + Fabric |
 
 其余版本暂无支持计划。
 

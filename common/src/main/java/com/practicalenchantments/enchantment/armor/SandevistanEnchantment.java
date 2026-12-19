@@ -7,8 +7,10 @@ import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.huziyang520.merlinlib.event.GlobalEvents;
 import com.huziyang520.merlinlib.event.LivingEntityTickEvent;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.AmuletSupport;
+import com.practicalenchantments.network.SandevistanSyncSender;
 import com.practicalenchantments.support.EnchantmentLevels;
 import java.util.Map;
 import java.util.UUID;
@@ -64,6 +66,7 @@ public final class SandevistanEnchantment {
 		State state = STATES.computeIfAbsent(player.getUUID(), key -> new State());
 		if (!player.isSprinting()) {
 			state.resetSprint();
+			sync(player, state, 0);
 			clearStepHeight(player);
 			if (!state.walkApplied) {
 				applyWalkSpeed(player);
@@ -77,6 +80,7 @@ public final class SandevistanEnchantment {
 			state.nextRampTicks = Tunables.sandevistanRampIntervalTicks();
 			PracticalEnchantments.info("[Sandevistan] sprint starts at {}% ({})",
 					state.bonusPercent, player.getName().getString());
+			sync(player, state, state.bonusPercent);
 		}
 		state.sprintTicks++;
 		state.nextRampTicks--;
@@ -92,8 +96,11 @@ public final class SandevistanEnchantment {
 					: Tunables.sandevistanRampIntervalTicks();
 			PracticalEnchantments.info("[Sandevistan] sprint bonus {}% -> {}% ({})",
 					before, state.bonusPercent, player.getName().getString());
+			PeAdvancementTriggers.sandevistanBonus(player, state.bonusPercent);
+			sync(player, state, state.bonusPercent);
 		}
 		if (state.bonusPercent >= Tunables.sandevistanDeathThresholdPercent()) {
+			sync(player, state, 0);
 			STATES.remove(player.getUUID());
 			removeSpeedModifiers(player);
 			clearStepHeight(player);
@@ -191,9 +198,20 @@ public final class SandevistanEnchantment {
 	}
 
 	private static void clear(ServerPlayer player) {
-		STATES.remove(player.getUUID());
+		State state = STATES.remove(player.getUUID());
+		if (state != null) {
+			sync(player, state, 0);
+		}
 		removeSpeedModifiers(player);
 		clearStepHeight(player);
+	}
+
+	private static void sync(ServerPlayer player, State state, int bonusPercent) {
+		if (state.syncedBonus == bonusPercent) {
+			return;
+		}
+		state.syncedBonus = bonusPercent;
+		SandevistanSyncSender.send(player, bonusPercent);
 	}
 
 	private static void clearStepHeight(ServerPlayer player) {
@@ -221,6 +239,7 @@ public final class SandevistanEnchantment {
 		private int nextRampTicks;
 		private int damageTicks;
 		private int appliedSprintPercent = Integer.MIN_VALUE;
+		private int syncedBonus;
 		private boolean walkApplied;
 
 		private void resetSprint() {

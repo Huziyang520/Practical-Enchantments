@@ -2,6 +2,8 @@
 
 package com.practicalenchantments.client;
 
+import net.minecraft.client.Minecraft;
+
 public final class PeClientBootstrap {
 	private PeClientBootstrap() {
 	}
@@ -9,5 +11,8 @@ public final class PeClientBootstrap {
 	public static void tick() {
 		EyeOfJudgmentClient.tick();
 		SandevistanAfterimageClient.tick();
+		if (Minecraft.getInstance().player == null) {
+			SandevistanGlitchState.setBonusPercent(0);
+		}
 	}
 }

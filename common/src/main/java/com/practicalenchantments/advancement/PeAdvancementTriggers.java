@@ -17,6 +17,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 public final class PeAdvancementTriggers {
 	public static final int BIG_BOW_DAMAGE = 60;
 	public static final int ROT_LAYER_TARGET = 100;
+	public static final int SANDEVISTAN_BONUS_TARGET = 200;
 
 	// 腐毒层数按施加者累计，不按单个目标当前层数（层会随时间掉光）。
 	private static final Map<UUID, Integer> ROT_APPLIED = new ConcurrentHashMap<>();
@@ -99,6 +100,12 @@ public final class PeAdvancementTriggers {
 
 	public static void friendsWine(ServerPlayer giver) {
 		AdvancementApi.trigger(giver, PeAdvancementIds.C_FRIENDS_WINE);
+	}
+
+	public static void sandevistanBonus(ServerPlayer player, int bonusPercent) {
+		if (bonusPercent >= SANDEVISTAN_BONUS_TARGET) {
+			AdvancementApi.trigger(player, PeAdvancementIds.C_SANDEVISTAN_200);
+		}
 	}
 
 	private static boolean holdsEnchantedItem(ServerPlayer player) {

@@ -157,6 +157,10 @@ public final class Tunables {
 	private static volatile int sandevistanSprintDurabilityChancePercent;
 	private static volatile double sandevistanStepHeight;
 	private static volatile int sandevistanAfterimageIntervalTicks;
+	private static volatile int sandevistanAfterimageSaturationPercent;
+	private static volatile int sandevistanAfterimageAlphaPercent;
+	private static volatile int sandevistanGlitchThresholdPercent;
+	private static volatile int sandevistanGlitchIntensityPercent;
 	private static volatile int sandevistanEvolutionLapisCost;
 	private static volatile int sandevistanEvolutionTicks;
 	private static volatile int sandevistanEvolutionEvolveChancePercent;
@@ -364,6 +368,10 @@ public final class Tunables {
 		sandevistanSprintDurabilityChancePercent = integer(source, "armor.sandevistan.sprint_durability_chance_percent");
 		sandevistanStepHeight = decimal(source, "armor.sandevistan.step_height");
 		sandevistanAfterimageIntervalTicks = integer(source, "armor.sandevistan.afterimage_interval_ticks");
+		sandevistanAfterimageSaturationPercent = integer(source, "armor.sandevistan.afterimage_saturation_percent");
+		sandevistanAfterimageAlphaPercent = integer(source, "armor.sandevistan.afterimage_alpha_percent");
+		sandevistanGlitchThresholdPercent = integer(source, "armor.sandevistan.glitch_threshold_percent");
+		sandevistanGlitchIntensityPercent = integer(source, "armor.sandevistan.glitch_intensity_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
 		zeusStormStrikes = integer(source, "weapon.zeus_poseidon.storm_strikes");
 		zeusStormWindowSeconds = integer(source, "weapon.zeus_poseidon.storm_window_seconds");
@@ -1006,6 +1014,22 @@ public final class Tunables {
 
 	public static int sandevistanAfterimageIntervalTicks() {
 		return Math.max(1, sandevistanAfterimageIntervalTicks);
+	}
+
+	public static int sandevistanAfterimageSaturationPercent() {
+		return Math.max(0, Math.min(100, sandevistanAfterimageSaturationPercent));
+	}
+
+	public static int sandevistanAfterimageAlphaPercent() {
+		return Math.max(0, Math.min(100, sandevistanAfterimageAlphaPercent));
+	}
+
+	public static int sandevistanGlitchThresholdPercent() {
+		return Math.max(0, sandevistanGlitchThresholdPercent);
+	}
+
+	public static int sandevistanGlitchIntensityPercent() {
+		return Math.max(0, sandevistanGlitchIntensityPercent);
 	}
 
 	public static int sandevistanEvolutionLapisCost() {

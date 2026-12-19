@@ -1,3 +1,9 @@
+### 2.3.0 (2026-12-19)
+
+- Sandevistan afterimages are paler: colour saturation (default 55%) and opacity (default 60%) are now settings.
+- Sandevistan now tears at the screen once its sprint speed bonus passes the glitch line (100% by default): glitch lines and colour blocks flicker across the screen and get denser and brighter as the bonus climbs towards the death line. The glitch line and its intensity are settings too.
+- New hidden advancement: Born Fearless — reach a 200% Sandevistan sprint speed bonus.
+
 ### 2.2.0 (2026-12-18)
 
 - New enchantment: Sandevistan (chestplates). Walking speed +20% and sprinting speed +60%, and sprinting keeps building speed: every 2.5 seconds the bonus grows by 10%, from 100% by 25% per 2 seconds plus 0.2 damage every tick, and at 300% you die. Sprinting lets you step up a full block, wears the chestplate down faster, and leaves fading, colour-shifting translucent afterimages of the player behind you.

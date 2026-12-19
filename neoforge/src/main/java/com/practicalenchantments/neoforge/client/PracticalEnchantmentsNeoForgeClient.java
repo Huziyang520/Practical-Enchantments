@@ -9,6 +9,7 @@ import com.practicalenchantments.client.EvolutionTableRenderer;
 import com.practicalenchantments.client.EvolutionTableScreen;
 import com.practicalenchantments.content.EvolutionTableMenu;
 import com.practicalenchantments.client.PeClientBootstrap;
+import com.practicalenchantments.client.SandevistanGlitchClient;
 import com.practicalenchantments.content.EvolutionTableBlockEntity;
 import com.practicalenchantments.content.PeMenus;
 import com.practicalenchantments.network.BagSearchPayload;
@@ -23,6 +24,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
@@ -32,7 +34,13 @@ public final class PracticalEnchantmentsNeoForgeClient {
 		BagSearchSender.install(text ->
 				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BagSearchPayload(text)));
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> PeClientBootstrap.tick());
+		modEventBus.addListener(RegisterHudLayersEvent.class, PracticalEnchantmentsNeoForgeClient::onRegisterHudLayers);
 		modEventBus.addListener(RegisterEvent.class, PracticalEnchantmentsNeoForgeClient::registerClientRegistries);
+	}
+
+	private static void onRegisterHudLayers(RegisterHudLayersEvent event) {
+		event.registerAboveAll(Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan_glitch"),
+				SandevistanGlitchClient::render);
 	}
 
 	private static void registerClientRegistries(RegisterEvent event) {

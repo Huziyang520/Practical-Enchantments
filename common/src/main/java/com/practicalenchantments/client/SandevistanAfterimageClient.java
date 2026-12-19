@@ -14,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 public final class SandevistanAfterimageClient {
 	private static final String ID = "practical_enchantments:sandevistan";
 	private static final int LIFETIME_TICKS = 14;
-	private static final float START_ALPHA = 0.8F;
 	private static int counter;
 	private static float hue;
 
@@ -31,10 +30,12 @@ public final class SandevistanAfterimageClient {
 		if (counter % Tunables.sandevistanAfterimageIntervalTicks() != 0) {
 			return;
 		}
+		float alpha = Tunables.sandevistanAfterimageAlphaPercent() / 100.0F;
+		float saturation = Tunables.sandevistanAfterimageSaturationPercent() / 100.0F;
 		for (AbstractClientPlayer player : level.players()) {
 			if (wearing(player) && moving(player)) {
 				hue = (hue + 0.6180339887F) % 1.0F;
-				MerlinApi.afterimage().emit(player, LIFETIME_TICKS, START_ALPHA, Mth.hsvToRgb(hue, 1.0F, 1.0F));
+				MerlinApi.afterimage().emit(player, LIFETIME_TICKS, alpha, Mth.hsvToRgb(hue, saturation, 1.0F));
 			}
 		}
 	}

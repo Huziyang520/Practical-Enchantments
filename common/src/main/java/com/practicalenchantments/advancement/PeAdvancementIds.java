@@ -18,6 +18,7 @@ public final class PeAdvancementIds {
 	public static final Identifier NOW_THATS_SMITE = id("now_thats_smite");
 	public static final Identifier WHOS_THE_BOSS_NOW = id("whos_the_boss_now");
 	public static final Identifier FRIENDS_WINE = id("friends_wine");
+	public static final Identifier FEARLESS = id("fearless");
 
 	public static final Identifier C_ENCHANTED_ITEM = id("enchanted_item_obtained");
 	public static final Identifier C_INCINERATE_KILL = id("incinerate_kill");
@@ -31,6 +32,7 @@ public final class PeAdvancementIds {
 	public static final Identifier C_HEALING_ARROW_UNDEAD = id("healing_arrow_undead");
 	public static final Identifier C_INTIMIDATE_IRON_GOLEM = id("intimidate_iron_golem");
 	public static final Identifier C_FRIENDS_WINE = id("friends_wine_given");
+	public static final Identifier C_SANDEVISTAN_200 = id("sandevistan_200");
 
 	private PeAdvancementIds() {
 	}

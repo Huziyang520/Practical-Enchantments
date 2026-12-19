@@ -10,6 +10,8 @@ import net.fabricmc.api.ModInitializer;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.network.BagSearchPayload;
+import com.practicalenchantments.network.SandevistanSyncPayload;
+import com.practicalenchantments.network.SandevistanSyncSender;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -38,6 +40,10 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 				menu.setQuery(payload.query());
 			}
 		});
+
+		PayloadTypeRegistry.clientboundPlay().register(SandevistanSyncPayload.TYPE, SandevistanSyncPayload.STREAM_CODEC);
+		SandevistanSyncSender.install((player, bonusPercent) ->
+				ServerPlayNetworking.send(player, new SandevistanSyncPayload(bonusPercent)));
 
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, amount, blockedDamage, blocked) ->
 			LifeStealEnchantment.onAfterDamage(entity, source, amount, blockedDamage, blocked));

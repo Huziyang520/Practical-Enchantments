@@ -17,11 +17,15 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import com.practicalenchantments.content.PeContent;
+import com.practicalenchantments.client.SandevistanGlitchState;
 import com.practicalenchantments.network.BagSearchPayload;
+import com.practicalenchantments.network.SandevistanSyncPayload;
+import com.practicalenchantments.network.SandevistanSyncSender;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
@@ -31,6 +35,8 @@ public final class PracticalEnchantmentsNeoForge {
 		NeoConfig.preload();
 		PracticalEnchantments.bootstrap();
 		registerMenus();
+		SandevistanSyncSender.install((player, bonusPercent) ->
+				PacketDistributor.sendToPlayer(player, new SandevistanSyncPayload(bonusPercent)));
 		container.registerConfig(NeoConfig.type(), NeoConfig.SPEC);
 		modEventBus.addListener(ModConfigEvent.Loading.class, event -> NeoConfig.apply());
 		modEventBus.addListener(ModConfigEvent.Reloading.class, event -> NeoConfig.apply());
@@ -63,6 +69,9 @@ public final class PracticalEnchantmentsNeoForge {
 						menu.setQuery(payload.query());
 					}
 				});
+		event.registrar("1").playToClient(SandevistanSyncPayload.TYPE, SandevistanSyncPayload.STREAM_CODEC,
+				(payload, context) -> context.enqueueWork(() ->
+						SandevistanGlitchState.setBonusPercent(payload.bonusPercent())));
 	}
 
 	private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
