@@ -34,13 +34,13 @@ public final class SuperArmorContent {
 		return PeEffects.hasSuperArmor(entity);
 	}
 
-	/** 疾跑期间维持霸体；效果已在身上就不重复发效果包。 */
+	/** 疾跑期间挂上霸体，时长无限（一直生效到停跑时被 remove）；已在身上就不重复发效果包。 */
 	public static void apply(ServerPlayer player) {
 		Holder<MobEffect> effect = holder();
 		if (effect == null || player.hasEffect(effect)) {
 			return;
 		}
-		player.addEffect(new MobEffectInstance(effect, 20, 0, false, true, true));
+		player.addEffect(new MobEffectInstance(effect, MobEffectInstance.INFINITE_DURATION, 0, false, true, true));
 	}
 
 	public static void remove(ServerPlayer player) {
