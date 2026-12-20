@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 public final class SpiritContent {
 	public static final Identifier SPIRIT_ORB = id("spirit_orb");
@@ -88,6 +89,7 @@ public final class SpiritContent {
 		return BlockBehaviour.Properties.of()
 				.setId(ResourceKey.create(Registries.BLOCK, id))
 				.strength(1.5F, 6.0F)
+				.sound(BlockSoundSets.CALCITE)
 				.requiresCorrectToolForDrops();
 	}
 
