@@ -1,0 +1,11 @@
+{
+  "sandevistan_start": {
+    "subtitle": "subtitles.practical_enchantments.sandevistan_start",
+    "sounds": [
+      {
+        "name": "practical_enchantments:sandevistan_start",
+        "stream": false
+      }
+    ]
+  }
+}

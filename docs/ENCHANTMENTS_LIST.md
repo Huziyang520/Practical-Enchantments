@@ -54,6 +54,7 @@
 | Isolation | `isolation` | Melee and ranged weapons | single | table · trade · loot | — |
 | Thor | `thor` | Axes, maces | single | evolution table only | — |
 | Sandevistan | `sandevistan` | Chestplates | single | evolution table only | — |
+| Animism | `animism` | Amulets | single | trades · loot | — |
 
 ## Details
 
@@ -473,7 +474,7 @@
 ### Thor (`practical_enchantments:thor`)
 
 - **Applies to:** axes and maces · **Levels:** single
-- **Obtained by:** evolution table only — an axe or mace with Sharpness V or Breach III or higher, **64 lapis**,
+- **Obtained by:** evolution table only — a netherite axe with Sharpness V or a mace with Breach III or higher, **64 lapis**,
   **12 seconds**, **90%** chance. Failure keeps the original enchantment; success keeps the source enchantment
   and adds Thor.
 - **Effect:** while held, you cannot be set on fire, fire damage is reduced by **90%**, and lightning damage is
@@ -490,9 +491,15 @@
 - **Effect:** while worn, walking speed is **+20%** and sprinting speed is **+60%**, and sprinting lets you step
   up a full block. Sprinting builds speed: every **2.5 seconds** the bonus grows by **10%**; once it reaches **100%** it grows
   by **25%** per 2 seconds and you take **0.2** damage every tick; at **300%** you die. Stopping the sprint
-  resets the bonus to **60%**. Sprinting also wears down the chestplate faster. Moving leaves a fading
-  translucent, colourful afterimage behind you. Once the sprint bonus passes a set line, glitch lines flicker
+  resets the bonus to **60%**. Sprinting also wears down the chestplate faster. Sprinting leaves translucent, colourful afterimages that hold for about 10 seconds; when you stop sprinting they vanish quickly, oldest first. Starting a sprint also plays a sound. Once the sprint bonus passes a set line, glitch lines flicker
   across the screen and grow stronger with speed. Sprinting also grants the **Super Armor** effect: while it
   is active, taking damage costs health and nothing else — no knockback, no hurt flash or sound, and no
   interrupted sprint.
 - **In-game description:** I survived the Sandevistan. That's not normal
+
+### Animism (`practical_enchantments:animism`)
+
+- **Applies to:** amulets · **Levels:** single
+- **Obtained by:** overworld loot chests, librarian trades (64 emeralds)
+- **Effect:** breaking flowers, leaves, grass and other plants (including variants) drops one **Spirit Orb** instead of the usual drops; Fortune increases the amount.
+- **In-game description:** Breaking some plants drops Spirit Orbs instead.

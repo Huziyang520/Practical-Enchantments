@@ -1,3 +1,13 @@
+### 2.4.0 (2026-12-20)
+
+- Sandevistan afterimages now hold for about 10 seconds at full opacity instead of fading; when the sprint ends they vanish quickly, oldest first.
+- Sandevistan held items now match the ghost body and armour: same colour, same unlit look, and no leftover enchantment glint.
+- Sandevistan now plays a start sound when a sprint begins.
+- Thor now evolves from a Sharpness V netherite axe (not any axe) or a Breach III+ mace; the JEI evolution screen shows those exact inputs.
+- New enchantment: Animism (amulets). Breaking flowers, leaves, grass and other plants drops a Spirit Orb instead of the usual drops; Fortune increases the amount. Found in overworld chests and from librarian trades.
+- New items: Spirit Orb and the Spirit Block building set (spirit block, stairs, slabs, walls, polished, bricks and chiseled). Use a Spirit Block in a stonecutter for saplings, leaves, seeds and plantable crops.
+- Supports 26.4.x.
+
 ### 2.3.0 (2026-12-19)
 
 - Sandevistan afterimages are paler: their colour saturation is now a setting (default 45%).

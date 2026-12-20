@@ -20,9 +20,11 @@ import com.practicalenchantments.content.PanicContent;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.PeEvolution;
 import com.practicalenchantments.content.RotContent;
+import com.practicalenchantments.content.SandevistanSound;
 import com.practicalenchantments.content.TreasureEnchantLoot;
 import com.practicalenchantments.content.WrathContent;
 import com.practicalenchantments.enchantment.armor.AerialHasteEnchantment;
+import com.practicalenchantments.enchantment.armor.AnimismEnchantment;
 import com.practicalenchantments.enchantment.armor.BrightEnchantment;
 import com.practicalenchantments.enchantment.armor.DemonicPactEnchantment;
 import com.practicalenchantments.enchantment.armor.FlightEnchantment;
@@ -95,6 +97,7 @@ public final class PracticalEnchantments {
 		PanicContent.register();
 		DizzinessContent.register();
 		SuperArmorContent.register();
+		SandevistanSound.register();
 		AmuletScanSource.register();
 		LinkedEnchantments.registerContent();
 		WrathContent.register();
@@ -248,7 +251,27 @@ public final class PracticalEnchantments {
 		registerLoot(QUALITY_TREASURE, 0.12F, LootTables.PILLAGER_OUTPOST);
 		registerLoot(QUALITY_TREASURE, 0.15F, "minecraft:chests/abandoned_camp_common_chest");
 		registerTwoPointZeroLoot();
+		registerAnimismLoot();
 		TreasureEnchantLoot.register();
+	}
+
+	private static void registerAnimismLoot() {
+		registerTargeted("animism", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.ABANDONED_MINESHAFT, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.STRONGHOLD_CORRIDOR, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.STRONGHOLD_CROSSING, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.DESERT_PYRAMID, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.JUNGLE_TEMPLE, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.WOODLAND_MANSION, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.PILLAGER_OUTPOST, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.SHIPWRECK_TREASURE, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.UNDERWATER_RUIN_BIG, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.RUINED_PORTAL, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.IGLOO_CHEST, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.VILLAGE_WEAPONSMITH, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.VILLAGE_TOOLSMITH, 0.04F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.VILLAGE_ARMORER, 0.04F, 1, QUALITY_COMMON);
+		registerTargeted("animism", LootTables.VILLAGE_TEMPLE, 0.04F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerTwoPointZeroLoot() {
@@ -340,6 +363,7 @@ public final class PracticalEnchantments {
 		DisarmEnchantment.registerCallbacks(registrar, registries);
 		ThorEnchantment.register(registries);
 		SandevistanEnchantment.registerCallbacks(registrar, registries);
+		AnimismEnchantment.registerCallbacks(registrar, registries);
 	}
 
 	private static void registerLoot(int quality, float chance, String lootTable) {

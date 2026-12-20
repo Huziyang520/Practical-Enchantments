@@ -1,6 +1,19 @@
 {
   "replace": false,
   "values": [
-    "practical_enchantments:evolution_table"
+    "practical_enchantments:evolution_table",
+    "practical_enchantments:spirit_block",
+    "practical_enchantments:spirit_stairs",
+    "practical_enchantments:spirit_slab",
+    "practical_enchantments:spirit_wall",
+    "practical_enchantments:polished_spirit_block",
+    "practical_enchantments:polished_spirit_stairs",
+    "practical_enchantments:polished_spirit_slab",
+    "practical_enchantments:polished_spirit_wall",
+    "practical_enchantments:spirit_bricks",
+    "practical_enchantments:spirit_brick_stairs",
+    "practical_enchantments:spirit_brick_slab",
+    "practical_enchantments:spirit_brick_wall",
+    "practical_enchantments:chiseled_spirit_block"
   ]
 }

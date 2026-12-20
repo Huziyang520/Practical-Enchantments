@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "practical_enchantments:spirit_block",
+  "result": {
+    "id": "minecraft:azalea"
+  }
+}

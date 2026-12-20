@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "practical_enchantments:polished_spirit_wall"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "practical_enchantments:blocks/polished_spirit_wall"
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "practical_enchantments:block/polished_spirit_block",
+    "side": "practical_enchantments:block/polished_spirit_block",
+    "top": "practical_enchantments:block/polished_spirit_block"
+  }
+}

@@ -10,6 +10,7 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.AmuletSupport;
+import com.practicalenchantments.content.SandevistanSound;
 import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.network.SandevistanSyncSender;
 import com.practicalenchantments.support.EnchantmentLevels;
@@ -23,6 +24,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -83,6 +85,8 @@ public final class SandevistanEnchantment {
 			state.nextRampTicks = Tunables.sandevistanRampIntervalTicks();
 			PracticalEnchantments.info("[Sandevistan] sprint starts at {}% ({})",
 					state.bonusPercent, player.getName().getString());
+			level.playSound(null, player.getX(), player.getY() + 0.6D, player.getZ(),
+					SandevistanSound.start(), SoundSource.PLAYERS, 1.0F, 1.0F);
 			sync(player, state, state.bonusPercent);
 		}
 		state.sprintTicks++;

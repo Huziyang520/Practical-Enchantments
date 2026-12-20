@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "practical_enchantments:block/spirit_bricks"
+  }
+}

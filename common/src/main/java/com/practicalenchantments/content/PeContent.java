@@ -80,6 +80,7 @@ public final class PeContent {
 							.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)));
 		}
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
+		SpiritContent.register();
 		PeRecipes.register();
 	}
 
@@ -173,6 +174,7 @@ public final class PeContent {
 		for (Identifier amulet : AMULETS) {
 			stacks.add(new ItemStack(item(amulet)));
 		}
+		stacks.addAll(SpiritContent.tabEntries());
 		return stacks;
 	}
 

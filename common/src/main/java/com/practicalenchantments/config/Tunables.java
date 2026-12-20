@@ -158,6 +158,8 @@ public final class Tunables {
 	private static volatile double sandevistanStepHeight;
 	private static volatile int sandevistanAfterimageIntervalTicks;
 	private static volatile int sandevistanAfterimageSaturationPercent;
+	private static volatile int sandevistanAfterimageLifetimeTicks = 200;
+	private static volatile int sandevistanAfterimageDissolveTicks = 12;
 	private static volatile int sandevistanGlitchThresholdPercent;
 	private static volatile int sandevistanGlitchIntensityPercent;
 	private static volatile int sandevistanEvolutionLapisCost;
@@ -368,6 +370,8 @@ public final class Tunables {
 		sandevistanStepHeight = decimal(source, "armor.sandevistan.step_height");
 		sandevistanAfterimageIntervalTicks = integer(source, "armor.sandevistan.afterimage_interval_ticks");
 		sandevistanAfterimageSaturationPercent = integer(source, "armor.sandevistan.afterimage_saturation_percent");
+		sandevistanAfterimageLifetimeTicks = integer(source, "armor.sandevistan.afterimage_lifetime_ticks");
+		sandevistanAfterimageDissolveTicks = integer(source, "armor.sandevistan.afterimage_dissolve_ticks");
 		sandevistanGlitchThresholdPercent = integer(source, "armor.sandevistan.glitch_threshold_percent");
 		sandevistanGlitchIntensityPercent = integer(source, "armor.sandevistan.glitch_intensity_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
@@ -1016,6 +1020,14 @@ public final class Tunables {
 
 	public static int sandevistanAfterimageSaturationPercent() {
 		return Math.max(0, Math.min(100, sandevistanAfterimageSaturationPercent));
+	}
+
+	public static int sandevistanAfterimageLifetimeTicks() {
+		return Math.max(20, sandevistanAfterimageLifetimeTicks);
+	}
+
+	public static int sandevistanAfterimageDissolveTicks() {
+		return Math.max(1, sandevistanAfterimageDissolveTicks);
 	}
 
 	public static int sandevistanGlitchThresholdPercent() {

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "practical_enchantments:spirit_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "practical_enchantments:spirit_orb"
+  }
+}

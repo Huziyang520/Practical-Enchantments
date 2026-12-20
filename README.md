@@ -34,6 +34,7 @@
 | **Flawed Obsidian** | The block Obsidian Walker leaves on lava. It cracks through three stages and melts back into lava; breaking it turns it into lava too. |
 | **Leather / Iron / Golden / Diamond / Netherite Book Bag** | Holds 27 / 54 / 81 / 135 / 216 enchanted books. The search box filters by enchantment name. |
 | **Evolution Table** | Place an item or enchanted book carrying an evolvable enchantment on top, add lapis lazuli, and it evolves. Evolved enchantments are drawn with an animated rainbow name. |
+| **Spirit Orb / Spirit Block** | Animism drops Spirit Orbs from plants. Nine orbs make a Spirit Block, which a stonecutter cuts into saplings, leaves, seeds and plantable crops; the block family also has polished, brick, chiseled, stair, slab and wall variants. |
 
 ### 🔮 The Evolution Table
 
@@ -93,6 +94,7 @@ Other versions are not planned.
 | **有瑕疵的黑曜石** | 龙晶行者踩过熔岩后留下的方块。它会分三阶裂开，最后熔回熔岩源；自己挖掉也会变回熔岩。 |
 | **皮革 / 铁 / 金 / 钻石 / 下界合金附魔书袋** | 分别存放 27 / 54 / 81 / 135 / 216 本附魔书，搜索框按附魔名筛选。 |
 | **进化附魔台** | 把带可进化附魔的物品或附魔书放上台面，放入青金石即可开始进化。进化出的附魔名称是流动的彩虹色。 |
+| **木灵团 / 木灵块** | 万物有灵破坏植物时掉落木灵团。9 个木灵团合成木灵块，木灵块可在切石机切成树苗、树叶、种子和可种植作物；木灵块系列还有磨制、砖、雕纹、楼梯、台阶和墙。 |
 
 ### 🔮 进化附魔台
 

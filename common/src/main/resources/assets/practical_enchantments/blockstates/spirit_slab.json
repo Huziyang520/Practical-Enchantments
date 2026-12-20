@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "practical_enchantments:block/spirit_slab"
+    },
+    "type=double": {
+      "model": "practical_enchantments:block/spirit_block"
+    },
+    "type=top": {
+      "model": "practical_enchantments:block/spirit_slab_top"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "practical_enchantments:polished_spirit_slab",
+                "state": {
+                  "type": "double"
+                }
+              },
+              "count": 2
+            },
+            {
+              "type": "minecraft:explosion_decay"
+            }
+          ],
+          "name": "practical_enchantments:polished_spirit_slab"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "practical_enchantments:blocks/polished_spirit_slab"
+}

@@ -1,4 +1,4 @@
-// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V+ / 破甲 III+ 的斧或重锤 → 索尔，绑定诅咒的胸甲 → 斯安威斯坦。
+// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V 的下界合金斧 / 破甲 III+ 的重锤 → 索尔，绑定诅咒的胸甲 → 斯安威斯坦。
 
 package com.practicalenchantments.content;
 
@@ -29,6 +29,10 @@ public final class PeEvolution {
 	public static final Identifier BINDING_CURSE = Identifier.withDefaultNamespace("binding_curse");
 	public static final TagKey<Item> THOR_WEAPONS = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_weapons"));
+	public static final TagKey<Item> THOR_SHARPNESS_WEAPONS = TagKey.create(Registries.ITEM,
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_sharpness_weapons"));
+	public static final TagKey<Item> THOR_BREACH_WEAPONS = TagKey.create(Registries.ITEM,
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_breach_weapons"));
 	public static final TagKey<Item> SANDEVISTAN_CHESTPLATES = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan_chestplates"));
 	private static boolean registered;
@@ -45,15 +49,15 @@ public final class PeEvolution {
 		return new EvolutionRule(CHANNELING, ZEUS_POSEIDON, evolve / 100.0F, transmute / 100.0F, cost, ticks);
 	}
 
-	private static EvolutionRule buildThorRule(Identifier source, int minSourceLevel) {
+	private static EvolutionRule buildThorRule(Identifier source, int minSourceLevel, TagKey<Item> weapons) {
 		return new EvolutionRule(source, THOR, Tunables.thorEvolutionEvolveChancePercent() / 100.0F, 0.0F,
-				Tunables.thorEvolutionLapisCost(), Tunables.thorEvolutionTicks(), minSourceLevel, true, THOR_WEAPONS);
+				Tunables.thorEvolutionLapisCost(), Tunables.thorEvolutionTicks(), minSourceLevel, true, weapons);
 	}
 
 	private static void refresh() {
 		MerlinApi.evolution().replace(buildChannelingRule());
-		MerlinApi.evolution().replace(buildThorRule(SHARPNESS, SHARPNESS_MIN_LEVEL));
-		MerlinApi.evolution().replace(buildThorRule(BREACH, BREACH_MIN_LEVEL));
+		MerlinApi.evolution().replace(buildThorRule(SHARPNESS, SHARPNESS_MIN_LEVEL, THOR_SHARPNESS_WEAPONS));
+		MerlinApi.evolution().replace(buildThorRule(BREACH, BREACH_MIN_LEVEL, THOR_BREACH_WEAPONS));
 		MerlinApi.evolution().replace(buildSandevistanRule());
 	}
 
