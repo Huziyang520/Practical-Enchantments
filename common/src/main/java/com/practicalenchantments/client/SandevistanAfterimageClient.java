@@ -53,7 +53,8 @@ public final class SandevistanAfterimageClient {
 			track.z = player.getZ();
 			boolean active = wearing(player) && player.isSprinting() && moved;
 			if (track.sprinting && !active) {
-				MerlinApi.afterimage().dissolve(player, Tunables.sandevistanAfterimageDissolveTicks());
+				MerlinApi.afterimage().dissolve(player, Tunables.sandevistanAfterimageDissolveDelayTicks(),
+						Tunables.sandevistanAfterimageDissolveIntervalTicks());
 			}
 			if (active && shouldEmit) {
 				hue = (hue + 0.6180339887F) % 1.0F;

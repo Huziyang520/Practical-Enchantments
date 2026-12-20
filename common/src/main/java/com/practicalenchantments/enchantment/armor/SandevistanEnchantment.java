@@ -9,7 +9,6 @@ import com.huziyang520.merlinlib.event.LivingEntityTickEvent;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.config.Tunables;
-import com.practicalenchantments.content.AmuletSupport;
 import com.practicalenchantments.content.SandevistanSound;
 import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.network.SandevistanSyncSender;
@@ -133,10 +132,7 @@ public final class SandevistanEnchantment {
 	}
 
 	private static boolean worn(ServerPlayer player) {
-		if (HOLDER != null && AmuletSupport.wornLevel(player, HOLDER) > 0) {
-			return true;
-		}
-		return AmuletSupport.wornLevel(player, ID) > 0;
+		return HOLDER != null && player.getItemBySlot(EquipmentSlot.CHEST).getEnchantments().getLevel(HOLDER) > 0;
 	}
 
 	private static void kill(ServerPlayer player, ServerLevel level) {

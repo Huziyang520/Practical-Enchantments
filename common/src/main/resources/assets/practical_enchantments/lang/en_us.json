@@ -1035,11 +1035,8 @@
   "practical_enchantments.jei.evolution.min_level": "Requires source level %s+",
   "practical_enchantments.jei.evolution.keep_source": "Keeps the source enchantment on success",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks": "Sandevistan · Afterimage lifetime (ticks)",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.description": "Sandevistan afterimage lifetime (ticks). Default 200, range 20-1200.",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.tooltip": "How long each afterimage stays at full opacity; 200 ticks = 10 seconds.",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks": "Sandevistan · Afterimage dissolve time (ticks)",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks.description": "Sandevistan afterimage dissolve time (ticks). Default 12, range 1-200.",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks.tooltip": "Once sprinting stops, how many ticks the afterimages take to vanish, oldest first.",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.description": "Sandevistan afterimage lifetime (ticks). Default 120, range 20-1200.",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.tooltip": "How long each afterimage stays at full opacity; 120 ticks = 6 seconds.",
   "block.practical_enchantments.spirit_block": "Spirit Block",
   "block.practical_enchantments.spirit_stairs": "Spirit Stairs",
   "block.practical_enchantments.spirit_slab": "Spirit Slab",
@@ -1056,5 +1053,11 @@
   "item.practical_enchantments.spirit_orb": "Spirit Orb",
   "enchantment.practical_enchantments.animism": "Animism",
   "enchantment.practical_enchantments.animism.desc": "Breaking some plants drops Spirit Orbs instead.",
-  "subtitles.practical_enchantments.sandevistan_start": "Sandevistan activates"
+  "subtitles.practical_enchantments.sandevistan_start": "Sandevistan activates",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks": "Sandevistan · Afterimage dissolve delay (ticks)",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.description": "Sandevistan afterimage dissolve delay (ticks). Default 6, range 0-200.",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.tooltip": "How many ticks to wait after sprinting stops before the afterimages start to vanish one by one.",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks": "Sandevistan · Afterimage dissolve interval (ticks)",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks.description": "Sandevistan afterimage dissolve interval (ticks). Default 1, range 0-20.",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks.tooltip": "Ticks between two neighbouring afterimages vanishing; 0 makes them vanish together."
 }

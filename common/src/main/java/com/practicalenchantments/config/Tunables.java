@@ -158,8 +158,9 @@ public final class Tunables {
 	private static volatile double sandevistanStepHeight;
 	private static volatile int sandevistanAfterimageIntervalTicks;
 	private static volatile int sandevistanAfterimageSaturationPercent;
-	private static volatile int sandevistanAfterimageLifetimeTicks = 200;
-	private static volatile int sandevistanAfterimageDissolveTicks = 12;
+	private static volatile int sandevistanAfterimageLifetimeTicks = 120;
+	private static volatile int sandevistanAfterimageDissolveDelayTicks = 6;
+	private static volatile int sandevistanAfterimageDissolveIntervalTicks = 1;
 	private static volatile int sandevistanGlitchThresholdPercent;
 	private static volatile int sandevistanGlitchIntensityPercent;
 	private static volatile int sandevistanEvolutionLapisCost;
@@ -371,7 +372,8 @@ public final class Tunables {
 		sandevistanAfterimageIntervalTicks = integer(source, "armor.sandevistan.afterimage_interval_ticks");
 		sandevistanAfterimageSaturationPercent = integer(source, "armor.sandevistan.afterimage_saturation_percent");
 		sandevistanAfterimageLifetimeTicks = integer(source, "armor.sandevistan.afterimage_lifetime_ticks");
-		sandevistanAfterimageDissolveTicks = integer(source, "armor.sandevistan.afterimage_dissolve_ticks");
+		sandevistanAfterimageDissolveDelayTicks = integer(source, "armor.sandevistan.afterimage_dissolve_delay_ticks");
+		sandevistanAfterimageDissolveIntervalTicks = integer(source, "armor.sandevistan.afterimage_dissolve_interval_ticks");
 		sandevistanGlitchThresholdPercent = integer(source, "armor.sandevistan.glitch_threshold_percent");
 		sandevistanGlitchIntensityPercent = integer(source, "armor.sandevistan.glitch_intensity_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
@@ -1026,8 +1028,12 @@ public final class Tunables {
 		return Math.max(20, sandevistanAfterimageLifetimeTicks);
 	}
 
-	public static int sandevistanAfterimageDissolveTicks() {
-		return Math.max(1, sandevistanAfterimageDissolveTicks);
+	public static int sandevistanAfterimageDissolveDelayTicks() {
+		return Math.max(0, sandevistanAfterimageDissolveDelayTicks);
+	}
+
+	public static int sandevistanAfterimageDissolveIntervalTicks() {
+		return Math.max(0, sandevistanAfterimageDissolveIntervalTicks);
 	}
 
 	public static int sandevistanGlitchThresholdPercent() {

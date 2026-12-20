@@ -30,7 +30,7 @@
 
 | Item | What it does |
 |---|---|
-| **Iron / Golden / Diamond / Netherite Amulet** | Worn in a trinket slot or held in the offhand. Armour enchantments work from an amulet, and upgrading keeps every enchantment already on it. |
+| **Iron / Golden / Diamond / Netherite Amulet** | Worn in a trinket slot or held in the offhand. Armour enchantments (other than Sandevistan) work from an amulet, and upgrading keeps every enchantment already on it. |
 | **Flawed Obsidian** | The block Obsidian Walker leaves on lava. It cracks through three stages and melts back into lava; breaking it turns it into lava too. |
 | **Leather / Iron / Golden / Diamond / Netherite Book Bag** | Holds 27 / 54 / 81 / 135 / 216 enchanted books. The search box filters by enchantment name. |
 | **Evolution Table** | Place an item or enchanted book carrying an evolvable enchantment on top, add lapis lazuli, and it evolves. Evolved enchantments are drawn with an animated rainbow name. |
@@ -90,7 +90,7 @@ Other versions are not planned.
 ### 💠 物品
 | 物品 | 作用 |
 |---|---|
-| **铁 / 金 / 钻石 / 下界合金护身符** | 装备在饰品栏或副手。护甲类附魔在护身符上同样生效，升级时已有附魔全部保留。 |
+| **铁 / 金 / 钻石 / 下界合金护身符** | 装备在饰品栏或副手。护甲类附魔（斯安威斯坦除外）在护身符上同样生效，升级时已有附魔全部保留。 |
 | **有瑕疵的黑曜石** | 龙晶行者踩过熔岩后留下的方块。它会分三阶裂开，最后熔回熔岩源；自己挖掉也会变回熔岩。 |
 | **皮革 / 铁 / 金 / 钻石 / 下界合金附魔书袋** | 分别存放 27 / 54 / 81 / 135 / 216 本附魔书，搜索框按附魔名筛选。 |
 | **进化附魔台** | 把带可进化附魔的物品或附魔书放上台面，放入青金石即可开始进化。进化出的附魔名称是流动的彩虹色。 |

@@ -1,6 +1,6 @@
 ### 2.4.0 (2026-12-20)
 
-- Sandevistan afterimages now hold for about 10 seconds at full opacity instead of fading; when the sprint ends they vanish quickly, oldest first.
+- Sandevistan afterimages now hold for about 6 seconds at full opacity instead of fading; when the sprint ends they pause briefly, then vanish one by one, oldest first, with a small gap between each. Sandevistan no longer applies to amulets.
 - Sandevistan held items now match the ghost body and armour: same colour, same unlit look, and no leftover enchantment glint.
 - Sandevistan now plays a start sound when a sprint begins.
 - Thor now evolves from a Sharpness V netherite axe (not any axe) or a Breach III+ mace; the JEI evolution screen shows those exact inputs.

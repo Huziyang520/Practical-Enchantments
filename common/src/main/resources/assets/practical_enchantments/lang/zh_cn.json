@@ -1035,11 +1035,8 @@
   "practical_enchantments.jei.evolution.min_level": "需要源附魔等级 ≥ %s",
   "practical_enchantments.jei.evolution.keep_source": "成功后保留源附魔",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks": "斯安威斯坦：残影存在时间（tick）",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.description": "斯安威斯坦·残影存在时间（tick）。默认 200，可取 20~1200。",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.tooltip": "每个残影保持不透明多久；200 tick = 10 秒。",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks": "斯安威斯坦：停跑残影消散时长（tick）",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks.description": "斯安威斯坦·停跑残影消散时长（tick）。默认 12，可取 1~200。",
-  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_ticks.tooltip": "停止疾跑后残影从旧到新依次消失所需的总 tick 数。",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.description": "斯安威斯坦·残影存在时间（tick）。默认 120，可取 20~1200。",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_lifetime_ticks.tooltip": "每个残影保持不透明多久；120 tick = 6 秒。",
   "block.practical_enchantments.spirit_block": "木灵块",
   "block.practical_enchantments.spirit_stairs": "木灵块楼梯",
   "block.practical_enchantments.spirit_slab": "木灵块台阶",
@@ -1056,5 +1053,11 @@
   "item.practical_enchantments.spirit_orb": "木灵团",
   "enchantment.practical_enchantments.animism": "万物有灵",
   "enchantment.practical_enchantments.animism.desc": "破坏部分植物改为掉落木灵团。",
-  "subtitles.practical_enchantments.sandevistan_start": "斯安威斯坦启动"
+  "subtitles.practical_enchantments.sandevistan_start": "斯安威斯坦启动",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks": "斯安威斯坦：停跑残影消散延迟（tick）",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.description": "斯安威斯坦·停跑残影消散延迟（tick）。默认 6，可取 0~200。",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.tooltip": "停止疾跑后，先等这么多 tick 才让残影开始依次消失。",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks": "斯安威斯坦：相邻残影消失间隔（tick）",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks.description": "斯安威斯坦·相邻残影消失间隔（tick）。默认 1，可取 0~20。",
+  "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_interval_ticks.tooltip": "相邻两个残影消失之间隔多少 tick；0 表示同一刻一起消失。"
 }

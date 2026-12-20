@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:enchantable/chest_armor",
-    "#practical_enchantments:amulets"
+    "#minecraft:enchantable/chest_armor"
   ]
 }
