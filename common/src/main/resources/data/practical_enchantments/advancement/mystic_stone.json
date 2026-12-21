@@ -1,0 +1,36 @@
+{
+  "parent": "practical_enchantments:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_block"
+    },
+    "title": {
+      "translate": "advancements.practical_enchantments.mystic_stone.title"
+    },
+    "description": {
+      "translate": "advancements.practical_enchantments.mystic_stone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "amethyst": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:amethyst_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "amethyst"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

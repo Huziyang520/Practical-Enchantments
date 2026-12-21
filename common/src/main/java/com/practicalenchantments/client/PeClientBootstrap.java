@@ -11,6 +11,7 @@ public final class PeClientBootstrap {
 	public static void tick() {
 		EyeOfJudgmentClient.tick();
 		SandevistanAfterimageClient.tick();
+		ChainJumpClient.tick();
 		if (Minecraft.getInstance().player == null) {
 			SandevistanGlitchState.setBonusPercent(0);
 		}

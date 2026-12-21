@@ -252,6 +252,7 @@ public final class PracticalEnchantments {
 		registerLoot(QUALITY_TREASURE, 0.15F, "minecraft:chests/abandoned_camp_common_chest");
 		registerTwoPointZeroLoot();
 		registerAnimismLoot();
+		registerChainJumpLoot();
 		TreasureEnchantLoot.register();
 	}
 
@@ -272,6 +273,19 @@ public final class PracticalEnchantments {
 		registerTargeted("animism", LootTables.VILLAGE_TOOLSMITH, 0.04F, 1, QUALITY_COMMON);
 		registerTargeted("animism", LootTables.VILLAGE_ARMORER, 0.04F, 1, QUALITY_COMMON);
 		registerTargeted("animism", LootTables.VILLAGE_TEMPLE, 0.04F, 1, QUALITY_COMMON);
+	}
+
+	private static void registerChainJumpLoot() {
+		registerTargeted("chain_jump", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.ABANDONED_MINESHAFT, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.STRONGHOLD_CORRIDOR, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.DESERT_PYRAMID, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.JUNGLE_TEMPLE, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.WOODLAND_MANSION, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.PILLAGER_OUTPOST, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.SHIPWRECK_TREASURE, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.VILLAGE_WEAPONSMITH, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("chain_jump", LootTables.VILLAGE_ARMORER, 0.05F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerTwoPointZeroLoot() {

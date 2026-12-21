@@ -8,6 +8,8 @@ import com.practicalenchantments.client.SandevistanGlitchClient;
 import com.practicalenchantments.client.SandevistanGlitchState;
 import com.practicalenchantments.network.BagSearchPayload;
 import com.practicalenchantments.network.BagSearchSender;
+import com.practicalenchantments.network.ChainJumpPayload;
+import com.practicalenchantments.network.ChainJumpSender;
 import com.practicalenchantments.network.SandevistanSyncPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -19,6 +21,7 @@ public final class PracticalEnchantmentsFabricClient implements ClientModInitial
 	@Override
 	public void onInitializeClient() {
 		BagSearchSender.install(text -> ClientPlayNetworking.send(new BagSearchPayload(text)));
+		ChainJumpSender.install(() -> ClientPlayNetworking.send(new ChainJumpPayload()));
 		PeFabricScreens.install();
 		FcapConfigClient.install();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> PeClientBootstrap.tick());

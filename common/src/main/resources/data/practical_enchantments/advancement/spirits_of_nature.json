@@ -1,0 +1,82 @@
+{
+  "parent": "practical_enchantments:evolution_power",
+  "display": {
+    "icon": {
+      "id": "practical_enchantments:spirit_block"
+    },
+    "title": {
+      "translate": "advancements.practical_enchantments.spirits_of_nature.title"
+    },
+    "description": {
+      "translate": "advancements.practical_enchantments.spirits_of_nature.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "cut": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "practical_enchantments:stonecutting/spirit_block_to_acacia_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_acacia_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_azalea",
+          "practical_enchantments:stonecutting/spirit_block_to_azalea_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_bamboo",
+          "practical_enchantments:stonecutting/spirit_block_to_beetroot_seeds",
+          "practical_enchantments:stonecutting/spirit_block_to_birch_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_birch_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_cactus",
+          "practical_enchantments:stonecutting/spirit_block_to_carrot",
+          "practical_enchantments:stonecutting/spirit_block_to_cherry_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_cherry_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_chorus_fruit",
+          "practical_enchantments:stonecutting/spirit_block_to_cocoa_beans",
+          "practical_enchantments:stonecutting/spirit_block_to_crimson_fungus",
+          "practical_enchantments:stonecutting/spirit_block_to_dark_oak_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_dark_oak_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_flowering_azalea",
+          "practical_enchantments:stonecutting/spirit_block_to_flowering_azalea_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_glow_berries",
+          "practical_enchantments:stonecutting/spirit_block_to_jungle_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_jungle_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_kelp",
+          "practical_enchantments:stonecutting/spirit_block_to_lily_pad",
+          "practical_enchantments:stonecutting/spirit_block_to_mangrove_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_mangrove_propagule",
+          "practical_enchantments:stonecutting/spirit_block_to_nether_wart",
+          "practical_enchantments:stonecutting/spirit_block_to_oak_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_oak_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_orange_poplar_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_pale_oak_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_pale_oak_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_pitcher_pod",
+          "practical_enchantments:stonecutting/spirit_block_to_poplar_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_potato",
+          "practical_enchantments:stonecutting/spirit_block_to_red_poplar_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_spruce_leaves",
+          "practical_enchantments:stonecutting/spirit_block_to_spruce_sapling",
+          "practical_enchantments:stonecutting/spirit_block_to_sugar_cane",
+          "practical_enchantments:stonecutting/spirit_block_to_sweet_berries",
+          "practical_enchantments:stonecutting/spirit_block_to_torchflower_seeds",
+          "practical_enchantments:stonecutting/spirit_block_to_warped_fungus",
+          "practical_enchantments:stonecutting/spirit_block_to_wheat_seeds",
+          "practical_enchantments:stonecutting/spirit_block_to_yellow_poplar_leaves"
+        ],
+        "ingredients": [
+          {
+            "items": "practical_enchantments:spirit_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cut"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

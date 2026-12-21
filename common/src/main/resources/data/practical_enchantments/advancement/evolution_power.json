@@ -1,0 +1,36 @@
+{
+  "parent": "practical_enchantments:mystic_stone",
+  "display": {
+    "icon": {
+      "id": "practical_enchantments:evolution_table"
+    },
+    "title": {
+      "translate": "advancements.practical_enchantments.evolution_power.title"
+    },
+    "description": {
+      "translate": "advancements.practical_enchantments.evolution_power.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "practical_enchantments:evolution_table"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "table"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

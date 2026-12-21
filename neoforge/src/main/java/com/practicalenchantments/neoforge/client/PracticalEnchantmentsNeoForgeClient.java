@@ -14,6 +14,8 @@ import com.practicalenchantments.content.EvolutionTableBlockEntity;
 import com.practicalenchantments.content.PeMenus;
 import com.practicalenchantments.network.BagSearchPayload;
 import com.practicalenchantments.network.BagSearchSender;
+import com.practicalenchantments.network.ChainJumpPayload;
+import com.practicalenchantments.network.ChainJumpSender;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -33,6 +35,8 @@ public final class PracticalEnchantmentsNeoForgeClient {
 	public PracticalEnchantmentsNeoForgeClient(IEventBus modEventBus, ModContainer container) {
 		BagSearchSender.install(text ->
 				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BagSearchPayload(text)));
+		ChainJumpSender.install(() ->
+				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ChainJumpPayload()));
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> PeClientBootstrap.tick());
 		modEventBus.addListener(RegisterHudLayersEvent.class, PracticalEnchantmentsNeoForgeClient::onRegisterHudLayers);
 		modEventBus.addListener(RegisterEvent.class, PracticalEnchantmentsNeoForgeClient::registerClientRegistries);

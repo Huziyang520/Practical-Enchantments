@@ -1,5 +1,5 @@
 {
-  "parent": "practical_enchantments:root",
+  "parent": "practical_enchantments:evolution_power",
   "display": {
     "icon": {
       "id": "minecraft:firework_rocket"

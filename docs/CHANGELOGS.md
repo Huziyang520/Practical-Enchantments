@@ -1,3 +1,9 @@
+### 2.5.0 (2026-12-21)
+
+- New enchantment: Chain Jump (boots, levels I–III). Jump again in mid-air, once more per level, each extra jump as high as a normal jump. Only the extra jumps show particles and play a sound; the first, normal jump has none. Found at the enchanting table, in loot and from librarian trades.
+- New advancements: Stone of Mysterious Power (obtain a block of amethyst), Power of Evolution (obtain an Evolution Enchanting Table, requires Stone of Mysterious Power) and Spirits of Nature (cut a plant from a Spirit Block with a stonecutter, requires Power of Evolution).
+- Born Fearless now requires Power of Evolution first.
+
 ### 2.4.0 (2026-12-20)
 
 - Sandevistan afterimages now hold for about 6 seconds at full opacity instead of fading; when the sprint ends they pause briefly, then vanish one by one, oldest first, with a small gap between each. Sandevistan no longer applies to amulets.

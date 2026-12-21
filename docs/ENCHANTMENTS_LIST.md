@@ -55,6 +55,7 @@
 | Thor | `thor` | Axes, maces | single | evolution table only | — |
 | Sandevistan | `sandevistan` | Chestplates | single | evolution table only | — |
 | Animism | `animism` | Amulets | single | trades · loot | — |
+| Chain Jump | `chain_jump` | Boots | Ⅰ–Ⅲ | table · trade · loot | — |
 
 ## Details
 
@@ -503,3 +504,10 @@
 - **Obtained by:** overworld loot chests, librarian trades (64 emeralds)
 - **Effect:** breaking flowers, leaves, grass and other plants (including variants) drops one **Spirit Orb** instead of the usual drops; Fortune increases the amount.
 - **In-game description:** Breaking some plants drops Spirit Orbs instead.
+
+### Chain Jump (`practical_enchantments:chain_jump`)
+
+- **Applies to:** boots · **Levels:** Ⅰ–Ⅲ
+- **Obtained by:** enchanting table, librarian trades, simple dungeon 8%, abandoned mineshaft 8%, stronghold corridor 6%, desert pyramid 6%, jungle temple 6%, woodland mansion 6%, pillager outpost 6%, shipwreck treasure 5%, village weaponsmith 5%, village armorer 5%
+- **Effect:** jump again in mid-air, once more per level: 1 extra jump at level Ⅰ, 2 at Ⅱ and 3 at Ⅲ. Each extra jump is as high as a normal jump; the count resets on landing. Only extra jumps show particles and a sound; the first, normal jump has none.
+- **In-game description:** Allows multiple jumps, one extra jump per level.

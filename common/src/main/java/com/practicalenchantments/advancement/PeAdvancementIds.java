@@ -19,6 +19,9 @@ public final class PeAdvancementIds {
 	public static final Identifier WHOS_THE_BOSS_NOW = id("whos_the_boss_now");
 	public static final Identifier FRIENDS_WINE = id("friends_wine");
 	public static final Identifier FEARLESS = id("fearless");
+	public static final Identifier MYSTIC_STONE = id("mystic_stone");
+	public static final Identifier EVOLUTION_POWER = id("evolution_power");
+	public static final Identifier SPIRITS_OF_NATURE = id("spirits_of_nature");
 
 	public static final Identifier C_ENCHANTED_ITEM = id("enchanted_item_obtained");
 	public static final Identifier C_INCINERATE_KILL = id("incinerate_kill");

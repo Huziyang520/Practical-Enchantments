@@ -19,6 +19,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.client.SandevistanGlitchState;
 import com.practicalenchantments.network.BagSearchPayload;
+import com.practicalenchantments.network.ChainJumpPayload;
 import com.practicalenchantments.network.SandevistanSyncPayload;
 import com.practicalenchantments.network.SandevistanSyncSender;
 import net.minecraft.world.item.CreativeModeTab;
@@ -72,6 +73,12 @@ public final class PracticalEnchantmentsNeoForge {
 		event.registrar("1").playToClient(SandevistanSyncPayload.TYPE, SandevistanSyncPayload.STREAM_CODEC,
 				(payload, context) -> context.enqueueWork(() ->
 						SandevistanGlitchState.setBonusPercent(payload.bonusPercent())));
+		event.registrar("1").playToServer(ChainJumpPayload.TYPE, ChainJumpPayload.STREAM_CODEC,
+				(payload, context) -> context.enqueueWork(() -> {
+					if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
+						com.practicalenchantments.enchantment.armor.ChainJumpEnchantment.onExtraJump(player);
+					}
+				}));
 	}
 
 	private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {

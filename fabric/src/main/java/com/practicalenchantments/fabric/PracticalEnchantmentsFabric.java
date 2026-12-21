@@ -9,7 +9,9 @@ import com.practicalenchantments.fabric.config.FcapConfig;
 import net.fabricmc.api.ModInitializer;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.BookBagMenu;
+import com.practicalenchantments.enchantment.armor.ChainJumpEnchantment;
 import com.practicalenchantments.network.BagSearchPayload;
+import com.practicalenchantments.network.ChainJumpPayload;
 import com.practicalenchantments.network.SandevistanSyncPayload;
 import com.practicalenchantments.network.SandevistanSyncSender;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -40,6 +42,10 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 				menu.setQuery(payload.query());
 			}
 		});
+
+		PayloadTypeRegistry.serverboundPlay().register(ChainJumpPayload.TYPE, ChainJumpPayload.STREAM_CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(ChainJumpPayload.TYPE,
+				(payload, context) -> ChainJumpEnchantment.onExtraJump(context.player()));
 
 		PayloadTypeRegistry.clientboundPlay().register(SandevistanSyncPayload.TYPE, SandevistanSyncPayload.STREAM_CODEC);
 		SandevistanSyncSender.install((player, bonusPercent) ->
