@@ -1062,6 +1062,7 @@
   "enchantment.practical_enchantments.chain_jump": "Chain Jump",
   "enchantment.practical_enchantments.chain_jump.desc": "Allows multiple jumps, one extra jump per level.",
   "subtitles.practical_enchantments.sandevistan_start": "Sandevistan activates",
+  "subtitles.practical_enchantments.chain_jump": "Chain jump",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks": "Sandevistan · Afterimage dissolve delay (ticks)",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.description": "Sandevistan afterimage dissolve delay (ticks). Default 6, range 0-200.",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.tooltip": "How many ticks to wait after sprinting stops before the afterimages start to vanish one by one.",

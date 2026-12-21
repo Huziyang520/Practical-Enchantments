@@ -2,11 +2,11 @@
 
 package com.practicalenchantments.enchantment.armor;
 
+import com.practicalenchantments.content.ChainJumpSound;
 import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -32,6 +32,6 @@ public final class ChainJumpEnchantment {
 		double z = player.getZ();
 		world.sendParticles(ParticleTypes.CLOUD, x, y, z, 8 + level * 4, 0.3D, 0.05D, 0.3D, 0.02D);
 		world.sendParticles(ParticleTypes.END_ROD, x, y + 0.1D, z, 4 + level * 2, 0.25D, 0.1D, 0.25D, 0.02D);
-		world.playSound(null, x, y, z, SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 0.7F, 0.9F + 0.1F * level);
+		world.playSound(null, x, y, z, ChainJumpSound.jump(), SoundSource.PLAYERS, 0.85F, 0.95F);
 	}
 }

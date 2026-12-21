@@ -1062,6 +1062,7 @@
   "enchantment.practical_enchantments.chain_jump": "连跳",
   "enchantment.practical_enchantments.chain_jump.desc": "允许多段跳，每级可以额外跳跃一次。",
   "subtitles.practical_enchantments.sandevistan_start": "斯安威斯坦启动",
+  "subtitles.practical_enchantments.chain_jump": "连跳",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks": "斯安威斯坦：停跑残影消散延迟（tick）",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.description": "斯安威斯坦·停跑残影消散延迟（tick）。默认 6，可取 0~200。",
   "practical_enchantments.configuration.armor.sandevistan.afterimage_dissolve_delay_ticks.tooltip": "停止疾跑后，先等这么多 tick 才让残影开始依次消失。",
