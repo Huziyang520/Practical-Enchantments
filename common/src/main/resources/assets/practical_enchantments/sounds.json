@@ -7,14 +7,5 @@
         "stream": false
       }
     ]
-  },
-  "chain_jump": {
-    "subtitle": "subtitles.practical_enchantments.chain_jump",
-    "sounds": [
-      {
-        "name": "practical_enchantments:chain_jump",
-        "stream": false
-      }
-    ]
   }
 }

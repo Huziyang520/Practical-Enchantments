@@ -14,7 +14,6 @@ import com.practicalenchantments.content.AmuletScanSource;
 import com.practicalenchantments.content.AmuletLoot;
 import com.practicalenchantments.content.BleedContent;
 import com.practicalenchantments.content.BookBagLoot;
-import com.practicalenchantments.content.ChainJumpSound;
 import com.practicalenchantments.content.DizzinessContent;
 import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.content.PanicContent;
@@ -99,7 +98,6 @@ public final class PracticalEnchantments {
 		DizzinessContent.register();
 		SuperArmorContent.register();
 		SandevistanSound.register();
-		ChainJumpSound.register();
 		AmuletScanSource.register();
 		LinkedEnchantments.registerContent();
 		WrathContent.register();

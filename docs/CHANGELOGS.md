@@ -1,6 +1,7 @@
 ### 2.5.0 (2026-12-21)
 
-- New enchantment: Chain Jump (boots, levels I–III). Jump again in mid-air, once more per level, each extra jump as high as a normal jump. Only the extra jumps show particles and play a sound; the first, normal jump has none. Found at the enchanting table, in loot and from librarian trades.
+- New enchantment: Chain Jump (boots, levels I–III). Jump again in mid-air, once more per level, each extra jump as high as a normal jump. Only the extra jumps show particles and play the firework rocket launch sound; the first, normal jump has none. Found at the enchanting table, in loot and from librarian trades.
+- The netherite amulet now upgrades from a diamond amulet with a netherite scrap, matching the book bag.
 - New advancements: Stone of Mysterious Power (obtain a block of amethyst), Power of Evolution (obtain an Evolution Enchanting Table, requires Stone of Mysterious Power) and Spirits of Nature (cut a plant from a Spirit Block with a stonecutter, requires Power of Evolution).
 - Born Fearless now requires Power of Evolution first.
 
