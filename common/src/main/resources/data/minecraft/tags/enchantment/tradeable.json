@@ -33,6 +33,9 @@
     "practical_enchantments:scavenger",
     "practical_enchantments:isolation",
     "practical_enchantments:animism",
-    "practical_enchantments:chain_jump"
+    "practical_enchantments:chain_jump",
+    "practical_enchantments:dimensional_extraction",
+    "practical_enchantments:illumination",
+    "practical_enchantments:torchbearer"
   ]
 }

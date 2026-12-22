@@ -3,6 +3,7 @@
 package com.practicalenchantments;
 
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
+import com.practicalenchantments.content.IlluminationLight;
 import com.practicalenchantments.enchantment.support.ArrowfallQueue;
 import com.practicalenchantments.migration.PeLegacyMigration;
 import com.huziyang520.merlinlib.api.MerlinApi;
@@ -39,6 +40,7 @@ public final class PeServerRuntime {
 			return;
 		}
 		ArrowfallQueue.tick(level);
+		IlluminationLight.tickLevel(level);
 		MerlinApi.drops().tickDeathDropMoves(level);
 		if (now % 100L == 0L) {
 			PeAdvancementTriggers.scan(level);

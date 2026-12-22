@@ -33,8 +33,9 @@
 | **Iron / Golden / Diamond / Netherite Amulet** | Worn in a trinket slot or held in the offhand. Armour enchantments (other than Sandevistan) work from an amulet, and upgrading keeps every enchantment already on it. |
 | **Flawed Obsidian** | The block Obsidian Walker leaves on lava. It cracks through three stages and melts back into lava; breaking it turns it into lava too. |
 | **Leather / Iron / Golden / Diamond / Netherite Book Bag** | Holds 27 / 54 / 81 / 135 / 216 enchanted books. The search box filters by enchantment name. |
-| **Evolution Table** | Place an item or enchanted book carrying an evolvable enchantment on top, add lapis lazuli, and it evolves. Evolved enchantments are drawn with an animated rainbow name. |
+| **Evolution Table** | Place an item or enchanted book carrying an evolvable enchantment on top, add lapis lazuli, and it evolves. Evolved enchantments are drawn with a configurable animated colour gradient and coloured glint. |
 | **Spirit Orb / Spirit Block** | Animism drops Spirit Orbs from plants. Nine orbs make a Spirit Block, which a stonecutter cuts into saplings, leaves, seeds and plantable crops; the block family also has polished, brick, chiseled, stair, slab and wall variants. |
+| **Activation Core** | A dark core dropped by Iron Golems, Copper Golems and Snow Golems killed with Dimensional Extraction. Currently used as a crafting material. |
 
 ### 🔮 The Evolution Table
 
@@ -47,6 +48,7 @@
 
 - **Dependency:** requires only [MerlinLib](https://github.com/Huziyang520/MerlinLib), installed on both client and server.
 - **Settings:** On Fabric, install Forge Config API Port to open the settings screen from the mod list.
+- **Enchantment visuals:** the animated name gradient of evolved enchantments and the glint settings (including the optional recolouring of the vanilla glint) are in MerlinLib's configuration screen.
 - **Mod crossover:** the mod includes crossover content with other mods. Twilight Forest and The Aether are already supported, and more is planned. Crossover content only shows up in-game when the corresponding mod is installed.
 - **Supported versions** :
 
@@ -93,8 +95,9 @@ Other versions are not planned.
 | **铁 / 金 / 钻石 / 下界合金护身符** | 装备在饰品栏或副手。护甲类附魔（斯安威斯坦除外）在护身符上同样生效，升级时已有附魔全部保留。 |
 | **有瑕疵的黑曜石** | 龙晶行者踩过熔岩后留下的方块。它会分三阶裂开，最后熔回熔岩源；自己挖掉也会变回熔岩。 |
 | **皮革 / 铁 / 金 / 钻石 / 下界合金附魔书袋** | 分别存放 27 / 54 / 81 / 135 / 216 本附魔书，搜索框按附魔名筛选。 |
-| **进化附魔台** | 把带可进化附魔的物品或附魔书放上台面，放入青金石即可开始进化。进化出的附魔名称是流动的彩虹色。 |
+| **进化附魔台** | 把带可进化附魔的物品或附魔书放上台面，放入青金石即可开始进化。进化出的附魔名称带有可配置的彩色渐变和附魔光效。 |
 | **木灵团 / 木灵块** | 万物有灵破坏植物时掉落木灵团。9 个木灵团合成木灵块，木灵块可在切石机切成树苗、树叶、种子和可种植作物；木灵块系列还有磨制、砖、雕纹、楼梯、台阶和墙。 |
+| **活化核心** | 用异次元撷取击杀铁傀儡、铜傀儡或雪傀儡时掉落的深色核心，暂作合成材料。 |
 
 ### 🔮 进化附魔台
 
@@ -107,6 +110,7 @@ Other versions are not planned.
 
 - **前置模组：** 仅需 [MerlinLib](https://github.com/Huziyang520/MerlinLib)，客户端与服务端都需要安装。
 - **设置：** Fabric 端需安装 Forge Config API Port，即可从模组列表打开设置界面。
+- **附魔视觉：** 进化附魔名称的彩色渐变与附魔光效设置（包括可选的给原版附魔光效染色）都位于 MerlinLib 的配置界面。
 - **模组联动：** 本模组与部分模组有联动内容，目前已支持暮色森林与天境，后续还有计划。联动内容需安装对应模组后才会在游戏内可见。
 - **支持版本**：
 

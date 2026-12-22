@@ -42,6 +42,7 @@ public final class PeContent {
 	public static final Identifier GOLDEN_AMULET = id("golden_amulet");
 	public static final Identifier DIAMOND_AMULET = id("diamond_amulet");
 	public static final Identifier NETHERITE_AMULET = id("netherite_amulet");
+	public static final Identifier ACTIVATION_CORE = id("activation_core");
 	public static final Identifier TAB = id("main");
 	private static final List<Identifier> AMULETS =
 			List.of(IRON_AMULET, GOLDEN_AMULET, DIAMOND_AMULET, NETHERITE_AMULET);
@@ -79,6 +80,8 @@ public final class PeContent {
 					() -> new Item(itemProperties(amulet).stacksTo(1).rarity(rarity)
 							.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)));
 		}
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ACTIVATION_CORE,
+				() -> new Item(itemProperties(ACTIVATION_CORE)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
 		SpiritContent.register();
 		PeRecipes.register();
@@ -174,6 +177,7 @@ public final class PeContent {
 		for (Identifier amulet : AMULETS) {
 			stacks.add(new ItemStack(item(amulet)));
 		}
+		stacks.add(new ItemStack(item(ACTIVATION_CORE)));
 		stacks.addAll(SpiritContent.tabEntries());
 		return stacks;
 	}

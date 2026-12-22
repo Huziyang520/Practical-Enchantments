@@ -14,6 +14,7 @@ import com.practicalenchantments.content.AmuletScanSource;
 import com.practicalenchantments.content.AmuletLoot;
 import com.practicalenchantments.content.BleedContent;
 import com.practicalenchantments.content.BookBagLoot;
+import com.practicalenchantments.content.IlluminationLight;
 import com.practicalenchantments.content.DizzinessContent;
 import com.practicalenchantments.content.SuperArmorContent;
 import com.practicalenchantments.content.PanicContent;
@@ -43,6 +44,7 @@ import com.practicalenchantments.enchantment.weapon.BeheadingEnchantment;
 import com.practicalenchantments.enchantment.weapon.BenevolentStrikeEnchantment;
 import com.practicalenchantments.enchantment.weapon.DisarmEnchantment;
 import com.practicalenchantments.enchantment.weapon.ExecuteEnchantment;
+import com.practicalenchantments.enchantment.weapon.DimensionalExtractionEnchantment;
 import com.practicalenchantments.enchantment.weapon.FrenzyEnchantment;
 import com.practicalenchantments.enchantment.weapon.HeavyBlowEnchantment;
 import com.practicalenchantments.enchantment.weapon.IncinerateEnchantment;
@@ -57,6 +59,7 @@ import com.practicalenchantments.enchantment.weapon.SmashingEnchantment;
 import com.practicalenchantments.enchantment.weapon.SniperEnchantment;
 import com.practicalenchantments.enchantment.weapon.SoulSiphonEnchantment;
 import com.practicalenchantments.enchantment.weapon.ThorEnchantment;
+import com.practicalenchantments.enchantment.weapon.TorchbearerEnchantment;
 import com.practicalenchantments.enchantment.weapon.TraumaEnchantment;
 import com.practicalenchantments.enchantment.weapon.VenomEnchantment;
 import com.practicalenchantments.enchantment.weapon.VerdictEnchantment;
@@ -116,6 +119,7 @@ public final class PracticalEnchantments {
 		});
 		MerlinApi.lifecycle().onPlayerJoin(PeLegacyMigration::onPlayerJoin);
 		MerlinApi.lifecycle().onPlayerJoin(PeAdvancementTriggers::onPlayerJoin);
+		MerlinApi.lifecycle().onServerStopping(IlluminationLight::clearAll);
 	}
 
 	public static void registerLootInjections() {
@@ -253,7 +257,33 @@ public final class PracticalEnchantments {
 		registerTwoPointZeroLoot();
 		registerAnimismLoot();
 		registerChainJumpLoot();
+		registerTwoPointSixLoot();
 		TreasureEnchantLoot.register();
+	}
+
+	private static void registerTwoPointSixLoot() {
+		registerTargeted("dimensional_extraction", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.ABANDONED_MINESHAFT, 0.07F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.STRONGHOLD_CORRIDOR, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.DESERT_PYRAMID, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.JUNGLE_TEMPLE, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.WOODLAND_MANSION, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.PILLAGER_OUTPOST, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("dimensional_extraction", LootTables.BASTION_TREASURE, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.SIMPLE_DUNGEON, 0.07F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.ABANDONED_MINESHAFT, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.VILLAGE_TEMPLE, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.IGLOO_CHEST, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.STRONGHOLD_CORRIDOR, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.UNDERWATER_RUIN_BIG, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("illumination", LootTables.ANCIENT_CITY, 0.05F, 1, QUALITY_TREASURE);
+		registerTargeted("torchbearer", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.ABANDONED_MINESHAFT, 0.09F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.PILLAGER_OUTPOST, 0.07F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.WOODLAND_MANSION, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.VILLAGE_FLETCHER, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.SHIPWRECK_TREASURE, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("torchbearer", LootTables.NETHER_BRIDGE, 0.06F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerAnimismLoot() {
@@ -378,6 +408,8 @@ public final class PracticalEnchantments {
 		ThorEnchantment.register(registries);
 		SandevistanEnchantment.registerCallbacks(registrar, registries);
 		AnimismEnchantment.registerCallbacks(registrar, registries);
+		DimensionalExtractionEnchantment.registerCallbacks(registrar, registries);
+		TorchbearerEnchantment.registerCallbacks(registrar, registries);
 	}
 
 	private static void registerLoot(int quality, float chance, String lootTable) {

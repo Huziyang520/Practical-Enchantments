@@ -11,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 public final class PeEvolution {
@@ -80,8 +81,9 @@ public final class PeEvolution {
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "undying_drop"),
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "gentle_descent"));
 		for (EvolutionRule rule : MerlinApi.evolution().rules()) {
-			MerlinApi.enchantmentText().style(nameKey(rule.to()), MerlinApi.text()::rainbow);
+			MerlinApi.enchantmentText().style(nameKey(rule.to()), source -> MerlinApi.visual().styledName(source));
 		}
+		MerlinApi.visual().registerAnimatedGlint(PeEvolution::hasEvolvedEnchantment);
 	}
 
 	private static String nameKey(Identifier id) {
@@ -92,5 +94,17 @@ public final class PeEvolution {
 		return holder.unwrapKey()
 				.map(key -> MerlinApi.evolution().rules().stream().anyMatch(rule -> rule.to().equals(key.identifier())))
 				.orElse(false);
+	}
+
+	public static boolean hasEvolvedEnchantment(ItemStack stack) {
+		if (stack == null || stack.isEmpty()) {
+			return false;
+		}
+		for (Holder<Enchantment> holder : stack.getEnchantments().keySet()) {
+			if (isEvolved(holder)) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

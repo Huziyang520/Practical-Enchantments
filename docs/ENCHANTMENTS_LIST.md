@@ -56,6 +56,9 @@
 | Sandevistan | `sandevistan` | Chestplates | single | evolution table only | — |
 | Animism | `animism` | Amulets | single | trades · loot | — |
 | Chain Jump | `chain_jump` | Boots | Ⅰ–Ⅲ | table · trade · loot | — |
+| Dimensional Extraction | `dimensional_extraction` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | — |
+| Illumination | `illumination` | Helmets, amulets | single | table · trade · loot | — |
+| Torchbearer | `torchbearer` | Bows, crossbows | single | trade · loot | — |
 
 ## Details
 
@@ -511,3 +514,24 @@
 - **Obtained by:** enchanting table, librarian trades, simple dungeon 8%, abandoned mineshaft 8%, stronghold corridor 6%, desert pyramid 6%, jungle temple 6%, woodland mansion 6%, pillager outpost 6%, shipwreck treasure 5%, village weaponsmith 5%, village armorer 5%
 - **Effect:** jump again in mid-air, once more per level: 1 extra jump at level Ⅰ, 2 at Ⅱ and 3 at Ⅲ. Each extra jump is as high as a normal jump; the count resets on landing. Only extra jumps show particles and a sound (the firework rocket launch sound); the first, normal jump has none.
 - **In-game description:** Allows multiple jumps, one extra jump per level.
+
+### Dimensional Extraction (`practical_enchantments:dimensional_extraction`)
+
+- **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** single
+- **Obtained by:** enchanting table, librarian trades, loot (dungeon 8%, abandoned mineshaft 7%, stronghold corridor 6%, desert pyramid 6%, jungle temple 6%, woodland mansion 6%, pillager outpost 5%, bastion treasure 5%)
+- **Effect:** killed creatures have a chance to drop unusual loot. Villagers drop carrots, potatoes or beetroots; pigs drop gold nuggets or leather; chickens drop black dye; sheep drop leather; the wither drops a wither skeleton skull; blazes drop gunpowder; zombies drop bones; piglins and zombified piglins drop porkchops (cooked if they were on fire); the warden has a high chance to drop a block of diamonds; drowned drop a heart of the sea; iron golems and copper golems drop an Activation Core; snow golems drop an Activation Core.
+- **In-game description:** Killed creatures have a chance to drop unusual loot.
+
+### Illumination (`practical_enchantments:illumination`)
+
+- **Applies to:** helmets, amulets · **Levels:** single
+- **Obtained by:** enchanting table, librarian trades, loot (simple dungeon 7%, abandoned mineshaft 8%, village temple 8%, igloo chest 6%, stronghold corridor 5%, underwater ruin 6%, ancient city 5%)
+- **Effect:** wearing an illuminated helmet or amulet (including trinket slots) or holding an illuminated amulet provides a dynamic light source.
+- **In-game description:** Provides a dynamic light source.
+
+### Torchbearer (`practical_enchantments:torchbearer`)
+
+- **Applies to:** bows, crossbows · **Levels:** single
+- **Obtained by:** librarian trades, loot (simple dungeon 8%, abandoned mineshaft 9%, pillager outpost 7%, woodland mansion 6%, village fletcher 8%, shipwreck treasure 6%, nether fortress 6%)
+- **Effect:** an arrow that hits the top or side of a block at a valid spot consumes one torch (ordinary, soul or copper) from your inventory and places it. With no torch, nothing is placed.
+- **In-game description:** Arrows that hit a suitable spot plant a torch from your inventory.

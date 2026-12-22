@@ -1,3 +1,12 @@
+### 2.6.0 (2026-12-22)
+
+- New enchantment: Dimensional Extraction (weapons). Killed villagers, pigs, chickens, sheep, withers, blazes, zombies, piglins, zombified piglins, wardens, drowned, iron golems, copper golems and snow golems can drop unusual loot, from crops and leather to a wither skeleton skull, a heart of the sea, a block of diamonds or an Activation Core. Found at the enchanting table, in loot and from librarian trades.
+- New item: Activation Core, a dark material dropped by golems killed with Dimensional Extraction.
+- New enchantment: Illumination (helmets and amulets). Wearing illuminated gear or an illuminated amulet, or holding an illuminated amulet, provides a dynamic light source. Found at the enchanting table, in loot and from librarian trades.
+- New enchantment: Torchbearer (bows and crossbows). An arrow that hits the top or side of a block at a valid spot plants a torch (ordinary, soul or copper) from your inventory; with no torch nothing happens. Found in loot and from librarian trades.
+- Evolved enchantments now have a coloured, animated enchantment glint in addition to their animated name gradient. The name gradient (on/off, colours, cycle speed, character spacing, saturation and brightness) and the animated glint (on/off, colours, cycle speed and brightness) are configurable in MerlinLib's client settings.
+- New MerlinLib setting: recolour the vanilla enchantment glint for all foiled items. Off by default.
+
 ### 2.5.0 (2026-12-21)
 
 - New enchantment: Chain Jump (boots, levels I–III). Jump again in mid-air, once more per level, each extra jump as high as a normal jump. Only the extra jumps show particles and play the firework rocket launch sound; the first, normal jump has none. Found at the enchanting table, in loot and from librarian trades.
