@@ -42,7 +42,6 @@
     "MixinDefendVillageTargetGoal",
     "DefendVillageTargetGoalAccessor",
     "MixinFireBlock",
-    "MixinItemStackEnchantmentDescriptions",
     "MixinArrowfallProjectileHit",
     "MixinScavengerDrop",
     "MixinScavengerAddEntity",

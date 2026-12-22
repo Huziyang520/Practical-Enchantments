@@ -1,7 +1,9 @@
 ### 2.6.0 (2026-12-22)
 
+- Enchantment tooltips no longer get a description line from Practical Enchantments itself. The translation keys remain, so the Enchantment Descriptions mod still shows them when installed.
+- Fixed Fabric config values not being applied when saved from the config screen; settings such as the Dimensional Extraction drop chances now take effect without a manually triggered reload.
 - Illumination now conflicts with Bright. Its light no longer flickers.
-- Torchbearer now also accepts redstone torches, always consumes the torch on success (even in creative), no longer swings the player's hand, and makes the arrow disappear after planting the torch.
+- Torchbearer now also accepts redstone torches, consumes the torch on success in survival (creative stays vanilla), no longer swings the player's hand, and makes the arrow disappear after planting the torch.
 - Fixed Arrowfall not triggering after a data pack or world reload; it now resolves its enchantment by id.
 - Dimensional Extraction drop chances are now configurable per mob; Illumination has a light-level setting and Torchbearer a master switch.
 - New enchantment: Dimensional Extraction (weapons). Killed villagers, pigs, chickens, sheep, withers, blazes, zombies, piglins, zombified piglins, wardens, drowned, iron golems, copper golems and snow golems can drop unusual loot, from crops and leather to a wither skeleton skull, a heart of the sea, a block of diamonds or an Activation Core. Found at the enchanting table, in loot and from librarian trades.

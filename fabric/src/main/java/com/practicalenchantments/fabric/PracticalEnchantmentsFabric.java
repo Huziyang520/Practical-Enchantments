@@ -6,6 +6,7 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.enchantment.weapon.LifeStealEnchantment;
 import com.practicalenchantments.fabric.config.FabricVanillaTweaks;
 import com.practicalenchantments.fabric.config.FcapConfig;
+import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import net.fabricmc.api.ModInitializer;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.BookBagMenu;
@@ -26,6 +27,8 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 	public void onInitialize() {
 		FabricVanillaTweaks.load();
 		FcapConfig.install();
+		ModConfigEvents.loading(PracticalEnchantments.MOD_ID).register(config -> FcapConfig.apply());
+		ModConfigEvents.reloading(PracticalEnchantments.MOD_ID).register(config -> FcapConfig.apply());
 		FcapConfig.apply();
 		PeFabricMenus.install();
 		PracticalEnchantments.bootstrap();
