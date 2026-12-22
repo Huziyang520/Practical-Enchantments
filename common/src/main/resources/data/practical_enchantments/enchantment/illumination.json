@@ -4,6 +4,7 @@
     "fallback": "照明"
   },
   "supported_items": "#practical_enchantments:enchantable/head_armor",
+  "exclusive_set": "#practical_enchantments:exclusive_set/illumination",
   "weight": 2,
   "max_level": 1,
   "min_cost": {

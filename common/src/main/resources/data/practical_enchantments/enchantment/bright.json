@@ -4,6 +4,7 @@
     "fallback": "明朗"
   },
   "supported_items": "#practical_enchantments:enchantable/head_armor",
+  "exclusive_set": "#practical_enchantments:exclusive_set/illumination",
   "weight": 10,
   "max_level": 1,
   "min_cost": {

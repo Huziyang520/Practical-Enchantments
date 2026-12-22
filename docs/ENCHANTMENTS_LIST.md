@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | Aerial Haste | `aerial_haste` | Helmets | single | trade · loot | — |
 | Beheading | `beheading` | Swords, axes, spears | Ⅰ–Ⅲ | trade · loot | — |
-| Bright | `bright` | Helmets | single | trade · loot | — |
+| Bright | `bright` | Helmets | single | trade · loot | Illumination |
 | Cat Attraction | `cat_attraction` | Leggings | single | trade · loot | — |
 | Cat Charm | `cat_charm` | Helmets | single | trade · loot | — |
 | Flight | `flight` | Chestplates | single | End City, Bastion Remnant treasure | — |
@@ -57,7 +57,7 @@
 | Animism | `animism` | Amulets | single | trades · loot | — |
 | Chain Jump | `chain_jump` | Boots | Ⅰ–Ⅲ | table · trade · loot | — |
 | Dimensional Extraction | `dimensional_extraction` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | — |
-| Illumination | `illumination` | Helmets, amulets | single | table · trade · loot | — |
+| Illumination | `illumination` | Helmets, amulets | single | table · trade · loot | Bright |
 | Torchbearer | `torchbearer` | Bows, crossbows | single | trade · loot | — |
 
 ## Details
@@ -533,5 +533,5 @@
 
 - **Applies to:** bows, crossbows · **Levels:** single
 - **Obtained by:** librarian trades, loot (simple dungeon 8%, abandoned mineshaft 9%, pillager outpost 7%, woodland mansion 6%, village fletcher 8%, shipwreck treasure 6%, nether fortress 6%)
-- **Effect:** an arrow that hits the top or side of a block at a valid spot consumes one torch (ordinary, soul or copper) from your inventory and places it. With no torch, nothing is placed.
+- **Effect:** an arrow that hits the top or side of a block at a valid spot consumes one torch (ordinary, soul, copper or redstone) from your inventory, places it, and disappears. With no torch, nothing is placed.
 - **In-game description:** Arrows that hit a suitable spot plant a torch from your inventory.

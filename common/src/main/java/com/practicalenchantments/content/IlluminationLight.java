@@ -3,6 +3,7 @@
 package com.practicalenchantments.content;
 
 import com.huziyang520.merlinlib.api.MerlinApi;
+import com.practicalenchantments.config.Tunables;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -65,9 +66,12 @@ public final class IlluminationLight {
 			return;
 		}
 		BlockState state = level.getBlockState(desired);
+		if (state.is(Blocks.LIGHT)) {
+			return;
+		}
 		boolean water = state.getBlock() == Blocks.WATER;
 		BlockState light = Blocks.LIGHT.defaultBlockState()
-				.setValue(LightBlock.LEVEL, LightBlock.MAX_LEVEL)
+				.setValue(LightBlock.LEVEL, Math.clamp(Tunables.illuminationLightLevel(), 1, LightBlock.MAX_LEVEL))
 				.setValue(LightBlock.WATERLOGGED, water);
 		if (level.setBlock(desired, light, Block.UPDATE_ALL)) {
 			LIT.put(player.getUUID(), new Lit(level, desired.immutable(), water));
@@ -94,7 +98,7 @@ public final class IlluminationLight {
 
 	private static boolean canHost(ServerLevel level, BlockPos pos) {
 		BlockState state = level.getBlockState(pos);
-		if (state.isAir()) {
+		if (state.isAir() || state.is(Blocks.LIGHT)) {
 			return true;
 		}
 		return state.getBlock() == Blocks.WATER && state.getFluidState().is(Fluids.WATER);

@@ -3,6 +3,7 @@
   "values": [
     "minecraft:torch",
     "minecraft:soul_torch",
-    "minecraft:copper_torch"
+    "minecraft:copper_torch",
+    "minecraft:redstone_torch"
   ]
 }

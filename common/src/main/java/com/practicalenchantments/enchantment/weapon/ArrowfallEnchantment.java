@@ -6,38 +6,34 @@ import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.enchantment.support.ArrowfallQueue;
+import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class ArrowfallEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":arrowfall";
-	private static Holder<Enchantment> HOLDER;
-
 	private ArrowfallEnchantment() {
 	}
 
 	public static void registerCallbacks(EnchantmentEventRegistrar registrar, HolderLookup.Provider registries) {
-		HOLDER = PracticalEnchantments.resolveEnchantment(registries, ID);
 	}
 
 	public static void onHit(ServerLevel level, AbstractArrow arrow, HitResult hitResult) {
-		if (HOLDER == null || ArrowfallQueue.isGenerated(arrow)) {
+		if (ArrowfallQueue.isGenerated(arrow)) {
 			return;
 		}
 		if (!(arrow.getOwner() instanceof ServerPlayer player)) {
 			return;
 		}
 		ItemStack weapon = arrow.getWeaponItem();
-		int enchantLevel = weapon.isEmpty() ? 0 : weapon.getEnchantments().getLevel(HOLDER);
+		int enchantLevel = EnchantmentLevels.ofFull(weapon, ID);
 		if (enchantLevel <= 0) {
 			return;
 		}

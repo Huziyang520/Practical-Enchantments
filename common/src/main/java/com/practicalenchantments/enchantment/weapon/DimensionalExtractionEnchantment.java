@@ -6,6 +6,7 @@ import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.content.PeContent;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,21 +30,6 @@ import net.minecraft.world.item.Items;
 
 public final class DimensionalExtractionEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":dimensional_extraction";
-	private static final float VILLAGER_CHANCE = 0.08F;
-	private static final float PIG_CHANCE = 0.08F;
-	private static final float CHICKEN_CHANCE = 0.08F;
-	private static final float SHEEP_CHANCE = 0.08F;
-	private static final float WITHER_CHANCE = 0.25F;
-	private static final float BLAZE_CHANCE = 0.10F;
-	private static final float ZOMBIE_CHANCE = 0.08F;
-	private static final float PIGLIN_CHANCE = 0.10F;
-	private static final float ZOMBIFIED_PIGLIN_CHANCE = 0.10F;
-	private static final float WARDEN_CHANCE = 0.50F;
-	private static final float DROWNED_CHANCE = 0.15F;
-	private static final float IRON_GOLEM_CHANCE = 0.20F;
-	private static final float COPPER_GOLEM_CHANCE = 0.20F;
-	private static final float SNOW_GOLEM_CHANCE = 0.12F;
-
 	private DimensionalExtractionEnchantment() {
 	}
 
@@ -63,64 +49,68 @@ public final class DimensionalExtractionEnchantment {
 	}
 
 	private static ItemStack roll(LivingEntity victim) {
-		float chance;
 		if (victim instanceof Villager) {
-			chance = VILLAGER_CHANCE;
-			if (victim.getRandom().nextFloat() < chance) {
+			if (hits(victim, Tunables.dimensionalExtractionVillagerChancePercent())) {
 				return pick(victim, Items.CARROT, Items.POTATO, Items.BEETROOT);
 			}
 			return null;
 		}
 		if (victim instanceof Pig) {
-			chance = PIG_CHANCE;
-			if (victim.getRandom().nextFloat() < chance) {
+			if (hits(victim, Tunables.dimensionalExtractionPigChancePercent())) {
 				return pick(victim, Items.GOLD_NUGGET, Items.LEATHER);
 			}
 			return null;
 		}
 		if (victim instanceof Chicken) {
-			return rollChance(victim, CHICKEN_CHANCE, Items.DYE.black());
+			return rollChance(victim, Tunables.dimensionalExtractionChickenChancePercent(), Items.DYE.black());
 		}
 		if (victim instanceof Sheep) {
-			return rollChance(victim, SHEEP_CHANCE, Items.LEATHER);
+			return rollChance(victim, Tunables.dimensionalExtractionSheepChancePercent(), Items.LEATHER);
 		}
 		if (victim instanceof WitherBoss) {
-			return rollChance(victim, WITHER_CHANCE, Items.WITHER_SKELETON_SKULL);
+			return rollChance(victim, Tunables.dimensionalExtractionWitherChancePercent(), Items.WITHER_SKELETON_SKULL);
 		}
 		if (victim instanceof Blaze) {
-			return rollChance(victim, BLAZE_CHANCE, Items.GUNPOWDER);
+			return rollChance(victim, Tunables.dimensionalExtractionBlazeChancePercent(), Items.GUNPOWDER);
 		}
 		if (victim instanceof ZombifiedPiglin) {
-			return rollChance(victim, ZOMBIFIED_PIGLIN_CHANCE,
+			return rollChance(victim, Tunables.dimensionalExtractionZombifiedPiglinChancePercent(),
 					victim.isOnFire() ? Items.COOKED_PORKCHOP : Items.PORKCHOP);
 		}
 		if (victim instanceof Drowned) {
-			return rollChance(victim, DROWNED_CHANCE, Items.HEART_OF_THE_SEA);
+			return rollChance(victim, Tunables.dimensionalExtractionDrownedChancePercent(), Items.HEART_OF_THE_SEA);
 		}
 		if (victim instanceof Zombie) {
-			return rollChance(victim, ZOMBIE_CHANCE, Items.BONE);
+			return rollChance(victim, Tunables.dimensionalExtractionZombieChancePercent(), Items.BONE);
 		}
 		if (victim instanceof Piglin) {
-			return rollChance(victim, PIGLIN_CHANCE,
+			return rollChance(victim, Tunables.dimensionalExtractionPiglinChancePercent(),
 					victim.isOnFire() ? Items.COOKED_PORKCHOP : Items.PORKCHOP);
 		}
 		if (victim instanceof Warden) {
-			return rollChance(victim, WARDEN_CHANCE, Items.DIAMOND_BLOCK);
+			return rollChance(victim, Tunables.dimensionalExtractionWardenChancePercent(), Items.DIAMOND_BLOCK);
 		}
 		if (victim instanceof IronGolem) {
-			return rollChance(victim, IRON_GOLEM_CHANCE, PeContent.item(PeContent.ACTIVATION_CORE));
+			return rollChance(victim, Tunables.dimensionalExtractionIronGolemChancePercent(),
+					PeContent.item(PeContent.ACTIVATION_CORE));
 		}
 		if (victim instanceof CopperGolem) {
-			return rollChance(victim, COPPER_GOLEM_CHANCE, PeContent.item(PeContent.ACTIVATION_CORE));
+			return rollChance(victim, Tunables.dimensionalExtractionCopperGolemChancePercent(),
+					PeContent.item(PeContent.ACTIVATION_CORE));
 		}
 		if (victim instanceof SnowGolem) {
-			return rollChance(victim, SNOW_GOLEM_CHANCE, PeContent.item(PeContent.ACTIVATION_CORE));
+			return rollChance(victim, Tunables.dimensionalExtractionSnowGolemChancePercent(),
+					PeContent.item(PeContent.ACTIVATION_CORE));
 		}
 		return null;
 	}
 
-	private static ItemStack rollChance(LivingEntity victim, float chance, Item item) {
-		return victim.getRandom().nextFloat() < chance ? new ItemStack(item) : null;
+	private static boolean hits(LivingEntity victim, int chancePercent) {
+		return chancePercent > 0 && victim.getRandom().nextDouble() * 100.0D < chancePercent;
+	}
+
+	private static ItemStack rollChance(LivingEntity victim, int chancePercent, Item item) {
+		return hits(victim, chancePercent) ? new ItemStack(item) : null;
 	}
 
 	private static ItemStack pick(LivingEntity victim, Item... items) {

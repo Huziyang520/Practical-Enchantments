@@ -6,6 +6,7 @@ import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.api.ProjectileBlockHitApi;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.support.EnchantmentLevels;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
@@ -37,6 +38,9 @@ public final class TorchbearerEnchantment {
 		if (event.hitResult().getDirection() == Direction.DOWN) {
 			return;
 		}
+		if (!Tunables.torchbearerEnabled()) {
+			return;
+		}
 		if (EnchantmentLevels.ofFull(event.weapon(), ID) <= 0) {
 			return;
 		}
@@ -47,13 +51,16 @@ public final class TorchbearerEnchantment {
 		for (ItemStack stack : inventory.getNonEquipmentItems()) {
 			if (isTorch(stack) && MerlinApi.projectileBlocks().placeBlock(event.level(), event.projectile(),
 					event.hitResult(), InteractionHand.MAIN_HAND, stack)) {
+				event.projectile().discard();
 				return;
 			}
 		}
 		ItemStack offhand = player.getItemBySlot(EquipmentSlot.OFFHAND);
 		if (isTorch(offhand)) {
-			MerlinApi.projectileBlocks().placeBlock(event.level(), event.projectile(), event.hitResult(),
-					InteractionHand.OFF_HAND, offhand);
+			if (MerlinApi.projectileBlocks().placeBlock(event.level(), event.projectile(), event.hitResult(),
+					InteractionHand.OFF_HAND, offhand)) {
+				event.projectile().discard();
+			}
 		}
 	}
 
