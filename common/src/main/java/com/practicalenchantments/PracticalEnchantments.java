@@ -42,6 +42,7 @@ import com.practicalenchantments.enchantment.tool.LumberjackEnchantment;
 import com.practicalenchantments.enchantment.weapon.ArrowfallEnchantment;
 import com.practicalenchantments.enchantment.weapon.BeheadingEnchantment;
 import com.practicalenchantments.enchantment.weapon.BenevolentStrikeEnchantment;
+import com.practicalenchantments.enchantment.weapon.ButcherEnchantment;
 import com.practicalenchantments.enchantment.weapon.DisarmEnchantment;
 import com.practicalenchantments.enchantment.weapon.ExecuteEnchantment;
 import com.practicalenchantments.enchantment.weapon.DimensionalExtractionEnchantment;
@@ -107,6 +108,7 @@ public final class PracticalEnchantments {
 		PeEvolution.register();
 		AmuletLoot.register();
 		BookBagLoot.register();
+		DimensionalExtractionEnchantment.registerData();
 		registerLootInjections();
 
 		MerlinApi.lifecycle().onServerStarted(server -> {
@@ -258,7 +260,17 @@ public final class PracticalEnchantments {
 		registerAnimismLoot();
 		registerChainJumpLoot();
 		registerTwoPointSixLoot();
+		registerButcherLoot();
 		TreasureEnchantLoot.register();
+	}
+
+	private static void registerButcherLoot() {
+		registerTargeted("butcher", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("butcher", LootTables.ABANDONED_MINESHAFT, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("butcher", LootTables.VILLAGE_BUTCHER, 0.12F, 1, QUALITY_COMMON);
+		registerTargeted("butcher", LootTables.VILLAGE_TANNERY, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("butcher", LootTables.SHIPWRECK_SUPPLY, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("butcher", LootTables.PILLAGER_OUTPOST, 0.06F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerTwoPointSixLoot() {
@@ -409,6 +421,7 @@ public final class PracticalEnchantments {
 		SandevistanEnchantment.registerCallbacks(registrar, registries);
 		AnimismEnchantment.registerCallbacks(registrar, registries);
 		DimensionalExtractionEnchantment.registerCallbacks(registrar, registries);
+		ButcherEnchantment.registerCallbacks(registrar, registries);
 		TorchbearerEnchantment.registerCallbacks(registrar, registries);
 	}
 

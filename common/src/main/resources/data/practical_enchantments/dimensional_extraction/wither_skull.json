@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:wither",
+  "item": "minecraft:wither_skeleton_skull",
+  "chance": 0.25,
+  "weight": 1
+}

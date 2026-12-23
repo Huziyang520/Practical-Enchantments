@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:villager",
+  "item": "minecraft:potato",
+  "chance": 0.08,
+  "weight": 1
+}

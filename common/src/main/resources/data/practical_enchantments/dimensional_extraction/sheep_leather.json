@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:sheep",
+  "item": "minecraft:leather",
+  "chance": 0.08,
+  "weight": 1
+}

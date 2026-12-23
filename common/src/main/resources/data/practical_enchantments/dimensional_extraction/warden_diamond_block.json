@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:warden",
+  "item": "minecraft:diamond_block",
+  "chance": 0.5,
+  "weight": 1
+}

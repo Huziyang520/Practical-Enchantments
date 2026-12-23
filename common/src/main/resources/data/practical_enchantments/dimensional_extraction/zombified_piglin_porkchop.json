@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:zombified_piglin",
+  "item": "minecraft:porkchop",
+  "chance": 0.1,
+  "weight": 1
+}

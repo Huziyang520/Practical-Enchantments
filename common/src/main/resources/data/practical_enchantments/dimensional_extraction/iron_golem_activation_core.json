@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:iron_golem",
+  "item": "practical_enchantments:activation_core",
+  "chance": 0.2,
+  "weight": 1
+}

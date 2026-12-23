@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:snow_golem",
+  "item": "practical_enchantments:activation_core",
+  "chance": 0.12,
+  "weight": 1
+}

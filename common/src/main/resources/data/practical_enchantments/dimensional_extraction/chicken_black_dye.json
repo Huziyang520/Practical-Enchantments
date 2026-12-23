@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:chicken",
+  "item": "minecraft:black_dye",
+  "chance": 0.08,
+  "weight": 1
+}

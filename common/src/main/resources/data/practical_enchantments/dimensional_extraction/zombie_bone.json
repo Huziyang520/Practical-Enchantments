@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:zombie",
+  "item": "minecraft:bone",
+  "chance": 0.08,
+  "weight": 1
+}

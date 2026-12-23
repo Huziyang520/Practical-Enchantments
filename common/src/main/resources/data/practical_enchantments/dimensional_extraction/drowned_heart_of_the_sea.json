@@ -1,0 +1,6 @@
+{
+  "entity": "minecraft:drowned",
+  "item": "minecraft:heart_of_the_sea",
+  "chance": 0.15,
+  "weight": 1
+}
