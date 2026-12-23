@@ -7,6 +7,7 @@ import com.huziyang520.merlinlib.event.BuiltInEvents;
 import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.config.Tunables;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
@@ -41,7 +42,7 @@ public final class DimensionalExtractionEnchantment {
 		if (chosen == null) {
 			return;
 		}
-		if (victim.getRandom().nextDouble() >= chosen.chance()) {
+		if (victim.getRandom().nextDouble() >= effectiveChance(victim, chosen)) {
 			return;
 		}
 		ItemStack drop = chosen.createStack(victim, event.level().registryAccess());
@@ -71,5 +72,33 @@ public final class DimensionalExtractionEnchantment {
 			}
 		}
 		return matched.get(matched.size() - 1);
+	}
+
+	/** 旧逐生物概率配置优先生效；未配置的生物沿用数据包条目里的 chance。 */
+	private static double effectiveChance(LivingEntity victim, ExtractionDrop drop) {
+		int percent = configuredChancePercent(victim);
+		return percent < 0 ? drop.chance() : percent / 100.0D;
+	}
+
+	private static int configuredChancePercent(LivingEntity victim) {
+		var key = victim.getType().builtInRegistryHolder().unwrapKey();
+		String id = key.isPresent() ? key.get().identifier().toString() : "";
+		return switch (id) {
+			case "minecraft:villager" -> Tunables.dimensionalExtractionVillagerChancePercent();
+			case "minecraft:pig" -> Tunables.dimensionalExtractionPigChancePercent();
+			case "minecraft:chicken" -> Tunables.dimensionalExtractionChickenChancePercent();
+			case "minecraft:sheep" -> Tunables.dimensionalExtractionSheepChancePercent();
+			case "minecraft:wither" -> Tunables.dimensionalExtractionWitherChancePercent();
+			case "minecraft:blaze" -> Tunables.dimensionalExtractionBlazeChancePercent();
+			case "minecraft:zombie" -> Tunables.dimensionalExtractionZombieChancePercent();
+			case "minecraft:piglin" -> Tunables.dimensionalExtractionPiglinChancePercent();
+			case "minecraft:zombified_piglin" -> Tunables.dimensionalExtractionZombifiedPiglinChancePercent();
+			case "minecraft:warden" -> Tunables.dimensionalExtractionWardenChancePercent();
+			case "minecraft:drowned" -> Tunables.dimensionalExtractionDrownedChancePercent();
+			case "minecraft:iron_golem" -> Tunables.dimensionalExtractionIronGolemChancePercent();
+			case "minecraft:copper_golem" -> Tunables.dimensionalExtractionCopperGolemChancePercent();
+			case "minecraft:snow_golem" -> Tunables.dimensionalExtractionSnowGolemChancePercent();
+			default -> -1;
+		};
 	}
 }

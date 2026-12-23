@@ -228,6 +228,20 @@ public final class Tunables {
 	private static volatile double butcherDamageBonusAxePercent;
 	private static volatile int butcherMeatMultiplier;
 	private static volatile int butcherMeatMultiplierAxe;
+	private static volatile int dimensionalExtractionVillagerChancePercent;
+	private static volatile int dimensionalExtractionPigChancePercent;
+	private static volatile int dimensionalExtractionChickenChancePercent;
+	private static volatile int dimensionalExtractionSheepChancePercent;
+	private static volatile int dimensionalExtractionWitherChancePercent;
+	private static volatile int dimensionalExtractionBlazeChancePercent;
+	private static volatile int dimensionalExtractionZombieChancePercent;
+	private static volatile int dimensionalExtractionPiglinChancePercent;
+	private static volatile int dimensionalExtractionZombifiedPiglinChancePercent;
+	private static volatile int dimensionalExtractionWardenChancePercent;
+	private static volatile int dimensionalExtractionDrownedChancePercent;
+	private static volatile int dimensionalExtractionIronGolemChancePercent;
+	private static volatile int dimensionalExtractionCopperGolemChancePercent;
+	private static volatile int dimensionalExtractionSnowGolemChancePercent;
 	private static volatile int illuminationLightLevel;
 	private static volatile boolean torchbearerEnabled;
 
@@ -386,6 +400,20 @@ public final class Tunables {
 		butcherDamageBonusAxePercent = decimal(source, "weapon.butcher.damage_bonus_axe_percent");
 		butcherMeatMultiplier = integer(source, "weapon.butcher.meat_multiplier");
 		butcherMeatMultiplierAxe = integer(source, "weapon.butcher.meat_multiplier_axe");
+		dimensionalExtractionVillagerChancePercent = integer(source, "weapon.dimensional_extraction.villager_chance_percent");
+		dimensionalExtractionPigChancePercent = integer(source, "weapon.dimensional_extraction.pig_chance_percent");
+		dimensionalExtractionChickenChancePercent = integer(source, "weapon.dimensional_extraction.chicken_chance_percent");
+		dimensionalExtractionSheepChancePercent = integer(source, "weapon.dimensional_extraction.sheep_chance_percent");
+		dimensionalExtractionWitherChancePercent = integer(source, "weapon.dimensional_extraction.wither_chance_percent");
+		dimensionalExtractionBlazeChancePercent = integer(source, "weapon.dimensional_extraction.blaze_chance_percent");
+		dimensionalExtractionZombieChancePercent = integer(source, "weapon.dimensional_extraction.zombie_chance_percent");
+		dimensionalExtractionPiglinChancePercent = integer(source, "weapon.dimensional_extraction.piglin_chance_percent");
+		dimensionalExtractionZombifiedPiglinChancePercent = integer(source, "weapon.dimensional_extraction.zombified_piglin_chance_percent");
+		dimensionalExtractionWardenChancePercent = integer(source, "weapon.dimensional_extraction.warden_chance_percent");
+		dimensionalExtractionDrownedChancePercent = integer(source, "weapon.dimensional_extraction.drowned_chance_percent");
+		dimensionalExtractionIronGolemChancePercent = integer(source, "weapon.dimensional_extraction.iron_golem_chance_percent");
+		dimensionalExtractionCopperGolemChancePercent = integer(source, "weapon.dimensional_extraction.copper_golem_chance_percent");
+		dimensionalExtractionSnowGolemChancePercent = integer(source, "weapon.dimensional_extraction.snow_golem_chance_percent");
 		illuminationLightLevel = integer(source, "armor.illumination.light_level");
 		torchbearerEnabled = bool(source, "weapon.torchbearer.enabled");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
@@ -1271,6 +1299,62 @@ public final class Tunables {
 
 	public static int illuminationLightLevel() {
 		return illuminationLightLevel;
+	}
+
+	public static int dimensionalExtractionVillagerChancePercent() {
+		return dimensionalExtractionVillagerChancePercent;
+	}
+
+	public static int dimensionalExtractionPigChancePercent() {
+		return dimensionalExtractionPigChancePercent;
+	}
+
+	public static int dimensionalExtractionChickenChancePercent() {
+		return dimensionalExtractionChickenChancePercent;
+	}
+
+	public static int dimensionalExtractionSheepChancePercent() {
+		return dimensionalExtractionSheepChancePercent;
+	}
+
+	public static int dimensionalExtractionWitherChancePercent() {
+		return dimensionalExtractionWitherChancePercent;
+	}
+
+	public static int dimensionalExtractionBlazeChancePercent() {
+		return dimensionalExtractionBlazeChancePercent;
+	}
+
+	public static int dimensionalExtractionZombieChancePercent() {
+		return dimensionalExtractionZombieChancePercent;
+	}
+
+	public static int dimensionalExtractionPiglinChancePercent() {
+		return dimensionalExtractionPiglinChancePercent;
+	}
+
+	public static int dimensionalExtractionZombifiedPiglinChancePercent() {
+		return dimensionalExtractionZombifiedPiglinChancePercent;
+	}
+
+	public static int dimensionalExtractionWardenChancePercent() {
+		return dimensionalExtractionWardenChancePercent;
+	}
+
+	public static int dimensionalExtractionDrownedChancePercent() {
+		return dimensionalExtractionDrownedChancePercent;
+	}
+
+	public static int dimensionalExtractionIronGolemChancePercent() {
+		return dimensionalExtractionIronGolemChancePercent;
+	}
+
+	public static int dimensionalExtractionCopperGolemChancePercent() {
+		return dimensionalExtractionCopperGolemChancePercent;
+	}
+
+	public static int dimensionalExtractionSnowGolemChancePercent() {
+		return dimensionalExtractionSnowGolemChancePercent;
 	}
 
 	public static boolean torchbearerEnabled() {
