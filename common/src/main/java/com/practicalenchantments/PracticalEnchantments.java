@@ -50,6 +50,7 @@ import com.practicalenchantments.enchantment.weapon.FrenzyEnchantment;
 import com.practicalenchantments.enchantment.weapon.HeavyBlowEnchantment;
 import com.practicalenchantments.enchantment.weapon.IncinerateEnchantment;
 import com.practicalenchantments.enchantment.weapon.LifeStealEnchantment;
+import com.practicalenchantments.enchantment.weapon.MomentumEnchantment;
 import com.practicalenchantments.enchantment.weapon.PenetrationEnchantment;
 import com.practicalenchantments.enchantment.weapon.PointBlankEnchantment;
 import com.practicalenchantments.enchantment.weapon.PowerfulEnchantment;
@@ -261,6 +262,7 @@ public final class PracticalEnchantments {
 		registerChainJumpLoot();
 		registerTwoPointSixLoot();
 		registerButcherLoot();
+		registerToleranceMomentumLoot();
 		TreasureEnchantLoot.register();
 	}
 
@@ -271,6 +273,21 @@ public final class PracticalEnchantments {
 		registerTargeted("butcher", LootTables.VILLAGE_TANNERY, 0.08F, 1, QUALITY_COMMON);
 		registerTargeted("butcher", LootTables.SHIPWRECK_SUPPLY, 0.06F, 1, QUALITY_COMMON);
 		registerTargeted("butcher", LootTables.PILLAGER_OUTPOST, 0.06F, 1, QUALITY_COMMON);
+	}
+
+
+	private static void registerToleranceMomentumLoot() {
+		registerTargeted("tolerance", LootTables.SIMPLE_DUNGEON, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("tolerance", LootTables.ABANDONED_MINESHAFT, 0.08F, 1, QUALITY_COMMON);
+		registerTargeted("tolerance", LootTables.VILLAGE_WEAPONSMITH, 0.10F, 1, QUALITY_COMMON);
+		registerTargeted("tolerance", LootTables.PILLAGER_OUTPOST, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("tolerance", LootTables.SHIPWRECK_TREASURE, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.SIMPLE_DUNGEON, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.ABANDONED_MINESHAFT, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.STRONGHOLD_CORRIDOR, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.WOODLAND_MANSION, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.PILLAGER_OUTPOST, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("momentum", LootTables.BASTION_TREASURE, 0.05F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerTwoPointSixLoot() {
@@ -423,6 +440,7 @@ public final class PracticalEnchantments {
 		DimensionalExtractionEnchantment.registerCallbacks(registrar, registries);
 		ButcherEnchantment.registerCallbacks(registrar, registries);
 		TorchbearerEnchantment.registerCallbacks(registrar, registries);
+		MomentumEnchantment.registerCallbacks(registrar, registries);
 	}
 
 	private static void registerLoot(int quality, float chance, String lootTable) {

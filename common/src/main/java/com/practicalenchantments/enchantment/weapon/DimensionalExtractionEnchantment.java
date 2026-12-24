@@ -8,10 +8,12 @@ import com.huziyang520.merlinlib.event.EnchantmentContext;
 import com.huziyang520.merlinlib.event.EnchantmentEventRegistrar;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.Tunables;
+import com.practicalenchantments.support.EnchantmentLevels;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 
@@ -42,7 +44,7 @@ public final class DimensionalExtractionEnchantment {
 		if (chosen == null) {
 			return;
 		}
-		if (victim.getRandom().nextDouble() >= effectiveChance(victim, chosen)) {
+		if (victim.getRandom().nextDouble() >= effectiveChance(event.killer(), victim, chosen)) {
 			return;
 		}
 		ItemStack drop = chosen.createStack(victim, event.level().registryAccess());
@@ -75,9 +77,18 @@ public final class DimensionalExtractionEnchantment {
 	}
 
 	/** 旧逐生物概率配置优先生效；未配置的生物沿用数据包条目里的 chance。 */
-	private static double effectiveChance(LivingEntity victim, ExtractionDrop drop) {
+	private static double effectiveChance(LivingEntity killer, LivingEntity victim, ExtractionDrop drop) {
 		int percent = configuredChancePercent(victim);
-		return percent < 0 ? drop.chance() : percent / 100.0D;
+		double base = percent < 0 ? drop.chance() : percent / 100.0D;
+		return Math.min(1.0D, base * lootingBonus(killer));
+	}
+
+	private static double lootingBonus(LivingEntity killer) {
+		if (!(killer instanceof Player player)) {
+			return 1.0D;
+		}
+		int looting = EnchantmentLevels.ofFull(player.getMainHandItem(), "minecraft:looting");
+		return looting <= 0 ? 1.0D : 1.0D + 0.2D * looting;
 	}
 
 	private static int configuredChancePercent(LivingEntity victim) {

@@ -4,6 +4,7 @@
     "fallback": "异次元撷取"
   },
   "supported_items": "#minecraft:enchantable/weapon",
+  "exclusive_set": "#practical_enchantments:exclusive_set/dimensional_extraction",
   "weight": 2,
   "max_level": 1,
   "min_cost": {

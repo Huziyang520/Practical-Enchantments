@@ -15,7 +15,7 @@
 | Disguise | `disguise` | Heads (7 kinds) | single | trade · loot | — |
 | Execute | `execute` | Swords, axes, spears | single | loot | — |
 | Frenzy | `frenzy` | Swords, axes, spears | Ⅰ–Ⅱ | trade · loot | — |
-| Incinerate | `incinerate` | Swords, axes, spears | single | trade · loot | Looting |
+| Incinerate | `incinerate` | Swords, axes, spears | single | trade · loot | Looting, Dimensional Extraction |
 | Life Steal | `life_steal` | Swords, axes, spears | Ⅰ–Ⅴ | table · trade · loot | — |
 | Lumberjack | `lumberjack` | Axes | single | trade · loot | Fortune, Silk Touch |
 | Penetration | `penetration` | Tridents | Ⅰ–Ⅴ | table · loot | Riptide |
@@ -56,9 +56,11 @@
 | Sandevistan | `sandevistan` | Chestplates | single | evolution table only | — |
 | Animism | `animism` | Amulets | single | trades · loot | — |
 | Chain Jump | `chain_jump` | Boots | Ⅰ–Ⅲ | table · trade · loot | — |
-| Dimensional Extraction | `dimensional_extraction` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | — |
+| Dimensional Extraction | `dimensional_extraction` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | Incinerate |
 | Illumination | `illumination` | Helmets, amulets | single | table · trade · loot | Bright |
 | Torchbearer | `torchbearer` | Bows, crossbows | single | trade · loot | — |
+| Tolerance | `tolerance` | Weapons (swords, axes, spears, maces) | Ⅰ–Ⅲ | table · trade · loot | — |
+| Momentum | `momentum` | Weapons (swords, axes, spears, maces) | single | trade · loot | — |
 
 ## Details
 
@@ -151,7 +153,7 @@
 
 - **Applies to:** swords, axes and spears · **Levels:** single
 - **Obtained by:** librarian trades, jungle temple 35%, desert pyramid 20%, large underwater ruin 20%, woodland mansion 10%
-- **Conflicts with:** Looting
+- **Conflicts with:** Looting, Dimensional Extraction
 - **Effect:** mobs you kill drop nothing and give **double experience**. Players are not affected.
 - **In-game description:** Completely destroys mobs, dropping more experience
 
@@ -519,7 +521,8 @@
 
 - **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** single
 - **Obtained by:** enchanting table, librarian trades, loot (dungeon 8%, abandoned mineshaft 7%, stronghold corridor 6%, desert pyramid 6%, jungle temple 6%, woodland mansion 6%, pillager outpost 5%, bastion treasure 5%)
-- **Effect:** killed creatures have a chance to drop unusual loot. Villagers drop carrots, potatoes or beetroots; pigs drop gold nuggets or leather; chickens drop black dye; sheep drop leather; the wither drops a wither skeleton skull; blazes drop gunpowder; zombies drop bones; piglins and zombified piglins drop porkchops (cooked if they were on fire); the warden has a high chance to drop a block of diamonds; drowned drop a heart of the sea; iron golems and copper golems drop an Activation Core; snow golems drop an Activation Core.
+- **Conflicts with:** Incinerate
+- **Effect:** killed creatures have a chance to drop unusual loot; the chance is increased by Looting (+20% per level). Villagers drop carrots, potatoes or beetroots; pigs drop gold nuggets or leather; chickens drop black dye; sheep drop leather; the wither drops a wither skeleton skull; blazes drop gunpowder; zombies drop bones; piglins and zombified piglins drop porkchops (cooked if they were on fire); the warden has a high chance to drop a block of diamonds; drowned drop a heart of the sea; iron golems and copper golems drop an Activation Core; snow golems drop an Activation Core.
 - **In-game description:** Killed creatures have a chance to drop unusual loot.
 
 ### Illumination (`practical_enchantments:illumination`)
@@ -535,3 +538,17 @@
 - **Obtained by:** librarian trades, loot (simple dungeon 8%, abandoned mineshaft 9%, pillager outpost 7%, woodland mansion 6%, village fletcher 8%, shipwreck treasure 6%, nether fortress 6%)
 - **Effect:** an arrow that hits the top or side of a block at a valid spot consumes one torch (ordinary, soul, copper or redstone) from your inventory, places it, and disappears. With no torch, nothing is placed.
 - **In-game description:** Arrows that hit a suitable spot plant a torch from your inventory.
+
+### Tolerance (`practical_enchantments:tolerance`)
+
+- **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** Ⅰ–Ⅲ
+- **Obtained by:** enchanting table, librarian trades, loot (simple dungeon 8%, abandoned mineshaft 8%, village weaponsmith 10%, pillager outpost 6%, shipwreck treasure 5%)
+- **Effect:** attacks still land when the crosshair is slightly off the target. Default allowed deviation is 4° at level Ⅰ, 8° at Ⅱ and 12° at Ⅲ (configurable).
+- **In-game description:** Increases the tolerance of melee weapons.
+
+### Momentum (`practical_enchantments:momentum`)
+
+- **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** single
+- **Obtained by:** librarian trades, loot (simple dungeon 6%, abandoned mineshaft 6%, stronghold corridor 5%, woodland mansion 5%, pillager outpost 5%, bastion treasure 5%)
+- **Effect:** within 8 seconds after killing a target with at least 20 max health at full health, killing another qualifying target without attacking in between (a miss or a non-lethal hit counts as an attack) heals 0.4× the damage dealt and increases damage dealt by 100% for the next 8 seconds. Each trigger stacks multiplicatively as its own multiplier: two triggers give 400% of normal damage.
+- **In-game description:** Consecutive full-health kills restore a lot of health and stack heavy damage bonuses.

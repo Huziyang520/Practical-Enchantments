@@ -1,3 +1,10 @@
+### 2.8.0 (2026-12-24)
+
+- New enchantment: Tolerance (weapons, levels I–III). Attacks still land when the crosshair is slightly off the target; higher levels allow a wider deviation.
+- New enchantment: Momentum (weapons, single level). Killing a full-health target with at least 20 max health, then killing another such target within 8 seconds without attacking in between, heals 0.4× the damage dealt and grants +100% damage for 8 seconds, stacking multiplicatively per trigger.
+- Dimensional Extraction now conflicts with Incinerate.
+- Dimensional Extraction drop chances now scale with Looting (+20% per level).
+
 ### 2.6.0 (2026-12-22)
 
 - Enchantment tooltips no longer get a description line from Practical Enchantments itself. The translation keys remain, so the Enchantment Descriptions mod still shows them when installed.

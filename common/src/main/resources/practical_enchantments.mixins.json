@@ -58,10 +58,12 @@
     "ZeusTridentHitMixin",
     "FriendsWinePickupMixin",
     "SuperArmorMixin",
-    "SuperArmorHurtFlashMixin"
+    "SuperArmorHurtFlashMixin",
+    "MomentumPacketMixin"
   ],
   "client": [
-    "MixinShouldEntityAppearGlowing"
+    "MixinShouldEntityAppearGlowing",
+    "TolerancePickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

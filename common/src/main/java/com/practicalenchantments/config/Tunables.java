@@ -244,6 +244,12 @@ public final class Tunables {
 	private static volatile int dimensionalExtractionSnowGolemChancePercent;
 	private static volatile int illuminationLightLevel;
 	private static volatile boolean torchbearerEnabled;
+	private static volatile double toleranceAngleBaseDegrees;
+	private static volatile double toleranceAnglePerLevelDegrees;
+	private static volatile int momentumHealthThreshold;
+	private static volatile int momentumWindowSeconds;
+	private static volatile double momentumHealRatio;
+	private static volatile double momentumDamageBonusPercent;
 
 	static {
 		applyAll(key -> null);
@@ -416,6 +422,12 @@ public final class Tunables {
 		dimensionalExtractionSnowGolemChancePercent = integer(source, "weapon.dimensional_extraction.snow_golem_chance_percent");
 		illuminationLightLevel = integer(source, "armor.illumination.light_level");
 		torchbearerEnabled = bool(source, "weapon.torchbearer.enabled");
+		toleranceAngleBaseDegrees = decimal(source, "weapon.tolerance.angle_base_degrees");
+		toleranceAnglePerLevelDegrees = decimal(source, "weapon.tolerance.angle_per_level_degrees");
+		momentumHealthThreshold = integer(source, "weapon.momentum.health_threshold");
+		momentumWindowSeconds = integer(source, "weapon.momentum.window_seconds");
+		momentumHealRatio = decimal(source, "weapon.momentum.heal_ratio");
+		momentumDamageBonusPercent = decimal(source, "weapon.momentum.damage_bonus_percent");
 		zeusRequireSky = bool(source, "weapon.zeus_poseidon.require_sky");
 		zeusStormStrikes = integer(source, "weapon.zeus_poseidon.storm_strikes");
 		zeusStormWindowSeconds = integer(source, "weapon.zeus_poseidon.storm_window_seconds");
@@ -1359,5 +1371,29 @@ public final class Tunables {
 
 	public static boolean torchbearerEnabled() {
 		return torchbearerEnabled;
+	}
+
+	public static double toleranceAngleBaseDegrees() {
+		return toleranceAngleBaseDegrees;
+	}
+
+	public static double toleranceAnglePerLevelDegrees() {
+		return toleranceAnglePerLevelDegrees;
+	}
+
+	public static int momentumHealthThreshold() {
+		return momentumHealthThreshold;
+	}
+
+	public static int momentumWindowSeconds() {
+		return momentumWindowSeconds;
+	}
+
+	public static double momentumHealRatio() {
+		return momentumHealRatio;
+	}
+
+	public static double momentumDamageBonusPercent() {
+		return momentumDamageBonusPercent;
 	}
 }
