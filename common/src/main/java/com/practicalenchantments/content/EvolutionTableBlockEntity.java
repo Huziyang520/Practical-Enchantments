@@ -43,7 +43,8 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 	public static final int DATA_BOOKS = 1;
 	public static final int DATA_STRENGTH = 2;
 	public static final int DATA_COST = 3;
-	public static final int DATA_COUNT = 4;
+	public static final int DATA_EMERALD_COST = 4;
+	public static final int DATA_COUNT = 5;
 	private static final int SCAN_INTERVAL = 20;
 	public static BlockEntityType<EvolutionTableBlockEntity> TYPE;
 
@@ -130,7 +131,7 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
 		if (slot == 0) {
-			return stack.is(Items.LAPIS_LAZULI);
+			return stack.is(Items.LAPIS_LAZULI) || stack.is(Items.EMERALD);
 		}
 		return !this.hasDisplayed() && this.workTotal <= 0 && this.canDisplay(stack);
 	}
@@ -337,6 +338,7 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 				? MerlinApi.evolution().match(this.items.get(1), level.registryAccess())
 				: null;
 		this.data.set(DATA_COST, rule == null ? 0 : rule.lapisCost());
+		this.data.set(DATA_EMERALD_COST, rule == null ? 0 : rule.emeraldCost());
 		if (changed) {
 			PracticalEnchantments.info("[PracticalEnchantments] evolution table at {}: {} shelf(s), {} book(s), strength {}",
 					this.getBlockPos(), shelves, books, this.data.get(DATA_STRENGTH));
@@ -350,7 +352,16 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 			return false;
 		}
 		EvolutionRule rule = MerlinApi.evolution().match(this.items.get(1), level.registryAccess());
-		return rule != null && this.lapisView.getItem(0).getCount() >= rule.lapisCost();
+		return rule != null && this.hasCurrency(rule);
+	}
+
+	private boolean hasCurrency(EvolutionRule rule) {
+		ItemStack currency = this.lapisView.getItem(0);
+		boolean lapisOk = rule.lapisCost() <= 0
+				|| currency.is(Items.LAPIS_LAZULI) && currency.getCount() >= rule.lapisCost();
+		boolean emeraldOk = rule.emeraldCost() <= 0
+				|| currency.is(Items.EMERALD) && currency.getCount() >= rule.emeraldCost();
+		return lapisOk && emeraldOk;
 	}
 
 	private void start(ServerLevel level) {
@@ -358,7 +369,12 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 		if (rule == null) {
 			return;
 		}
-		this.lapisView.removeItem(0, rule.lapisCost());
+		if (rule.lapisCost() > 0) {
+			this.lapisView.removeItem(0, rule.lapisCost());
+		}
+		if (rule.emeraldCost() > 0) {
+			this.lapisView.removeItem(0, rule.emeraldCost());
+		}
 		this.workTicks = 0;
 		this.workTotal = rule.ticks();
 		this.setWorking(true);
@@ -420,6 +436,7 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 		output.putInt("books", this.data.get(DATA_BOOKS));
 		output.putInt("strength", this.data.get(DATA_STRENGTH));
 		output.putInt("cost", this.data.get(DATA_COST));
+		output.putInt("emerald_cost", this.data.get(DATA_EMERALD_COST));
 	}
 
 	@Override
@@ -434,6 +451,7 @@ public class EvolutionTableBlockEntity extends BlockEntity implements ItemOwner,
 		this.data.set(DATA_BOOKS, input.getIntOr("books", 0));
 		this.data.set(DATA_STRENGTH, input.getIntOr("strength", 0));
 		this.data.set(DATA_COST, input.getIntOr("cost", 0));
+		this.data.set(DATA_EMERALD_COST, input.getIntOr("emerald_cost", 0));
 		this.scanCooldown = 0;
 	}
 

@@ -47,7 +47,7 @@ public class EvolutionTableMenu extends AbstractContainerMenu {
 		this.addSlot(new Slot(lapis, LAPIS_SLOT, LAPIS_X, LAPIS_Y, Slot.Section.INPUT) {
 			@Override
 			public boolean mayPlace(ItemStack stack) {
-				return stack.is(Items.LAPIS_LAZULI);
+				return isCurrency(stack);
 			}
 		});
 		for (int row = 0; row < 3; row++) {
@@ -78,6 +78,14 @@ public class EvolutionTableMenu extends AbstractContainerMenu {
 		return this.data.get(EvolutionTableBlockEntity.DATA_COST);
 	}
 
+	public int emeraldCost() {
+		return this.data.get(EvolutionTableBlockEntity.DATA_EMERALD_COST);
+	}
+
+	private static boolean isCurrency(ItemStack stack) {
+		return stack.is(Items.LAPIS_LAZULI) || stack.is(Items.EMERALD);
+	}
+
 	@Override
 	public boolean stillValid(Player player) {
 		if (this.blockEntity == null) {
@@ -97,7 +105,7 @@ public class EvolutionTableMenu extends AbstractContainerMenu {
 				if (!this.moveItemStackTo(stack, 1, this.slots.size(), true)) {
 					return ItemStack.EMPTY;
 				}
-			} else if (stack.is(Items.LAPIS_LAZULI)) {
+			} else if (isCurrency(stack)) {
 				if (!this.moveItemStackTo(stack, LAPIS_SLOT, LAPIS_SLOT + 1, false)) {
 					return ItemStack.EMPTY;
 				}

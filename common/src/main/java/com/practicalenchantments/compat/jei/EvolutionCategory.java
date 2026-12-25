@@ -57,7 +57,9 @@ public final class EvolutionCategory extends AbstractRecipeCategory<EvolutionRul
 					}
 				});
 		builder.addSlot(RecipeIngredientRole.INPUT, 23, SLOT_Y)
-				.addItemStack(new ItemStack(Items.LAPIS_LAZULI, Math.max(1, rule.lapisCost())));
+				.addItemStack(rule.emeraldCost() > 0 && rule.lapisCost() <= 0
+						? new ItemStack(Items.EMERALD, Math.max(1, rule.emeraldCost()))
+						: new ItemStack(Items.LAPIS_LAZULI, Math.max(1, rule.lapisCost())));
 		builder.addSlot(RecipeIngredientRole.OUTPUT, OUTPUT_X, SLOT_Y)
 				.addItemStack(enchantedBook(rule.to(), 1))
 				.addRichTooltipCallback((view, tooltip) -> {

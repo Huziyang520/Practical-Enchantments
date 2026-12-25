@@ -27,6 +27,10 @@ public final class PeEvolution {
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor");
 	public static final Identifier SANDEVISTAN =
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan");
+	public static final Identifier FRENZY =
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "frenzy");
+	public static final Identifier FREYR =
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "freyr");
 	public static final Identifier BINDING_CURSE = Identifier.withDefaultNamespace("binding_curse");
 	public static final TagKey<Item> THOR_WEAPONS = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_weapons"));
@@ -36,6 +40,8 @@ public final class PeEvolution {
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_breach_weapons"));
 	public static final TagKey<Item> SANDEVISTAN_CHESTPLATES = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan_chestplates"));
+	public static final TagKey<Item> FREYR_SOURCES = TagKey.create(Registries.ITEM,
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "freyr_sources"));
 	private static boolean registered;
 
 	private PeEvolution() {
@@ -60,6 +66,11 @@ public final class PeEvolution {
 		MerlinApi.evolution().replace(buildThorRule(SHARPNESS, SHARPNESS_MIN_LEVEL, THOR_SHARPNESS_WEAPONS));
 		MerlinApi.evolution().replace(buildThorRule(BREACH, BREACH_MIN_LEVEL, THOR_BREACH_WEAPONS));
 		MerlinApi.evolution().replace(buildSandevistanRule());
+		MerlinApi.evolution().replace(buildFreyrRule());
+	}
+
+	private static EvolutionRule buildFreyrRule() {
+		return new EvolutionRule(FRENZY, FREYR, 0.90F, 0.0F, 0, 480, 1, false, FREYR_SOURCES, 64);
 	}
 
 	private static EvolutionRule buildSandevistanRule() {
@@ -78,6 +89,7 @@ public final class PeEvolution {
 		refresh();
 		MerlinApi.evolution().exclude(
 				ZEUS_POSEIDON,
+				FREYR,
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "undying_drop"),
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "gentle_descent"));
 		for (EvolutionRule rule : MerlinApi.evolution().rules()) {

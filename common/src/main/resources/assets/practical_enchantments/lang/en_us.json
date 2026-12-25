@@ -1129,6 +1129,8 @@
   "enchantment.practical_enchantments.tolerance.desc": "Increases the tolerance of melee weapons.",
   "enchantment.practical_enchantments.momentum": "Momentum",
   "enchantment.practical_enchantments.momentum.desc": "Consecutive full-health kills restore a lot of health and stack heavy damage bonuses.",
+  "enchantment.practical_enchantments.freyr": "Freyr",
+  "enchantment.practical_enchantments.freyr.desc": "Lets the sword attack automatically.",
   "practical_enchantments.configuration.weapon.tolerance": "Tolerance",
   "practical_enchantments.configuration.weapon.tolerance.tooltip": "Options for Tolerance.",
   "practical_enchantments.configuration.weapon.tolerance.angle_base_degrees": "Tolerance: base angle (degrees)",

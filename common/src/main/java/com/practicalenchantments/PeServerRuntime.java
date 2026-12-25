@@ -5,12 +5,14 @@ package com.practicalenchantments;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.content.IlluminationLight;
 import com.practicalenchantments.enchantment.support.ArrowfallQueue;
+import com.practicalenchantments.enchantment.weapon.FreyrEnchantment;
 import com.practicalenchantments.migration.PeLegacyMigration;
 import com.huziyang520.merlinlib.api.MerlinApi;
 import com.huziyang520.merlinlib.event.GlobalEvents;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 
@@ -31,6 +33,9 @@ public final class PeServerRuntime {
 	}
 
 	private static void onLivingTick(com.huziyang520.merlinlib.event.LivingEntityTickEvent event) {
+		if (event.entity() instanceof ServerPlayer player) {
+			FreyrEnchantment.tick(player);
+		}
 		if (!(event.level() instanceof ServerLevel level)) {
 			return;
 		}
