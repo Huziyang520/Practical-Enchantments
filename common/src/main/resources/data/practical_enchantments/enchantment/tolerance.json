@@ -18,5 +18,6 @@
   "slots": [
     "mainhand"
   ],
-  "effects": {}
+  "effects": {},
+  "exclusive_set": "#practical_enchantments:exclusive_set/auto_attack"
 }

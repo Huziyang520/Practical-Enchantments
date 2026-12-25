@@ -15,7 +15,7 @@
 | Destruction | `destruction` | Mining tools | single | trade · loot | Fortune, Silk Touch |
 | Disguise | `disguise` | Heads (7 kinds) | single | trade · loot | — |
 | Execute | `execute` | Swords, axes, spears | single | loot | — |
-| Frenzy | `frenzy` | Swords, axes, spears | Ⅰ–Ⅱ | trade · loot | — |
+| Frenzy | `frenzy` | Swords, axes, spears | Ⅰ–Ⅱ | trade · loot | Tolerance |
 | Incinerate | `incinerate` | Swords, axes, spears | single | trade · loot | Looting, Dimensional Extraction |
 | Life Steal | `life_steal` | Swords, axes, spears | Ⅰ–Ⅴ | table · trade · loot | — |
 | Lumberjack | `lumberjack` | Axes | single | trade · loot | Fortune, Silk Touch |
@@ -60,8 +60,9 @@
 | Dimensional Extraction | `dimensional_extraction` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | Incinerate |
 | Illumination | `illumination` | Helmets, amulets | single | table · trade · loot | Bright |
 | Torchbearer | `torchbearer` | Bows, crossbows | single | trade · loot | — |
-| Tolerance | `tolerance` | Weapons (swords, axes, spears, maces) | Ⅰ–Ⅲ | table · trade · loot | — |
+| Tolerance | `tolerance` | Weapons (swords, axes, spears, maces) | Ⅰ–Ⅲ | table · trade · loot | Frenzy, Freyr |
 | Momentum | `momentum` | Weapons (swords, axes, spears, maces) | single | trade · loot | — |
+| Freyr | `freyr` | Swords | single | evolution table only | Tolerance |
 
 ## Details
 
@@ -149,7 +150,15 @@
   nothing changes. The multiplier applies to the final damage, so it stacks with Sharpness.
 - **In-game description:** Deals more damage to low-health targets
 
-### Frenzy (`practical_enchantments:frenzy`)
+### Freyr (`practical_enchantments:freyr`)
+
+- **Applies to:** swords · **Levels:** single
+- **Obtained by:** evolution table only: a book or sword carrying Frenzy, 64 emeralds and 24 seconds, 90% success. Frenzy is not kept on success; failure keeps the source enchantment.
+- **Conflicts with:** Tolerance
+- **Effect:** while held in the main hand, the sword attacks automatically as soon as the attack cooldown is full. With an attackable target under the crosshair it lands a normal player attack; otherwise it swings at nothing.
+- **In-game description:** Lets the sword attack automatically.
+
+### Frenzy (practical_enchantments:frenzy)
 
 - **Applies to:** swords, axes and spears · **Levels:** Ⅰ–Ⅱ
 - **Obtained by:** librarian trades, woodland mansion 18%, pillager outpost 14%
@@ -552,6 +561,7 @@
 - **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** Ⅰ–Ⅲ
 - **Obtained by:** enchanting table, librarian trades, loot (simple dungeon 8%, abandoned mineshaft 8%, village weaponsmith 10%, pillager outpost 6%, shipwreck treasure 5%)
 - **Effect:** attacks still land when the crosshair is slightly off the target. The deviation is measured to the closest point of the target's bounding box along your view. Default allowed deviation is 8° at level Ⅰ, 16° at Ⅱ and 24° at Ⅲ (configurable).
+- **Conflicts with:** Frenzy, Freyr
 - **In-game description:** Increases the tolerance of melee weapons.
 
 ### Momentum (`practical_enchantments:momentum`)

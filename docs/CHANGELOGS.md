@@ -1,3 +1,9 @@
+### 2.9.0 (2026-12-25)
+
+- New enchantment: Freyr (swords, single level, evolution only). While held in the main hand, the sword swings automatically as soon as the attack cooldown is full; aimed at an attackable target it attacks normally, otherwise it swings at nothing. Requires MerlinLib 1.5.0.
+- New evolution: a book or sword carrying Frenzy, 64 emeralds and 24 seconds, 90% success. Frenzy is not kept on success.
+- Frenzy now conflicts with Tolerance; Freyr conflicts with Tolerance. Existing items keep working.
+- MerlinLib 1.5.0: enchantment acquisition blacklists for loot, trade, enchanting table and evolution, edited from MerlinLib's configuration screen (Disabled enchantments).
 ### 2.8.0 (2026-12-24)
 
 - New enchantment: Tolerance (weapons, levels I–III). Attacks still land when the crosshair is slightly off the target; higher levels allow a wider deviation.

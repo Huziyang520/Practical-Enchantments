@@ -10,5 +10,6 @@
   "max_cost": { "base": 50, "per_level_above_first": 0 },
   "anvil_cost": 8,
   "slots": ["mainhand"],
-  "effects": {}
+  "effects": {},
+  "exclusive_set": "#practical_enchantments:exclusive_set/auto_attack"
 }
