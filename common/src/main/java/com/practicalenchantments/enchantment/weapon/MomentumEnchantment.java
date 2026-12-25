@@ -17,6 +17,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -44,7 +45,8 @@ public final class MomentumEnchantment {
 	private static void onModifyDamage(BuiltInEvents.ModifyDamageEvent event, EnchantmentContext context) {
 		LivingEntity attacker = event.attacker();
 		LivingEntity target = event.target();
-		if (target == null || event.source().getDirectEntity() != attacker) {
+		if (context.slot() != EquipmentSlot.MAINHAND || target == null || target instanceof Player
+				|| event.source().getDirectEntity() != attacker) {
 			return;
 		}
 		if (attacker instanceof Player player) {
@@ -60,11 +62,11 @@ public final class MomentumEnchantment {
 	}
 
 	private static void onPostKill(BuiltInEvents.PostKillEvent event, EnchantmentContext context) {
-		if (!(event.killer() instanceof ServerPlayer player)) {
+		if (context.slot() != EquipmentSlot.MAINHAND || !(event.killer() instanceof ServerPlayer player)) {
 			return;
 		}
 		LivingEntity victim = event.victim();
-		if (victim == null || victim instanceof Player) {
+		if (victim == null) {
 			return;
 		}
 		PreHit preHit = PRE_HIT.remove(victim.getUUID());
@@ -116,8 +118,8 @@ public final class MomentumEnchantment {
 		}
 		UUID id = player.getUUID();
 		long now = gameTime(player);
-		Long packet = LAST_ATTACK_PACKET.get(id);
-		if (packet != null && now - packet <= 1L) {
+		Long packet = LAST_ATTACK_PACKET.remove(id);
+		if (packet != null && now - packet >= 0L && now - packet <= 20L) {
 			return;
 		}
 		if (isChainActive(id, now)) {

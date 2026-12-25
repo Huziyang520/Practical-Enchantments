@@ -5,6 +5,12 @@
 - Dimensional Extraction now conflicts with Incinerate.
 - Dimensional Extraction drop chances now scale with Looting (+20% per level).
 
+### 2.7.0 (2026-12-23)
+
+- New enchantment: Butcher (swords, axes, spears, maces, single level). Deals more damage to animals (+50%, or +80% with an axe) and multiplies the meat they drop (×2, or ×3 with an axe).
+- Dimensional Extraction drop rules now live in a data pack (`data/practical_enchantments/dimensional_extraction/`), so additional mobs and drops can be added without code.
+- Dimensional Extraction drop chances are configurable per mob again.
+
 ### 2.6.0 (2026-12-22)
 
 - Enchantment tooltips no longer get a description line from Practical Enchantments itself. The translation keys remain, so the Enchantment Descriptions mod still shows them when installed.

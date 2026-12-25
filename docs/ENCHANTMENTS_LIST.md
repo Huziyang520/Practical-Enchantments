@@ -7,6 +7,7 @@
 | Aerial Haste | `aerial_haste` | Helmets | single | trade · loot | — |
 | Beheading | `beheading` | Swords, axes, spears | Ⅰ–Ⅲ | trade · loot | — |
 | Bright | `bright` | Helmets | single | trade · loot | Illumination |
+| Butcher | `butcher` | Weapons (swords, axes, spears, maces) | single | table · trade · loot | — |
 | Cat Attraction | `cat_attraction` | Leggings | single | trade · loot | — |
 | Cat Charm | `cat_charm` | Helmets | single | trade · loot | — |
 | Flight | `flight` | Chestplates | single | End City, Bastion Remnant treasure | — |
@@ -70,6 +71,13 @@
 - **Obtained by:** librarian trades, ruined portal 30%, shipwreck treasure 20%, end city 10%, ancient city 8%
 - **Effect:** removes the airborne mining penalty — mining in mid-air is as fast as mining on the ground. Underwater mining is not affected.
 - **In-game description:** Removes the mining speed penalty while airborne
+
+### Butcher (`practical_enchantments:butcher`)
+
+- **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** single
+- **Obtained by:** enchanting table, librarian trades, loot (simple dungeon 8%, abandoned mineshaft 8%, village butcher 12%, village tannery 8%, shipwreck supply 6%, pillager outpost 6%)
+- **Effect:** deals more damage to animals (`#practical_enchantments:butcher_animals`): +50% with an ordinary weapon, +80% with an axe. Meat dropped by animals (`#practical_enchantments:butcher_meats`) is multiplied ×2, or ×3 with an axe.
+- **In-game description:** Deals more damage to animals and makes them drop more meat.
 
 ### Beheading (`practical_enchantments:beheading`)
 
@@ -522,7 +530,7 @@
 - **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** single
 - **Obtained by:** enchanting table, librarian trades, loot (dungeon 8%, abandoned mineshaft 7%, stronghold corridor 6%, desert pyramid 6%, jungle temple 6%, woodland mansion 6%, pillager outpost 5%, bastion treasure 5%)
 - **Conflicts with:** Incinerate
-- **Effect:** killed creatures have a chance to drop unusual loot; the chance is increased by Looting (+20% per level). Villagers drop carrots, potatoes or beetroots; pigs drop gold nuggets or leather; chickens drop black dye; sheep drop leather; the wither drops a wither skeleton skull; blazes drop gunpowder; zombies drop bones; piglins and zombified piglins drop porkchops (cooked if they were on fire); the warden has a high chance to drop a block of diamonds; drowned drop a heart of the sea; iron golems and copper golems drop an Activation Core; snow golems drop an Activation Core.
+- **Effect:** killed creatures have a chance to drop unusual loot; the chance is increased by Looting (+20% per level, capped at 100%). Drop rules are defined by data pack entries under `data/practical_enchantments/dimensional_extraction/` (entity or entity tag → item or item tag, chance, count, weight); the per-mob settings take priority over an entry's `chance`. Default entries: villagers drop carrots, potatoes or beetroots; pigs drop gold nuggets or leather; chickens drop black dye; sheep drop leather; the wither drops a wither skeleton skull; blazes drop gunpowder; zombies drop bones; piglins and zombified piglins drop porkchops (cooked if they were on fire); the warden has a high chance to drop a block of diamonds; drowned drop a heart of the sea; iron golems, copper golems and snow golems drop an Activation Core.
 - **In-game description:** Killed creatures have a chance to drop unusual loot.
 
 ### Illumination (`practical_enchantments:illumination`)
@@ -543,7 +551,7 @@
 
 - **Applies to:** weapons (swords, axes, spears, maces) · **Levels:** Ⅰ–Ⅲ
 - **Obtained by:** enchanting table, librarian trades, loot (simple dungeon 8%, abandoned mineshaft 8%, village weaponsmith 10%, pillager outpost 6%, shipwreck treasure 5%)
-- **Effect:** attacks still land when the crosshair is slightly off the target. Default allowed deviation is 4° at level Ⅰ, 8° at Ⅱ and 12° at Ⅲ (configurable).
+- **Effect:** attacks still land when the crosshair is slightly off the target. The deviation is measured to the closest point of the target's bounding box along your view. Default allowed deviation is 8° at level Ⅰ, 16° at Ⅱ and 24° at Ⅲ (configurable).
 - **In-game description:** Increases the tolerance of melee weapons.
 
 ### Momentum (`practical_enchantments:momentum`)

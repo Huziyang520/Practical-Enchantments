@@ -1,4 +1,4 @@
-// 容错的客户端补选：射线没选中实体时，在容错角度内选中最近的合法目标。
+// 容错的客户端补选：射线没选中实体时，在容错角度内选中偏离最小的合法目标。
 
 package com.practicalenchantments.mixin;
 
@@ -39,31 +39,33 @@ public abstract class TolerancePickMixin {
 		}
 		look = look.normalize();
 		double reach = self.entityInteractionRange() + 0.5D;
-		double cosLimit = Math.cos(Math.toRadians(maxAngle));
 		Entity best = null;
-		double bestCos = cosLimit;
+		double bestAngle = maxAngle;
 		double bestDistance = Double.MAX_VALUE;
+		Vec3 bestPoint = null;
 		for (Entity candidate : self.level().getEntities(self, self.getBoundingBox().inflate(reach + 1.0D),
 				e -> isCandidate(self, view, e))) {
 			AABB box = candidate.getBoundingBox();
 			if (box.distanceToSqr(eye) > reach * reach) {
 				continue;
 			}
-			Vec3 target = box.getCenter();
-			Vec3 offset = target.subtract(eye);
+			Vec3 point = closestPoint(box, eye, look, reach);
+			Vec3 offset = point.subtract(eye);
 			double distance = offset.length();
 			if (distance < 1.0E-4D) {
 				continue;
 			}
-			double cos = offset.scale(1.0D / distance).dot(look);
-			if (cos < cosLimit) {
+			double angle = Math.toDegrees(Math.acos(Math.max(-1.0D, Math.min(1.0D,
+					offset.scale(1.0D / distance).dot(look)))));
+			if (angle > maxAngle + 1.0E-6D) {
 				continue;
 			}
-			if (cos > bestCos + 1.0E-6D || (Math.abs(cos - bestCos) <= 1.0E-6D && distance < bestDistance)) {
-				if (isVisible(self, eye, target)) {
+			if (angle < bestAngle - 1.0E-6D || (Math.abs(angle - bestAngle) <= 1.0E-6D && distance < bestDistance)) {
+				if (isVisible(self, eye, point)) {
 					best = candidate;
-					bestCos = cos;
+					bestAngle = angle;
 					bestDistance = distance;
+					bestPoint = point;
 				}
 			}
 		}
@@ -74,8 +76,18 @@ public abstract class TolerancePickMixin {
 		Entity picked = best;
 		AABB pickedBox = picked.getBoundingBox();
 		Vec3 hitLocation = pickedBox.inflate(0.15D).clip(eye, end)
-				.orElseGet(pickedBox::getCenter);
+				.orElse(bestPoint != null ? bestPoint : pickedBox.getCenter());
 		cir.setReturnValue(new EntityHitResult(picked, hitLocation));
+	}
+
+	private static Vec3 closestPoint(AABB box, Vec3 eye, Vec3 look, double reach) {
+		double t = box.getCenter().subtract(eye).dot(look);
+		t = Math.max(0.0D, Math.min(reach + 1.0D, t));
+		Vec3 point = eye.add(look.scale(t));
+		return new Vec3(
+				Math.max(box.minX, Math.min(box.maxX, point.x)),
+				Math.max(box.minY, Math.min(box.maxY, point.y)),
+				Math.max(box.minZ, Math.min(box.maxZ, point.z)));
 	}
 
 	private static boolean isCandidate(LocalPlayer self, Entity view, Entity entity) {
