@@ -1131,6 +1131,8 @@
   "enchantment.practical_enchantments.momentum.desc": "连续命中且秒杀目标可回复大量生命并叠加高额加伤。",
   "enchantment.practical_enchantments.freyr": "弗雷",
   "enchantment.practical_enchantments.freyr.desc": "让剑可以自动攻击",
+  "enchantment.practical_enchantments.gaia": "盖亚",
+  "enchantment.practical_enchantments.gaia.desc": "站在部分自然方块上回复饱和度与饱和度；减少受到的伤害；大幅减少受到的摔落伤害。",
   "practical_enchantments.configuration.weapon.tolerance": "容错",
   "practical_enchantments.configuration.weapon.tolerance.tooltip": "容错附魔的配置项。",
   "practical_enchantments.configuration.weapon.tolerance.angle_base_degrees": "容错：基础角度（度）",

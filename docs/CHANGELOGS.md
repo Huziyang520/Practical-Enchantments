@@ -1,3 +1,10 @@
+### 2.10.0 (2026-12-26)
+
+- New enchantment: Gaia (boots, single level, evolution table only). Standing on grass, moss and similar natural blocks restores half a hunger bar and half a saturation bar every 5 seconds; incoming damage is reduced by 20% and fall damage by 95%. On lethal damage the item carrying Gaia is destroyed and the player survives with the Totem of Undying effect. Requires MerlinLib 1.5.1.
+- New evolution: a boots item carrying Feather Falling III or higher, 8 lapis lazuli and 6 seconds, 75% success (Feather Falling is not kept), 20% transmutation into Frost Walker or Soul Speed, 5% failure.
+- Gaia conflicts with Feather Falling and with death-save enchantments.
+- MerlinLib 1.5.1: evolution rules can restrict transmutation to a chosen set of enchantments.
+
 ### 2.9.0 (2026-12-25)
 
 - New enchantment: Freyr (swords, single level, evolution only). While held in the main hand, the sword swings automatically as soon as the attack cooldown is full; aimed at an attackable target it attacks normally, otherwise it swings at nothing. Requires MerlinLib 1.5.0.

@@ -1,4 +1,4 @@
-// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V 的下界合金斧 / 破甲 III+ 的重锤 → 索尔，绑定诅咒的胸甲 → 斯安威斯坦。
+// 进化规则表：引雷 → 宙斯与波塞冬，锋利 V 的斧 / 破甲 III+ 的重锤 → 索尔，绑定诅咒的胸甲 → 斯安威斯坦，狂暴 → 弗雷，摔落保护 III+ → 盖亚。
 
 package com.practicalenchantments.content;
 
@@ -6,6 +6,7 @@ import com.huziyang520.merlinlib.api.EvolutionRule;
 import com.huziyang520.merlinlib.api.MerlinApi;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.Tunables;
+import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -31,6 +32,11 @@ public final class PeEvolution {
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "frenzy");
 	public static final Identifier FREYR =
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "freyr");
+	public static final Identifier GAIA =
+			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "gaia");
+	public static final Identifier FEATHER_FALLING = Identifier.withDefaultNamespace("feather_falling");
+	public static final Identifier FROST_WALKER = Identifier.withDefaultNamespace("frost_walker");
+	public static final Identifier SOUL_SPEED = Identifier.withDefaultNamespace("soul_speed");
 	public static final Identifier BINDING_CURSE = Identifier.withDefaultNamespace("binding_curse");
 	public static final TagKey<Item> THOR_WEAPONS = TagKey.create(Registries.ITEM,
 			Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "thor_weapons"));
@@ -67,10 +73,16 @@ public final class PeEvolution {
 		MerlinApi.evolution().replace(buildThorRule(BREACH, BREACH_MIN_LEVEL, THOR_BREACH_WEAPONS));
 		MerlinApi.evolution().replace(buildSandevistanRule());
 		MerlinApi.evolution().replace(buildFreyrRule());
+		MerlinApi.evolution().replace(buildGaiaRule());
 	}
 
 	private static EvolutionRule buildFreyrRule() {
 		return new EvolutionRule(FRENZY, FREYR, 0.90F, 0.0F, 0, 480, 1, false, FREYR_SOURCES, 64);
+	}
+
+	private static EvolutionRule buildGaiaRule() {
+		return new EvolutionRule(FEATHER_FALLING, GAIA, 0.75F, 0.20F, 8, 120, 3, false, null, 0,
+				List.of(FROST_WALKER, SOUL_SPEED));
 	}
 
 	private static EvolutionRule buildSandevistanRule() {
@@ -90,6 +102,7 @@ public final class PeEvolution {
 		MerlinApi.evolution().exclude(
 				ZEUS_POSEIDON,
 				FREYR,
+				GAIA,
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "undying_drop"),
 				Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "gentle_descent"));
 		for (EvolutionRule rule : MerlinApi.evolution().rules()) {

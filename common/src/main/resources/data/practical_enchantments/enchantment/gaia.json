@@ -1,0 +1,15 @@
+{
+  "description": {
+    "translate": "enchantment.practical_enchantments.gaia",
+    "fallback": "盖亚"
+  },
+  "supported_items": "#minecraft:foot_armor",
+  "exclusive_set": "#practical_enchantments:exclusive_set/gaia",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": { "base": 25, "per_level_above_first": 0 },
+  "max_cost": { "base": 50, "per_level_above_first": 0 },
+  "anvil_cost": 8,
+  "slots": ["feet"],
+  "effects": {}
+}

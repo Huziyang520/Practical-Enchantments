@@ -3,6 +3,7 @@
   "values": [
     "practical_enchantments:demonic_pact",
     "practical_enchantments:mutual_destruction",
+    "practical_enchantments:gaia",
     {
       "id": "co_create_enchantments:undying_drop",
       "required": false

@@ -5,6 +5,7 @@ package com.practicalenchantments;
 import com.practicalenchantments.advancement.PeAdvancementTriggers;
 import com.practicalenchantments.content.IlluminationLight;
 import com.practicalenchantments.enchantment.support.ArrowfallQueue;
+import com.practicalenchantments.enchantment.armor.GaiaEnchantment;
 import com.practicalenchantments.enchantment.weapon.FreyrEnchantment;
 import com.practicalenchantments.migration.PeLegacyMigration;
 import com.huziyang520.merlinlib.api.MerlinApi;
@@ -35,6 +36,7 @@ public final class PeServerRuntime {
 	private static void onLivingTick(com.huziyang520.merlinlib.event.LivingEntityTickEvent event) {
 		if (event.entity() instanceof ServerPlayer player) {
 			FreyrEnchantment.tick(player);
+			GaiaEnchantment.tick(player);
 		}
 		if (!(event.level() instanceof ServerLevel level)) {
 			return;

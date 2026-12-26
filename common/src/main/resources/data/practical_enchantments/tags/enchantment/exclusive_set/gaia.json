@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:feather_falling",
+    "practical_enchantments:gaia",
+    "practical_enchantments:demonic_pact",
+    "practical_enchantments:mutual_destruction",
+    {
+      "id": "co_create_enchantments:undying_drop",
+      "required": false
+    }
+  ]
+}

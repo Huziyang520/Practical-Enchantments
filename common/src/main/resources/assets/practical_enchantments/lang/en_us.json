@@ -1131,6 +1131,8 @@
   "enchantment.practical_enchantments.momentum.desc": "Consecutive full-health kills restore a lot of health and stack heavy damage bonuses.",
   "enchantment.practical_enchantments.freyr": "Freyr",
   "enchantment.practical_enchantments.freyr.desc": "Lets the sword attack automatically.",
+  "enchantment.practical_enchantments.gaia": "Gaia",
+  "enchantment.practical_enchantments.gaia.desc": "Restores hunger and saturation on certain natural blocks; reduces incoming damage and greatly reduces fall damage.",
   "practical_enchantments.configuration.weapon.tolerance": "Tolerance",
   "practical_enchantments.configuration.weapon.tolerance.tooltip": "Options for Tolerance.",
   "practical_enchantments.configuration.weapon.tolerance.angle_base_degrees": "Tolerance: base angle (degrees)",

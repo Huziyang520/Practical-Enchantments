@@ -59,7 +59,8 @@
     "FriendsWinePickupMixin",
     "SuperArmorMixin",
     "SuperArmorHurtFlashMixin",
-    "MomentumPacketMixin"
+    "MomentumPacketMixin",
+    "GaiaDamageMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing",

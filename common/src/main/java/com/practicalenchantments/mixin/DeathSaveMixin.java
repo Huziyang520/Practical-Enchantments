@@ -3,6 +3,7 @@
 package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.enchantment.armor.DemonicPactEnchantment;
+import com.practicalenchantments.enchantment.armor.GaiaEnchantment;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +17,7 @@ public abstract class DeathSaveMixin {
 	private void practicalenchantments$deathSave(DamageSource source, CallbackInfo ci) {
 		ServerPlayer player = (ServerPlayer) (Object) this;
 
-		if (DemonicPactEnchantment.trySave(player, source)) {
+		if (DemonicPactEnchantment.trySave(player, source) || GaiaEnchantment.trySave(player, source)) {
 			ci.cancel();
 		}
 	}

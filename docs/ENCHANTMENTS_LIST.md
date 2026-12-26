@@ -63,6 +63,7 @@
 | Tolerance | `tolerance` | Weapons (swords, axes, spears, maces) | Ⅰ–Ⅲ | table · trade · loot | Frenzy, Freyr |
 | Momentum | `momentum` | Weapons (swords, axes, spears, maces) | single | trade · loot | — |
 | Freyr | `freyr` | Swords | single | evolution table only | Tolerance |
+| Gaia | `gaia` | Boots | single | evolution table only | Feather Falling, Demonic Pact, Mutual Destruction |
 
 ## Details
 
@@ -570,3 +571,11 @@
 - **Obtained by:** librarian trades, loot (simple dungeon 6%, abandoned mineshaft 6%, stronghold corridor 5%, woodland mansion 5%, pillager outpost 5%, bastion treasure 5%)
 - **Effect:** within 8 seconds after killing a target with at least 20 max health at full health, killing another qualifying target without attacking in between (a miss or a non-lethal hit counts as an attack) heals 0.4× the damage dealt and increases damage dealt by 100% for the next 8 seconds. Each trigger stacks multiplicatively as its own multiplier: two triggers give 400% of normal damage.
 - **In-game description:** Consecutive full-health kills restore a lot of health and stack heavy damage bonuses.
+
+### Gaia (`practical_enchantments:gaia`)
+
+- **Applies to:** boots · **Levels:** single
+- **Obtained by:** evolution table only (Feather Falling III or higher, 8 lapis lazuli, 6s; 75% success without keeping Feather Falling, 20% transmutation into Frost Walker or Soul Speed, 5% failure with no change)
+- **Conflicts with:** Feather Falling, Demonic Pact, Mutual Destruction
+- **Effect:** standing on grass blocks, moss blocks, moss carpets and similar natural blocks restores half a hunger bar and half a saturation bar every 5 seconds. Incoming damage is reduced by 20% and fall damage by 95% (applied separately, not stacked). On lethal damage the item carrying Gaia is destroyed, other items drop normally, and the Totem of Undying effect triggers once.
+- **In-game description:** Restores hunger and saturation on certain natural blocks; reduces incoming damage and greatly reduces fall damage.
