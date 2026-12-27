@@ -5,6 +5,7 @@ package com.practicalenchantments.content;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,9 +22,14 @@ import org.jspecify.annotations.Nullable;
 public class FletchingMenu extends AbstractContainerMenu {
 	public static final int GRID_X = 25;
 	public static final int GRID_Y = 34;
-	public static final int RESULT_X = 120;
-	public static final int RESULT_Y = 31;
-	private final SimpleContainer input = new SimpleContainer(3);
+	public static final int RESULT_X = 123;
+	public static final int RESULT_Y = 35;
+	private final SimpleContainer input = new SimpleContainer(3) {
+		@Override
+		public void setChanged() {
+			FletchingMenu.this.slotsChanged(this);
+		}
+	};
 	private final ResultContainer result = new ResultContainer();
 	private final ContainerLevelAccess access;
 	private final Player player;
@@ -66,7 +72,6 @@ public class FletchingMenu extends AbstractContainerMenu {
 		if (container != this.input) {
 			return;
 		}
-		super.slotsChanged(container);
 		if (!(this.player.level() instanceof ServerLevel level)) {
 			return;
 		}
@@ -75,7 +80,16 @@ public class FletchingMenu extends AbstractContainerMenu {
 				.getRecipeFor(PeRecipes.fletchingType(), recipeInput, level)
 				.orElse(null);
 		this.result.setRecipeUsed(this.current);
-		this.result.setItem(0, this.current == null ? ItemStack.EMPTY : this.current.value().assemble(recipeInput));
+		ItemStack output = this.current == null ? ItemStack.EMPTY : this.current.value().assemble(recipeInput);
+		if (!output.isEmpty() && !output.isItemEnabled(level.enabledFeatures())) {
+			output = ItemStack.EMPTY;
+		}
+		this.result.setItem(0, output);
+		this.setRemoteSlot(3, output);
+		if (this.player instanceof ServerPlayer serverPlayer) {
+			serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(
+					this.containerId, this.incrementStateId(), 3, output));
+		}
 	}
 
 	@Override

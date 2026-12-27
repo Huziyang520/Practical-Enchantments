@@ -181,7 +181,6 @@
   "practical_enchantments.configuration.armor.demonic_pact": "Demonic Pact",
   "practical_enchantments.configuration.armor.chain_jump": "Chain Jump",
   "practical_enchantments.configuration.armor.chain_jump.description": "Chain Jump settings.",
-  "practical_enchantments.configuration.armor.chain_jump.tooltip": "Chain Jump settings.",
   "practical_enchantments.configuration.armor.chain_jump.sound": "Chain Jump · Sound",
   "practical_enchantments.configuration.armor.chain_jump.sound.description": "Chain Jump · Sound. Default true, allowed true / false.",
   "practical_enchantments.configuration.armor.chain_jump.sound.tooltip": "Chain Jump · Sound. Default true, allowed true / false.",

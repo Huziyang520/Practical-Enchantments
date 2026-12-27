@@ -3,15 +3,18 @@
 package com.practicalenchantments.compat.jei;
 
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.content.FletchingMenu;
 import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -26,10 +29,10 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 	private static final int BG_Y = 22;
 	private static final int INPUT_X = 25 - BG_X;
 	private static final int INPUT_Y = 34 - BG_Y;
-	private static final int OUTPUT_X = 120 - BG_X;
-	private static final int OUTPUT_Y = 31 - BG_Y;
+	private static final int OUTPUT_X = FletchingMenu.RESULT_X - BG_X;
+	private static final int OUTPUT_Y = FletchingMenu.RESULT_Y - BG_Y;
 	private static final int ARROW_X = 88 - BG_X;
-	private static final int ARROW_Y = 38 - BG_Y;
+	private static final int ARROW_Y = 35 - BG_Y;
 	private final IGuiHelper guiHelper;
 	private final IDrawable background;
 
@@ -56,8 +59,13 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, FletchingJeiRecipe recipe, IFocusGroup focuses) {
-		builder.addDrawable(this.background, 0, 0);
 		builder.addDrawableWidget(this.guiHelper.createAnimatedRecipeArrow(20))
 				.setPosition(ARROW_X, ARROW_Y);
+	}
+
+	@Override
+	public void draw(FletchingJeiRecipe recipe, IRecipeSlotsView slotsView, GuiGraphicsExtractor graphics,
+			double mouseX, double mouseY) {
+		this.background.draw(graphics, 0, 0);
 	}
 }

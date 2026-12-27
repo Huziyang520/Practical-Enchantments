@@ -181,7 +181,6 @@
   "practical_enchantments.configuration.armor.demonic_pact": "恶魔交易",
   "practical_enchantments.configuration.armor.chain_jump": "连跳",
   "practical_enchantments.configuration.armor.chain_jump.description": "连跳设置。",
-  "practical_enchantments.configuration.armor.chain_jump.tooltip": "连跳设置。",
   "practical_enchantments.configuration.armor.chain_jump.sound": "连跳：音效",
   "practical_enchantments.configuration.armor.chain_jump.sound.description": "连跳·音效。默认 true，可取 true / false。",
   "practical_enchantments.configuration.armor.chain_jump.sound.tooltip": "连跳·音效。默认 true，可取 true / false。",
