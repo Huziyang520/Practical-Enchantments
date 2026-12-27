@@ -1,0 +1,12 @@
+{
+  "type": "practical_enchantments:fletching",
+  "ingredients": [
+    "minecraft:glowstone_dust",
+    "minecraft:arrow",
+    "minecraft:arrow"
+  ],
+  "result": {
+    "id": "minecraft:spectral_arrow",
+    "count": 4
+  }
+}

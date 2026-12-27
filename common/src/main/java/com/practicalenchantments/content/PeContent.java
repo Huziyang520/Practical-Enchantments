@@ -43,6 +43,8 @@ public final class PeContent {
 	public static final Identifier DIAMOND_AMULET = id("diamond_amulet");
 	public static final Identifier NETHERITE_AMULET = id("netherite_amulet");
 	public static final Identifier ACTIVATION_CORE = id("activation_core");
+	public static final Identifier EXPLOSIVE_ARROW = id("explosive_arrow");
+	public static final Identifier FLETCHING_TABLE = id("fletching_table");
 	public static final Identifier TAB = id("main");
 	private static final List<Identifier> AMULETS =
 			List.of(IRON_AMULET, GOLDEN_AMULET, DIAMOND_AMULET, NETHERITE_AMULET);
@@ -82,6 +84,8 @@ public final class PeContent {
 		}
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ACTIVATION_CORE,
 				() -> new Item(itemProperties(ACTIVATION_CORE)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, EXPLOSIVE_ARROW,
+				() -> new net.minecraft.world.item.ArrowItem(itemProperties(EXPLOSIVE_ARROW)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
 		SpiritContent.register();
 		PeRecipes.register();
@@ -178,6 +182,7 @@ public final class PeContent {
 			stacks.add(new ItemStack(item(amulet)));
 		}
 		stacks.add(new ItemStack(item(ACTIVATION_CORE)));
+		stacks.add(new ItemStack(item(EXPLOSIVE_ARROW)));
 		stacks.addAll(SpiritContent.tabEntries());
 		return stacks;
 	}

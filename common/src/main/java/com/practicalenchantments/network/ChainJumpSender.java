@@ -3,18 +3,18 @@
 package com.practicalenchantments.network;
 
 public final class ChainJumpSender {
-	private static Runnable sink;
+	private static java.util.function.Consumer<Boolean> sink;
 
 	private ChainJumpSender() {
 	}
 
-	public static void install(Runnable sender) {
+	public static void install(java.util.function.Consumer<Boolean> sender) {
 		sink = sender;
 	}
 
-	public static void send() {
+	public static void send(boolean sound) {
 		if (sink != null) {
-			sink.run();
+			sink.accept(sound);
 		}
 	}
 }

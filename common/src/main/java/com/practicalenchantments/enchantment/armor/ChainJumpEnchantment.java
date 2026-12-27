@@ -21,7 +21,7 @@ public final class ChainJumpEnchantment {
 		return EnchantmentLevels.ofFull(player.getItemBySlot(EquipmentSlot.FEET), ID);
 	}
 
-	public static void onExtraJump(ServerPlayer player) {
+	public static void onExtraJump(ServerPlayer player, boolean sound) {
 		int level = level(player);
 		if (level <= 0) {
 			return;
@@ -32,6 +32,8 @@ public final class ChainJumpEnchantment {
 		double z = player.getZ();
 		world.sendParticles(ParticleTypes.CLOUD, x, y, z, 8 + level * 4, 0.3D, 0.05D, 0.3D, 0.02D);
 		world.sendParticles(ParticleTypes.END_ROD, x, y + 0.1D, z, 4 + level * 2, 0.25D, 0.1D, 0.25D, 0.02D);
-		world.playSound(null, x, y, z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 1.0F);
+		if (sound) {
+			world.playSound(null, x, y, z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 1.0F);
+		}
 	}
 }

@@ -20,6 +20,7 @@ public final class Tunables {
 	private static volatile boolean quickChargeBow;
 	private static volatile boolean powerCrossbow;
 	private static volatile boolean thornsShield;
+	private static volatile boolean chainJumpSound;
 	private static volatile int brightNightVisionSeconds;
 	private static volatile int brightRefreshSeconds;
 	private static volatile double brightDurabilityIntervalSeconds;
@@ -494,6 +495,7 @@ public final class Tunables {
 		disarmDropChancePerLevelPercent = decimal(source, "weapon.disarm.drop_chance_per_level_percent");
 		disarmMainhandChancePercent = decimal(source, "weapon.disarm.mainhand_chance_percent");
 		disarmBossImmune = bool(source, "weapon.disarm.boss_immune");
+		chainJumpSound = bool(source, "armor.chain_jump.sound");
 		// 低血线必须低于中血线：配反了就把低血线压到中线以下
 		if (executeLowHpThreshold >= executeMidHpThreshold) {
 			executeLowHpThreshold = Math.max(0.0D, executeMidHpThreshold - 0.01D);
@@ -1395,5 +1397,9 @@ public final class Tunables {
 
 	public static double momentumDamageBonusPercent() {
 		return momentumDamageBonusPercent;
+	}
+
+	public static boolean chainJumpSound() {
+		return chainJumpSound;
 	}
 }

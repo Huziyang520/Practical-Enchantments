@@ -1,0 +1,12 @@
+{
+  "type": "practical_enchantments:fletching",
+  "ingredients": [
+    "minecraft:arrow",
+    "minecraft:gunpowder",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "practical_enchantments:explosive_arrow",
+    "count": 1
+  }
+}

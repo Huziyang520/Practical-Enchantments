@@ -21,7 +21,7 @@ public final class PracticalEnchantmentsFabricClient implements ClientModInitial
 	@Override
 	public void onInitializeClient() {
 		BagSearchSender.install(text -> ClientPlayNetworking.send(new BagSearchPayload(text)));
-		ChainJumpSender.install(() -> ClientPlayNetworking.send(new ChainJumpPayload()));
+		ChainJumpSender.install(sound -> ClientPlayNetworking.send(new ChainJumpPayload(sound)));
 		PeFabricScreens.install();
 		FcapConfigClient.install();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> PeClientBootstrap.tick());

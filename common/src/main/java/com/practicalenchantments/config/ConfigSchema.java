@@ -24,6 +24,7 @@ public final class ConfigSchema {
 			ConfigOption.bool("vanilla_tweaks", "quick_charge_bow", false),
 			ConfigOption.bool("vanilla_tweaks", "power_crossbow", true),
 			ConfigOption.bool("vanilla_tweaks", "thorns_shield", true),
+			ConfigOption.bool("armor", "chain_jump.sound", true),
 			ConfigOption.integer("armor", "bright.night_vision_seconds", 20, 1, 120),
 			ConfigOption.integer("armor", "bright.refresh_seconds", 1, 1, 10),
 			ConfigOption.decimal("armor", "bright.durability_interval_seconds", 27.5, 1, 600),

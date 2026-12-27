@@ -10,6 +10,8 @@ public final class PeMenus {
 	private static MenuType<EvolutionTableMenu> evolutionTable;
 	@Nullable
 	private static MenuType<BookBagMenu> bookBag;
+	@Nullable
+	private static MenuType<FletchingMenu> fletching;
 
 	private PeMenus() {
 	}
@@ -25,6 +27,15 @@ public final class PeMenus {
 
 	public static void setBookBag(MenuType<BookBagMenu> type) {
 		bookBag = type;
+	}
+
+	public static void setFletching(MenuType<FletchingMenu> type) {
+		fletching = type;
+	}
+
+	@Nullable
+	public static MenuType<FletchingMenu> fletching() {
+		return fletching;
 	}
 
 	@Nullable

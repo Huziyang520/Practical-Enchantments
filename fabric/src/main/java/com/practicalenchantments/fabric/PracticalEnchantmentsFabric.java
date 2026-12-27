@@ -48,7 +48,7 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 
 		PayloadTypeRegistry.serverboundPlay().register(ChainJumpPayload.TYPE, ChainJumpPayload.STREAM_CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(ChainJumpPayload.TYPE,
-				(payload, context) -> ChainJumpEnchantment.onExtraJump(context.player()));
+				(payload, context) -> ChainJumpEnchantment.onExtraJump(context.player(), payload.sound()));
 
 		PayloadTypeRegistry.clientboundPlay().register(SandevistanSyncPayload.TYPE, SandevistanSyncPayload.STREAM_CODEC);
 		SandevistanSyncSender.install((player, bonusPercent) ->

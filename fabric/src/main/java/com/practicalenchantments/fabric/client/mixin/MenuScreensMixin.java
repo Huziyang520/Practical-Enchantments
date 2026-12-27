@@ -4,8 +4,10 @@ package com.practicalenchantments.fabric.client.mixin;
 
 import com.practicalenchantments.client.BookBagScreen;
 import com.practicalenchantments.client.EvolutionTableScreen;
+import com.practicalenchantments.client.FletchingScreen;
 import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.content.EvolutionTableMenu;
+import com.practicalenchantments.content.FletchingMenu;
 import com.practicalenchantments.content.PeMenus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -27,7 +29,7 @@ public abstract class MenuScreensMixin {
 		if (minecraft.player == null) {
 			return;
 		}
-		if (type != PeMenus.evolutionTable() && type != PeMenus.bookBag()) {
+		if (type != PeMenus.evolutionTable() && type != PeMenus.bookBag() && type != PeMenus.fletching()) {
 			return;
 		}
 		practicalenchantments$trace(type, windowId);
@@ -39,6 +41,11 @@ public abstract class MenuScreensMixin {
 			callback.cancel();
 		} else if (created instanceof BookBagMenu menu) {
 			BookBagScreen screen = new BookBagScreen(menu, minecraft.player.getInventory(), title);
+			minecraft.player.containerMenu = screen.getMenu();
+			minecraft.gui.setScreen(screen);
+			callback.cancel();
+		} else if (created instanceof FletchingMenu menu) {
+			FletchingScreen screen = new FletchingScreen(menu, minecraft.player.getInventory(), title);
 			minecraft.player.containerMenu = screen.getMenu();
 			minecraft.gui.setScreen(screen);
 			callback.cancel();

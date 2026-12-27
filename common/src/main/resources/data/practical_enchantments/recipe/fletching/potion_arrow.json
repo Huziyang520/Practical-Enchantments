@@ -1,0 +1,5 @@
+{
+  "type": "practical_enchantments:fletching_potion_arrow",
+  "arrow": "minecraft:arrow",
+  "potion": "minecraft:lingering_potion"
+}

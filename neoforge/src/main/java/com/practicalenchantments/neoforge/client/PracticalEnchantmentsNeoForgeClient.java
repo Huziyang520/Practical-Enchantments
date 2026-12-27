@@ -7,7 +7,9 @@ import com.practicalenchantments.client.BookBagScreen;
 import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.client.EvolutionTableRenderer;
 import com.practicalenchantments.client.EvolutionTableScreen;
+import com.practicalenchantments.client.FletchingScreen;
 import com.practicalenchantments.content.EvolutionTableMenu;
+import com.practicalenchantments.content.FletchingMenu;
 import com.practicalenchantments.client.PeClientBootstrap;
 import com.practicalenchantments.client.SandevistanGlitchClient;
 import com.practicalenchantments.content.EvolutionTableBlockEntity;
@@ -35,8 +37,9 @@ public final class PracticalEnchantmentsNeoForgeClient {
 	public PracticalEnchantmentsNeoForgeClient(IEventBus modEventBus, ModContainer container) {
 		BagSearchSender.install(text ->
 				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new BagSearchPayload(text)));
-		ChainJumpSender.install(() ->
-				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new ChainJumpPayload()));
+		ChainJumpSender.install(sound ->
+				net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(
+						new ChainJumpPayload(sound)));
 		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> PeClientBootstrap.tick());
 		modEventBus.addListener(RegisterHudLayersEvent.class, PracticalEnchantmentsNeoForgeClient::onRegisterHudLayers);
 		modEventBus.addListener(RegisterEvent.class, PracticalEnchantmentsNeoForgeClient::registerClientRegistries);
@@ -58,6 +61,11 @@ public final class PracticalEnchantmentsNeoForgeClient {
 			if (PeMenus.bookBag() != null) {
 				Identifier id = BuiltInRegistries.MENU.getKey(PeMenus.bookBag());
 				MenuScreens.ScreenConstructor<BookBagMenu, BookBagScreen> constructor = BookBagScreen::new;
+				event.register(ClientRegistries.MENU_SCREEN, id, () -> constructor);
+			}
+			if (PeMenus.fletching() != null) {
+				Identifier id = BuiltInRegistries.MENU.getKey(PeMenus.fletching());
+				MenuScreens.ScreenConstructor<FletchingMenu, FletchingScreen> constructor = FletchingScreen::new;
 				event.register(ClientRegistries.MENU_SCREEN, id, () -> constructor);
 			}
 		} else if (event.getRegistryKey().equals(ClientRegistries.BLOCK_ENTITY_RENDERER)) {

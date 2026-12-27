@@ -3,6 +3,7 @@
 package com.practicalenchantments.client;
 
 import com.practicalenchantments.enchantment.armor.ChainJumpEnchantment;
+import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.network.ChainJumpSender;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
@@ -52,7 +53,7 @@ public final class ChainJumpClient {
 		}
 		usedExtraJumps++;
 		player.jumpFromGround();
-		ChainJumpSender.send();
+		ChainJumpSender.send(Tunables.chainJumpSound());
 	}
 
 	private static void reset() {

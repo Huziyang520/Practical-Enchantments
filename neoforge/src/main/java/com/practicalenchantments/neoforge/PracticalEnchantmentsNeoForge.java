@@ -6,6 +6,7 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.huziyang520.merlinlib.platform.Services;
 import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.content.EvolutionTableMenu;
+import com.practicalenchantments.content.FletchingMenu;
 import com.practicalenchantments.content.PeMenus;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.inventory.MenuType;
@@ -61,6 +62,10 @@ public final class PracticalEnchantmentsNeoForge {
 				(windowId, inventory, data) -> new BookBagMenu(windowId, inventory));
 		Services.REGISTRATIONS.register(BuiltInRegistries.MENU, PeContent.BOOK_BAG_LEATHER, () -> bookBag);
 		PeMenus.setBookBag(bookBag);
+		MenuType<FletchingMenu> fletching = IMenuTypeExtension.create(
+				(windowId, inventory, data) -> new FletchingMenu(windowId, inventory));
+		Services.REGISTRATIONS.register(BuiltInRegistries.MENU, PeContent.FLETCHING_TABLE, () -> fletching);
+		PeMenus.setFletching(fletching);
 	}
 
 	private void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
@@ -76,7 +81,8 @@ public final class PracticalEnchantmentsNeoForge {
 		event.registrar("1").playToServer(ChainJumpPayload.TYPE, ChainJumpPayload.STREAM_CODEC,
 				(payload, context) -> context.enqueueWork(() -> {
 					if (context.player() instanceof net.minecraft.server.level.ServerPlayer player) {
-						com.practicalenchantments.enchantment.armor.ChainJumpEnchantment.onExtraJump(player);
+						com.practicalenchantments.enchantment.armor.ChainJumpEnchantment.onExtraJump(
+								player, payload.sound());
 					}
 				}));
 	}

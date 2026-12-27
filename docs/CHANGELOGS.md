@@ -1,3 +1,9 @@
+### 2.11.0 (2026-12-27)
+
+- Fletching Tables now open a crafting GUI with three ingredient slots and one output slot; recipes are data-driven and can be added with data packs. Added recipes: 8 arrows from flint, a stick and a feather; 4 spectral arrows from glowstone dust and 2 arrows; any number of tipped arrows from the same number of arrows and a lingering potion; 1 explosive arrow from an arrow, gunpowder and paper.
+- New item: Explosive Arrow. On impact it explodes with half the power of TNT; if fired from a bow enchanted with Flame, the explosion leaves fire.
+- Added a configuration option to disable the Chain Jump sound effect.
+
 ### 2.10.0 (2026-12-26)
 
 - New enchantment: Gaia (boots, single level, evolution table only). Standing on grass, moss and similar natural blocks restores half a hunger bar and half a saturation bar every 5 seconds; incoming damage is reduced by 20% and fall damage by 95%. On lethal damage the item carrying Gaia is destroyed and the player survives with the Totem of Undying effect. Requires MerlinLib 1.5.1.
