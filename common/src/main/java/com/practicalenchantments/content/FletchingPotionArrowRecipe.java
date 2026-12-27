@@ -14,6 +14,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
@@ -95,6 +96,11 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 	@Override
 	public RecipeSerializer<? extends FletchingRecipe> getSerializer() {
 		return PeRecipes.fletchingPotionArrow();
+	}
+
+	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.create(List.of(this.arrow, this.potion));
 	}
 
 	@Override

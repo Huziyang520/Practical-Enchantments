@@ -4,6 +4,7 @@ package com.practicalenchantments.content;
 
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
@@ -29,7 +30,10 @@ public interface FletchingRecipe extends Recipe<FletchingRecipeInput> {
 
 	@Override
 	default PlacementInfo placementInfo() {
-		return PlacementInfo.NOT_PLACEABLE;
+		return PlacementInfo.create(displayInputs().stream()
+				.map(stacks -> net.minecraft.world.item.crafting.Ingredient.of(
+						stacks.stream().map(net.minecraft.world.item.ItemStack::getItem)))
+				.toList());
 	}
 
 	@Override

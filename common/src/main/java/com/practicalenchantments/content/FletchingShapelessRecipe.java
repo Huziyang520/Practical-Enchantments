@@ -60,6 +60,25 @@ public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStackTe
 	}
 
 	@Override
+	public PlacementInfo placementInfo() {
+		return PlacementInfo.create(this.ingredients);
+	}
+
+	@Override
+	public List<List<ItemStack>> displayInputs() {
+		return this.ingredients.stream()
+				.map(ingredient -> ingredient.items()
+						.map(holder -> new ItemStack(holder.value()))
+						.toList())
+				.toList();
+	}
+
+	@Override
+	public ItemStack displayResult() {
+		return this.result.create();
+	}
+
+	@Override
 	public List<RecipeDisplay> display() {
 		return List.of(new ShapelessCraftingRecipeDisplay(
 				this.ingredients.stream().map(Ingredient::display).toList(),
