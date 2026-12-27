@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -107,6 +108,7 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 	public List<java.util.List<ItemStack>> displayInputs() {
 		ItemStack arrow = new ItemStack(Items.ARROW, 16);
 		List<ItemStack> potions = BuiltInRegistries.POTION.stream()
+				.map(BuiltInRegistries.POTION::wrapAsHolder)
 				.map(holder -> {
 					ItemStack lingering = new ItemStack(Items.LINGERING_POTION);
 					lingering.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
