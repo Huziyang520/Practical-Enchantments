@@ -179,6 +179,7 @@
   "practical_enchantments.configuration.armor.death_save.regen_seconds.description": "免死（通用）·再生时长（秒）。默认 45，可取 0~300。",
   "practical_enchantments.configuration.armor.death_save.regen_seconds.tooltip": "免死（通用）·再生时长（秒）。默认 45，可取 0~300。",
   "practical_enchantments.configuration.armor.demonic_pact": "恶魔交易",
+  "practical_enchantments.configuration.armor.chain_jump": "连跳",
   "practical_enchantments.configuration.armor.chain_jump.description": "连跳设置。",
   "practical_enchantments.configuration.armor.chain_jump.tooltip": "连跳设置。",
   "practical_enchantments.configuration.armor.chain_jump.sound": "连跳：音效",
