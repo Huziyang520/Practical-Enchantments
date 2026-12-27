@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 public class FletchingMenu extends AbstractContainerMenu {
 	public static final int GRID_X = 25;
 	public static final int GRID_Y = 34;
-	public static final int RESULT_X = 123;
+	public static final int RESULT_X = 124;
 	public static final int RESULT_Y = 35;
 	private final SimpleContainer input = new SimpleContainer(3) {
 		@Override
@@ -105,18 +105,19 @@ public class FletchingMenu extends AbstractContainerMenu {
 		}
 		ItemStack stack = slot.getItem();
 		if (index == 3) {
-			ItemStack candidate = stack.copy();
-			if (!this.moveItemStackTo(candidate, 4, this.slots.size(), false) || !candidate.isEmpty()) {
+			ItemStack crafted = stack.copy();
+			stack.getItem().onCraftedBy(stack, player);
+			if (!this.moveItemStackTo(stack, 4, this.slots.size(), true)) {
 				return ItemStack.EMPTY;
 			}
-			slot.remove(stack.getCount());
 			RecipeHolder<FletchingRecipe> used = this.current;
 			if (used != null) {
+				this.result.setItem(0, ItemStack.EMPTY);
 				used.value().consume(new FletchingRecipeInput(this.input));
 				this.result.awardUsedRecipes(player, List.copyOf(this.input.getItems()));
 				this.slotsChanged(this.input);
 			}
-			return ItemStack.EMPTY;
+			return crafted;
 		}
 		if (index < 3) {
 			if (!this.moveItemStackTo(stack, 4, this.slots.size(), false)) {

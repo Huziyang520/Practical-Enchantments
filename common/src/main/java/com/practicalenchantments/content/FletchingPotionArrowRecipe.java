@@ -5,6 +5,7 @@ package com.practicalenchantments.content;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -106,10 +106,15 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 	@Override
 	public List<java.util.List<ItemStack>> displayInputs() {
 		ItemStack arrow = new ItemStack(Items.ARROW, 16);
-		ItemStack lingering = new ItemStack(Items.LINGERING_POTION);
-		PotionContents contents = PotionContents.EMPTY.withPotion(Potions.SWIFTNESS);
-		lingering.set(DataComponents.POTION_CONTENTS, contents);
-		return List.of(List.of(arrow), List.of(lingering));
+		List<ItemStack> potions = BuiltInRegistries.POTION.stream()
+				.map(holder -> {
+					ItemStack lingering = new ItemStack(Items.LINGERING_POTION);
+					lingering.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
+					return lingering;
+				})
+				.filter(stack -> stack.get(DataComponents.POTION_CONTENTS).hasEffects())
+				.toList();
+		return List.of(List.of(arrow), potions);
 	}
 
 	@Override
@@ -121,12 +126,12 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 
 	@Override
 	public List<RecipeDisplay> display() {
-		var inputs = displayInputs().stream()
-				.map(stacks -> (SlotDisplay) new SlotDisplay.ItemStackSlotDisplay(
-						ItemStackTemplate.fromStack(stacks.getFirst())))
-				.toList();
-		return List.of(new ShapelessCraftingRecipeDisplay(inputs,
-				new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromStack(displayResult())),
+		SlotDisplay potion = new SlotDisplay.WithAnyPotion(new SlotDisplay.ItemStackSlotDisplay(
+				ItemStackTemplate.fromStack(new ItemStack(Items.LINGERING_POTION))));
+		SlotDisplay result = new SlotDisplay.WithAnyPotion(new SlotDisplay.ItemStackSlotDisplay(
+				new ItemStackTemplate(Items.TIPPED_ARROW, 16)));
+		return List.of(new ShapelessCraftingRecipeDisplay(
+				List.of(new SlotDisplay.ItemSlotDisplay(Items.ARROW), potion), result,
 				new SlotDisplay.ItemSlotDisplay(Items.FLETCHING_TABLE)));
 	}
 }

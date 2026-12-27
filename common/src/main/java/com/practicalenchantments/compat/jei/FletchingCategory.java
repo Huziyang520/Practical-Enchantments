@@ -8,10 +8,8 @@ import java.util.List;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
-import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -31,16 +29,12 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 	private static final int INPUT_Y = 34 - BG_Y;
 	private static final int OUTPUT_X = FletchingMenu.RESULT_X - BG_X;
 	private static final int OUTPUT_Y = FletchingMenu.RESULT_Y - BG_Y;
-	private static final int ARROW_X = 88 - BG_X;
-	private static final int ARROW_Y = 35 - BG_Y;
-	private final IGuiHelper guiHelper;
 	private final IDrawable background;
 
 	public FletchingCategory(IGuiHelper guiHelper) {
 		super(TYPE, Component.translatable("practical_enchantments.jei.fletching"),
 				guiHelper.createDrawableItemStack(new ItemStack(Blocks.FLETCHING_TABLE)),
 				144, 38);
-		this.guiHelper = guiHelper;
 		this.background = guiHelper.createDrawable(BACKGROUND, BG_X, BG_Y, 144, 38);
 	}
 
@@ -55,12 +49,6 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 			}
 		}
 		builder.addOutputSlot(OUTPUT_X, OUTPUT_Y).addItemStack(recipe.output());
-	}
-
-	@Override
-	public void createRecipeExtras(IRecipeExtrasBuilder builder, FletchingJeiRecipe recipe, IFocusGroup focuses) {
-		builder.addDrawableWidget(this.guiHelper.createAnimatedRecipeArrow(20))
-				.setPosition(ARROW_X, ARROW_Y);
 	}
 
 	@Override

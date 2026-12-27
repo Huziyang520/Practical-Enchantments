@@ -10,7 +10,6 @@ import com.practicalenchantments.content.FletchingRecipe;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.PeMenus;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -20,15 +19,9 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
-import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
-import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Blocks;
 
 @JeiPlugin
@@ -58,25 +51,6 @@ public final class PeJeiPlugin implements IModPlugin {
 		}
 		if (fletching.isEmpty()) {
 			fletching.addAll(FletchingJeiRecipe.defaults());
-		}
-		LocalPlayer player = Minecraft.getInstance().player;
-		if (player != null) {
-			var seen = new HashSet<RecipeDisplayEntry>();
-			for (RecipeCollection collection : player.getRecipeBook().getCollections()) {
-				for (RecipeDisplayEntry entry : collection.getRecipes()) {
-					if (!seen.add(entry)) {
-						continue;
-					}
-					if (entry.display() instanceof ShapelessCraftingRecipeDisplay display
-							&& display.craftingStation() instanceof SlotDisplay.ItemSlotDisplay station
-							&& station.item().value() == Items.FLETCHING_TABLE) {
-						FletchingJeiRecipe view = FletchingJeiRecipe.from(display, registration.getContextMap());
-						if (!fletching.contains(view)) {
-							fletching.add(view);
-						}
-					}
-				}
-			}
 		}
 		registration.addRecipes(FletchingCategory.TYPE, fletching);
 	}
