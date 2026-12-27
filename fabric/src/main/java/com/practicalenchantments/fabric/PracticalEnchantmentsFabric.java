@@ -10,6 +10,7 @@ import fuzs.forgeconfigapiport.fabric.api.v6.ModConfigEvents;
 import net.fabricmc.api.ModInitializer;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.BookBagMenu;
+import com.practicalenchantments.content.PeRecipes;
 import com.practicalenchantments.enchantment.armor.ChainJumpEnchantment;
 import com.practicalenchantments.network.BagSearchPayload;
 import com.practicalenchantments.network.ChainJumpPayload;
@@ -19,6 +20,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
@@ -32,6 +34,8 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 		FcapConfig.apply();
 		PeFabricMenus.install();
 		PracticalEnchantments.bootstrap();
+		RecipeSynchronization.synchronizeRecipeSerializer(PeRecipes.fletchingShapeless());
+		RecipeSynchronization.synchronizeRecipeSerializer(PeRecipes.fletchingPotionArrow());
 
 		CreativeModeTabEvents.modifyOutputEvent(PeContent.tabKey()).register(output -> {
 			for (ItemStack stack : PeContent.tabEntries()) {

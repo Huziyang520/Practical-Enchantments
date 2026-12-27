@@ -4,6 +4,7 @@ package com.practicalenchantments.neoforge.config;
 
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.ConfigOption;
+import com.practicalenchantments.config.ConfigMigration;
 import com.practicalenchantments.config.ConfigSchema;
 import com.practicalenchantments.config.Tunables;
 import java.io.IOException;
@@ -60,7 +61,7 @@ public final class NeoConfig {
 	}
 
 	private static ModConfig.Type resolveType() {
-		for (String candidate : new String[] {"SYNCED", "COMMON", "LOCAL"}) {
+		for (String candidate : new String[] {"LOCAL", "COMMON", "SYNCED"}) {
 			try {
 				return ModConfig.Type.valueOf(candidate);
 			} catch (IllegalArgumentException removedOnThisLoader) {
@@ -76,9 +77,11 @@ public final class NeoConfig {
 	 * 否则首次启动会按默认值注册，改过的配置要等第二次启动才生效。
 	 */
 	public static void preload() {
+		ConfigMigration.migrateLocal();
 		Map<String, String> raw = new LinkedHashMap<>();
 		for (String name : new String[] {"practical_enchantments-server.toml",
-				"practical_enchantments-common.toml", "practical_enchantments-synced.toml"}) {
+				"practical_enchantments-common.toml", "practical_enchantments-synced.toml",
+				"practical_enchantments-local.toml"}) {
 			readToml(Path.of("config", name), raw);
 		}
 		Tunables.applyAll(raw::get);

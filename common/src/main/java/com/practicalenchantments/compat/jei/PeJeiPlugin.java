@@ -6,7 +6,6 @@ import com.huziyang520.merlinlib.api.MerlinApi;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.FletchingMenu;
-import com.practicalenchantments.content.FletchingRecipe;
 import com.practicalenchantments.content.PeMenus;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -15,11 +14,15 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Blocks;
 
 @JeiPlugin
@@ -38,16 +41,21 @@ public final class PeJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		registration.addRecipes(EvolutionCategory.TYPE, MerlinApi.evolution().rules());
-		MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
-		if (server == null) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null) {
 			return;
 		}
 		List<FletchingJeiRecipe> fletching = new ArrayList<>();
-		for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
-			if (holder.value() instanceof FletchingRecipe recipe) {
-				FletchingJeiRecipe view = FletchingJeiRecipe.from(recipe);
-				if (view != null) {
-					fletching.add(view);
+		var seen = new HashSet<RecipeDisplayEntry>();
+		for (RecipeCollection collection : player.getRecipeBook().getCollections()) {
+			for (RecipeDisplayEntry entry : collection.getRecipes()) {
+				if (!seen.add(entry)) {
+					continue;
+				}
+				if (entry.display() instanceof ShapelessCraftingRecipeDisplay display
+						&& display.craftingStation() instanceof SlotDisplay.ItemSlotDisplay station
+						&& station.item().value() == Blocks.FLETCHING_TABLE) {
+					fletching.add(FletchingJeiRecipe.from(display, registration.getContextMap()));
 				}
 			}
 		}

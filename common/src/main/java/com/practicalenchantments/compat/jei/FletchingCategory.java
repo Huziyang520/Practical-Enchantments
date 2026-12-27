@@ -45,12 +45,8 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 	public void setRecipe(IRecipeLayoutBuilder builder, FletchingJeiRecipe recipe, IFocusGroup focuses) {
 		builder.setShapeless();
 		for (int index = 0; index < recipe.inputs().size() && index < 3; index++) {
-			var slot = builder.addInputSlot(INPUT_X + index * 18, INPUT_Y);
-			if (index < recipe.ingredients().size()) {
-				slot.addIngredients(recipe.ingredients().get(index));
-			} else {
-				slot.addItemStacks(recipe.inputs().get(index));
-			}
+			var slot = builder.addInputSlot(INPUT_X + index * 18, INPUT_Y)
+					.addItemStacks(recipe.inputs().get(index));
 			for (Component note : recipe.notes()) {
 				slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(note));
 			}

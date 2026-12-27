@@ -4,14 +4,21 @@ package com.practicalenchantments.content;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -89,5 +96,32 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 	@Override
 	public RecipeSerializer<? extends FletchingRecipe> getSerializer() {
 		return PeRecipes.fletchingPotionArrow();
+	}
+
+	@Override
+	public List<java.util.List<ItemStack>> displayInputs() {
+		ItemStack arrow = new ItemStack(Items.ARROW, 16);
+		ItemStack lingering = new ItemStack(Items.LINGERING_POTION);
+		PotionContents contents = PotionContents.EMPTY.withPotion(Potions.SWIFTNESS);
+		lingering.set(DataComponents.POTION_CONTENTS, contents);
+		return List.of(List.of(arrow), List.of(lingering));
+	}
+
+	@Override
+	public ItemStack displayResult() {
+		ItemStack tipped = new ItemStack(Items.TIPPED_ARROW, 16);
+		tipped.set(DataComponents.POTION_CONTENTS, PotionContents.EMPTY.withPotion(Potions.SWIFTNESS));
+		return tipped;
+	}
+
+	@Override
+	public List<RecipeDisplay> display() {
+		var inputs = displayInputs().stream()
+				.map(stacks -> (SlotDisplay) new SlotDisplay.ItemStackSlotDisplay(
+						ItemStackTemplate.fromStack(stacks.getFirst())))
+				.toList();
+		return List.of(new ShapelessCraftingRecipeDisplay(inputs,
+				new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromStack(displayResult())),
+				new SlotDisplay.ItemSlotDisplay(Blocks.FLETCHING_TABLE)));
 	}
 }

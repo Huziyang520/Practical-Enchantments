@@ -96,6 +96,7 @@ public final class PracticalEnchantments {
 
 	public static void bootstrap() {
 		MerlinLibNotice.registerEarly();
+		PracticalConfig.load();
 		PeContent.register();
 		BleedContent.register();
 		RotContent.register();
@@ -113,7 +114,6 @@ public final class PracticalEnchantments {
 		registerLootInjections();
 
 		MerlinApi.lifecycle().onServerStarted(server -> {
-			PracticalConfig.load();
 			MerlinLibNotice.register();
 			registerEventCallbacks(server.registryAccess());
 			AiRules.register(server.registryAccess());

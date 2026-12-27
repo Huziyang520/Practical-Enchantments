@@ -4,6 +4,7 @@ package com.practicalenchantments.fabric.config;
 
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.ConfigOption;
+import com.practicalenchantments.config.ConfigMigration;
 import com.practicalenchantments.config.ConfigSchema;
 import com.practicalenchantments.config.Tunables;
 import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
@@ -20,6 +21,7 @@ public final class FcapConfig {
 	}
 
 	public static void install() {
+		ConfigMigration.migrateLocal();
 		ConfigRegistry.INSTANCE.register(PracticalEnchantments.MOD_ID, type(), SPEC);
 	}
 
@@ -35,7 +37,7 @@ public final class FcapConfig {
 	}
 
 	private static ModConfig.Type type() {
-		for (String candidate : new String[] {"SYNCED", "COMMON", "SERVER"}) {
+		for (String candidate : new String[] {"LOCAL", "COMMON", "SYNCED", "SERVER"}) {
 			try {
 				return ModConfig.Type.valueOf(candidate);
 			} catch (IllegalArgumentException removedOnThisLoader) {

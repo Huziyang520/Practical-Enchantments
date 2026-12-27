@@ -3,6 +3,7 @@
 package com.practicalenchantments.content;
 
 import java.util.List;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.PlacementInfo;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
@@ -39,6 +40,14 @@ public interface FletchingRecipe extends Recipe<FletchingRecipeInput> {
 	@Override
 	default List<RecipeDisplay> display() {
 		return List.of();
+	}
+
+	default List<List<ItemStack>> displayInputs() {
+		return List.of();
+	}
+
+	default ItemStack displayResult() {
+		return ItemStack.EMPTY;
 	}
 
 	default void consume(FletchingRecipeInput input) {

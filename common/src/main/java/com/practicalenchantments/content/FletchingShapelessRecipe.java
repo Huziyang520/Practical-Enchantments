@@ -9,16 +9,21 @@ import java.util.List;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
 
-public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStack result)
+public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStackTemplate result)
 		implements FletchingRecipe {
 	public static final MapCodec<FletchingShapelessRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance ->
 			instance.group(
 					Codec.list(Ingredient.CODEC).fieldOf("ingredients").forGetter(FletchingShapelessRecipe::ingredients),
-					ItemStack.CODEC.fieldOf("result").forGetter(FletchingShapelessRecipe::result))
+					ItemStackTemplate.CODEC.fieldOf("result").forGetter(FletchingShapelessRecipe::result))
 					.apply(instance, FletchingShapelessRecipe::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, FletchingShapelessRecipe> STREAM_CODEC =
@@ -29,7 +34,7 @@ public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStack r
 					for (Ingredient ingredient : recipe.ingredients) {
 						Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient);
 					}
-					ItemStack.STREAM_CODEC.encode(buffer, recipe.result);
+					ItemStackTemplate.STREAM_CODEC.encode(buffer, recipe.result);
 				}
 
 				@Override
@@ -40,7 +45,7 @@ public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStack r
 						ingredients.add(Ingredient.CONTENTS_STREAM_CODEC.decode(buffer));
 					}
 					return new FletchingShapelessRecipe(List.copyOf(ingredients),
-							ItemStack.STREAM_CODEC.decode(buffer));
+							ItemStackTemplate.STREAM_CODEC.decode(buffer));
 				}
 			};
 
@@ -51,7 +56,15 @@ public record FletchingShapelessRecipe(List<Ingredient> ingredients, ItemStack r
 
 	@Override
 	public ItemStack assemble(FletchingRecipeInput input) {
-		return this.result.copy();
+		return this.result.create();
+	}
+
+	@Override
+	public List<RecipeDisplay> display() {
+		return List.of(new ShapelessCraftingRecipeDisplay(
+				this.ingredients.stream().map(Ingredient::display).toList(),
+				new SlotDisplay.ItemStackSlotDisplay(this.result),
+				new SlotDisplay.ItemSlotDisplay(Blocks.FLETCHING_TABLE)));
 	}
 
 	@Override

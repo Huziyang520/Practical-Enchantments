@@ -3,6 +3,7 @@
 - Fletching Tables now open a crafting GUI with three ingredient slots and one output slot; recipes are data-driven and can be added with data packs, and are visible in JEI with click-to-fill transfer. Added recipes: 8 arrows from flint, a stick and a feather; 4 spectral arrows from glowstone dust and 2 arrows; any number of tipped arrows from the same number of arrows and a lingering potion; 1 explosive arrow from an arrow, gunpowder and paper.
 - New item: Explosive Arrow. On impact it explodes with half the power of TNT; if fired from a bow enchanted with Flame, the explosion leaves fire.
 - Added a configuration option to disable the Chain Jump sound effect.
+- All configuration options are now editable from the main menu configuration screen; existing `practical_enchantments-synced.toml` settings are migrated once to `practical_enchantments-local.toml`.
 
 ### 2.10.0 (2026-12-26)
 
