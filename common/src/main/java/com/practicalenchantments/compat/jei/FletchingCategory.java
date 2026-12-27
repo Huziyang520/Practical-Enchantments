@@ -42,11 +42,6 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 	}
 
 	@Override
-	public IDrawable getBackground() {
-		return this.background;
-	}
-
-	@Override
 	public void setRecipe(IRecipeLayoutBuilder builder, FletchingJeiRecipe recipe, IFocusGroup focuses) {
 		builder.setShapeless();
 		for (int index = 0; index < recipe.inputs().size() && index < 3; index++) {
@@ -65,6 +60,7 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 
 	@Override
 	public void createRecipeExtras(IRecipeExtrasBuilder builder, FletchingJeiRecipe recipe, IFocusGroup focuses) {
+		builder.addDrawable(this.background, 0, 0);
 		builder.addDrawableWidget(this.guiHelper.createAnimatedRecipeArrow(20))
 				.setPosition(ARROW_X, ARROW_Y);
 	}

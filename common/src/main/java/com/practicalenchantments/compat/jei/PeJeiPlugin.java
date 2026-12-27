@@ -17,6 +17,7 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Blocks;
@@ -37,12 +38,12 @@ public final class PeJeiPlugin implements IModPlugin {
 	@Override
 	public void registerRecipes(IRecipeRegistration registration) {
 		registration.addRecipes(EvolutionCategory.TYPE, MerlinApi.evolution().rules());
-		Minecraft minecraft = Minecraft.getInstance();
-		if (minecraft.level == null) {
+		MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+		if (server == null) {
 			return;
 		}
 		List<FletchingJeiRecipe> fletching = new ArrayList<>();
-		for (RecipeHolder<?> holder : minecraft.level.getRecipeManager().getRecipes()) {
+		for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
 			if (holder.value() instanceof FletchingRecipe recipe) {
 				FletchingJeiRecipe view = FletchingJeiRecipe.from(recipe);
 				if (view != null) {

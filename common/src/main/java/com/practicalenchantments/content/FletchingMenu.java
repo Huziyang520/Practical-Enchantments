@@ -15,6 +15,7 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.util.Prediction;
 import org.jspecify.annotations.Nullable;
 
 public class FletchingMenu extends AbstractContainerMenu {
@@ -70,7 +71,7 @@ public class FletchingMenu extends AbstractContainerMenu {
 			return;
 		}
 		FletchingRecipeInput recipeInput = new FletchingRecipeInput(this.input);
-		this.current = level.getRecipeManager()
+		this.current = level.recipeAccess()
 				.getRecipeFor(PeRecipes.fletchingType(), recipeInput, level)
 				.orElse(null);
 		this.result.setRecipeUsed(this.current);
@@ -126,7 +127,7 @@ public class FletchingMenu extends AbstractContainerMenu {
 			for (int index = 0; index < this.input.getContainerSize(); index++) {
 				ItemStack left = this.input.removeItemNoUpdate(index);
 				if (!left.isEmpty()) {
-					player.getInventory().placeItemBackInInventory(left);
+					player.getInventory().placeItemBackInInventory(left, Prediction.PREDICTED);
 				}
 			}
 		});
