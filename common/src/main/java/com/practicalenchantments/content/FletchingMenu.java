@@ -18,10 +18,10 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.Nullable;
 
 public class FletchingMenu extends AbstractContainerMenu {
-	public static final int GRID_X = 30;
-	public static final int GRID_Y = 17;
-	public static final int RESULT_X = 124;
-	public static final int RESULT_Y = 35;
+	public static final int GRID_X = 25;
+	public static final int GRID_Y = 34;
+	public static final int RESULT_X = 120;
+	public static final int RESULT_Y = 31;
 	private final SimpleContainer input = new SimpleContainer(3);
 	private final ResultContainer result = new ResultContainer();
 	private final ContainerLevelAccess access;

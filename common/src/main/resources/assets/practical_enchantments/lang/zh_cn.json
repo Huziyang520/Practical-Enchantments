@@ -657,6 +657,8 @@
   "practical_enchantments.jei.evolution.transmute": "基准转化率 %s%%",
   "practical_enchantments.jei.evolution.fail": "基准失败率 %s%%",
   "practical_enchantments.jei.evolution.transmuted": "转化结果：随机一个该物品可用的附魔",
+  "practical_enchantments.jei.fletching": "制箭台",
+  "practical_enchantments.jei.fletching.potion_arrow": "任意数量的箭 + 1 瓶滞留药水 → 等量对应的药水箭。",
   "practical_enchantments.jei.evolution.time": "转化时间 %s 秒",
   "practical_enchantments.configuration.armor.eye_of_judgment": "审判之眼",
   "practical_enchantments.configuration.armor.eye_of_judgment.description": "审判之眼 的配置项。",

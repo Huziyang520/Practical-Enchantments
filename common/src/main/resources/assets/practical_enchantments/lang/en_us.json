@@ -657,6 +657,8 @@
   "practical_enchantments.jei.evolution.transmute": "Base transmutation rate %s%%",
   "practical_enchantments.jei.evolution.fail": "Base failure rate %s%%",
   "practical_enchantments.jei.evolution.transmuted": "Transmutation: a random enchantment the item supports",
+  "practical_enchantments.jei.fletching": "Fletching",
+  "practical_enchantments.jei.fletching.potion_arrow": "Any number of Arrows + 1 Lingering Potion → the same number of matching Tipped Arrows.",
   "practical_enchantments.jei.evolution.time": "Duration %s s",
   "practical_enchantments.configuration.armor.eye_of_judgment": "Eye of Judgment",
   "practical_enchantments.configuration.armor.eye_of_judgment.description": "Options for Eye of Judgment.",
