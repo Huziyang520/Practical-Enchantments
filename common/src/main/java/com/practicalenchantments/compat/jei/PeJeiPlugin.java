@@ -20,10 +20,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraft.world.level.block.Blocks;
 
 @JeiPlugin
 public final class PeJeiPlugin implements IModPlugin {
@@ -54,7 +54,7 @@ public final class PeJeiPlugin implements IModPlugin {
 				}
 				if (entry.display() instanceof ShapelessCraftingRecipeDisplay display
 						&& display.craftingStation() instanceof SlotDisplay.ItemSlotDisplay station
-						&& station.item().value() == Blocks.FLETCHING_TABLE) {
+						&& station.item().value() == Items.FLETCHING_TABLE) {
 					fletching.add(FletchingJeiRecipe.from(display, registration.getContextMap()));
 				}
 			}

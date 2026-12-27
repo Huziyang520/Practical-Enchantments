@@ -18,7 +18,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -122,6 +121,6 @@ public record FletchingPotionArrowRecipe(Ingredient arrow, Ingredient potion) im
 				.toList();
 		return List.of(new ShapelessCraftingRecipeDisplay(inputs,
 				new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromStack(displayResult())),
-				new SlotDisplay.ItemSlotDisplay(Blocks.FLETCHING_TABLE)));
+				new SlotDisplay.ItemSlotDisplay(Items.FLETCHING_TABLE)));
 	}
 }
