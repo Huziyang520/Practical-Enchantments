@@ -18,6 +18,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -26,6 +27,11 @@ import net.minecraft.world.level.block.Blocks;
 
 @JeiPlugin
 public final class PeJeiPlugin implements IModPlugin {
+	// 与 KeenLib 铁砧砸落分类同 UID 同 recipeClass 才能对上号；未装 KeenLib 时没有该分类，这条催化剂不会被显示。
+	@SuppressWarnings({"rawtypes", "unchecked"})
+	private static final IRecipeType<RecipeHolder> KEENLIB_ANVIL_SMASHING = IRecipeType.create(
+			Identifier.fromNamespaceAndPath("keenlib", "anvil_smashing"), RecipeHolder.class);
+
 	@Override
 	public Identifier getPluginUid() {
 		return Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "jei");
@@ -64,6 +70,7 @@ public final class PeJeiPlugin implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		registration.addCraftingStation(EvolutionCategory.TYPE, PeContent.item(PeContent.EVOLUTION_TABLE));
 		registration.addCraftingStation(FletchingCategory.TYPE, Blocks.FLETCHING_TABLE);
+		registration.addCraftingStation(KEENLIB_ANVIL_SMASHING, PeContent.block(PeContent.STURDY_ANVIL));
 	}
 
 	@Override

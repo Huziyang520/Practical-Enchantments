@@ -1,7 +1,7 @@
 ### 2.12.0 (2026-12-28)
 
 - New item: Teleport Arrow. It teleports its shooter to where it lands — or, when it hits a creature, to that creature's position — with the ender pearl sound and particles. Crafted at a fletching table from an ender fragment, an arrow and a slime droplet.
-- New block: Sturdy Anvil. Works like an anvil but never wears out and has no damaged form. Made in a smithing table from an anvil and a netherite ingot, no smithing template needed. Needs a diamond pickaxe or better to mine.
+- New block: Sturdy Anvil. Works like an anvil but never wears out and has no damaged form. Made in a smithing table from an anvil and a netherite ingot, no smithing template needed. Needs a diamond pickaxe or better to mine. Its black-and-gold look sets it apart from an anvil, it counts as an anvil in recipes that take one, and with KeenLib installed it also runs anvil-smashing recipes.
 - New item: Ender Fragment. An ender pearl splits into 4 ender fragments at a crafting table; with KeenLib installed, a falling anvil turns one ender pearl into 8.
 - New item: Slime Droplet. A slime ball splits into 4 slime droplets (4 droplets shape back into a slime ball); with KeenLib installed, a falling anvil turns a slime ball into 9 slime droplets and a slime block into 81.
 - The join notice now announces the daily update plan.
