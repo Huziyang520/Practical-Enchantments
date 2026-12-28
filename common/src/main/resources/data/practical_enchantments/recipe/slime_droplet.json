@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "practical_enchantments:slime_droplet",
+    "count": 4
+  }
+}

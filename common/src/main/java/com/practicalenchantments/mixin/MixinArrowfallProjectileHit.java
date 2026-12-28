@@ -4,6 +4,7 @@ package com.practicalenchantments.mixin;
 
 import com.practicalenchantments.enchantment.weapon.ArrowfallEnchantment;
 import com.practicalenchantments.content.ExplosiveArrowSupport;
+import com.practicalenchantments.content.TeleportArrowSupport;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
@@ -23,6 +24,7 @@ public class MixinArrowfallProjectileHit {
 		if (arrow.level() instanceof ServerLevel level) {
 			ArrowfallEnchantment.onHit(level, arrow, hitResult);
 			ExplosiveArrowSupport.onHit(level, arrow, hitResult);
+			TeleportArrowSupport.onHit(level, arrow, hitResult);
 		}
 	}
 }

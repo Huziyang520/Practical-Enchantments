@@ -1,0 +1,31 @@
+{
+  "type": "keenlib:anvil_smashing",
+  "inputs": [
+    {
+      "ingredient": "minecraft:slime_block",
+      "count": 1
+    }
+  ],
+  "outputs": [
+    {
+      "item": "practical_enchantments:slime_droplet",
+      "count": 81,
+      "chance": 1.0
+    }
+  ],
+  "min_fall_distance": 2.0,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "keenlib"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "keenlib"
+      ]
+    }
+  ]
+}

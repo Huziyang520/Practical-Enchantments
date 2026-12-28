@@ -12,7 +12,7 @@ public final class MerlinLibNotice {
 	public static final String KEY = "practical_enchantments.notice.merlinlib";
 
 	public static final String FALLBACK =
-		"Practical Enchantments: if you have an idea for this mod, a new enchantment for example, or run into any problem while playing, tell the author. This notice can be switched off in the MerlinLib configuration screen.";
+		"Practical Enchantments: this mod is running a daily update plan (through December 31, 2026). If you have a good idea, feel free to send it to the author in any way you can think of. This notice can be switched off in the MerlinLib configuration screen.";
 
 	private static final Identifier ID =
 		Identifier.fromNamespaceAndPath("practical_enchantments", "merlinlib_change");

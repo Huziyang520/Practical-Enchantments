@@ -1,0 +1,12 @@
+{
+  "type": "practical_enchantments:fletching",
+  "ingredients": [
+    "practical_enchantments:ender_fragment",
+    "minecraft:arrow",
+    "practical_enchantments:slime_droplet"
+  ],
+  "result": {
+    "id": "practical_enchantments:teleport_arrow",
+    "count": 1
+  }
+}

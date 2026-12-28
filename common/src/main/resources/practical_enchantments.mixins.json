@@ -61,7 +61,8 @@
     "SuperArmorHurtFlashMixin",
     "MomentumPacketMixin",
     "GaiaDamageMixin",
-    "FletchingTableUseMixin"
+    "FletchingTableUseMixin",
+    "SturdyAnvilDamageMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing",

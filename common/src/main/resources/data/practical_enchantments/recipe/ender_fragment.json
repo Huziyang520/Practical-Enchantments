@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:ender_pearl"
+  ],
+  "result": {
+    "id": "practical_enchantments:ender_fragment",
+    "count": 4
+  }
+}

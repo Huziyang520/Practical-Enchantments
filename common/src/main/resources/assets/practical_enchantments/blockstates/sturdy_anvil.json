@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "practical_enchantments:block/sturdy_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "practical_enchantments:block/sturdy_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "practical_enchantments:block/sturdy_anvil"
+    },
+    "facing=west": {
+      "model": "practical_enchantments:block/sturdy_anvil",
+      "y": 90
+    }
+  }
+}

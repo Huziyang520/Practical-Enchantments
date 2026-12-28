@@ -18,9 +18,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class PeContent {
 	private static final String NAMESPACE = "practical_enchantments";
@@ -44,6 +48,10 @@ public final class PeContent {
 	public static final Identifier NETHERITE_AMULET = id("netherite_amulet");
 	public static final Identifier ACTIVATION_CORE = id("activation_core");
 	public static final Identifier EXPLOSIVE_ARROW = id("explosive_arrow");
+	public static final Identifier TELEPORT_ARROW = id("teleport_arrow");
+	public static final Identifier ENDER_FRAGMENT = id("ender_fragment");
+	public static final Identifier SLIME_DROPLET = id("slime_droplet");
+	public static final Identifier STURDY_ANVIL = id("sturdy_anvil");
 	public static final Identifier FLETCHING_TABLE = id("fletching_table");
 	public static final Identifier TAB = id("main");
 	private static final List<Identifier> AMULETS =
@@ -86,6 +94,14 @@ public final class PeContent {
 				() -> new Item(itemProperties(ACTIVATION_CORE)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, EXPLOSIVE_ARROW,
 				() -> new net.minecraft.world.item.ArrowItem(itemProperties(EXPLOSIVE_ARROW)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, TELEPORT_ARROW,
+				() -> new net.minecraft.world.item.ArrowItem(itemProperties(TELEPORT_ARROW)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ENDER_FRAGMENT,
+				() -> new Item(itemProperties(ENDER_FRAGMENT)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, SLIME_DROPLET,
+				() -> new Item(itemProperties(SLIME_DROPLET)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, STURDY_ANVIL, PeContent::createSturdyAnvil);
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, STURDY_ANVIL, PeContent::createSturdyAnvilItem);
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
 		SpiritContent.register();
 		PeRecipes.register();
@@ -132,6 +148,24 @@ public final class PeContent {
 	private static Item createBlockItem() {
 		Block block = block(FLAWED_OBSIDIAN);
 		BlockItem item = new BlockItem(block, blockItemProperties(FLAWED_OBSIDIAN));
+		item.registerBlocks(Item.BY_BLOCK, item);
+		return item;
+	}
+
+	private static Block createSturdyAnvil() {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, STURDY_ANVIL);
+		return new AnvilBlock(BlockBehaviour.Properties.of()
+				.setId(key)
+				.mapColor(MapColor.METAL)
+				.requiresCorrectToolForDrops()
+				.strength(5.0F, 1200.0F)
+				.sound(BlockSoundSets.ANVIL)
+				.pushReaction(PushReaction.IMMOVEABLE));
+	}
+
+	private static Item createSturdyAnvilItem() {
+		Block block = block(STURDY_ANVIL);
+		BlockItem item = new BlockItem(block, blockItemProperties(STURDY_ANVIL).fireResistant());
 		item.registerBlocks(Item.BY_BLOCK, item);
 		return item;
 	}
@@ -183,6 +217,10 @@ public final class PeContent {
 		}
 		stacks.add(new ItemStack(item(ACTIVATION_CORE)));
 		stacks.add(new ItemStack(item(EXPLOSIVE_ARROW)));
+		stacks.add(new ItemStack(item(TELEPORT_ARROW)));
+		stacks.add(new ItemStack(item(ENDER_FRAGMENT)));
+		stacks.add(new ItemStack(item(SLIME_DROPLET)));
+		stacks.add(new ItemStack(item(STURDY_ANVIL)));
 		stacks.addAll(SpiritContent.tabEntries());
 		return stacks;
 	}

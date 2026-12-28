@@ -1,3 +1,11 @@
+### 2.12.0 (2026-12-28)
+
+- New item: Teleport Arrow. It teleports its shooter to where it lands — or, when it hits a creature, to that creature's position — with the ender pearl sound and particles. Crafted at a fletching table from an ender fragment, an arrow and a slime droplet.
+- New block: Sturdy Anvil. Works like an anvil but never wears out and has no damaged form. Made in a smithing table from an anvil and a netherite ingot, no smithing template needed. Needs a diamond pickaxe or better to mine.
+- New item: Ender Fragment. An ender pearl splits into 4 ender fragments at a crafting table; with KeenLib installed, a falling anvil turns one ender pearl into 8.
+- New item: Slime Droplet. A slime ball splits into 4 slime droplets (4 droplets shape back into a slime ball); with KeenLib installed, a falling anvil turns a slime ball into 9 slime droplets and a slime block into 81.
+- The join notice now announces the daily update plan.
+
 ### 2.11.0 (2026-12-27)
 
 - Fletching Tables now open a crafting GUI with three ingredient slots and one output slot; recipes are data-driven and can be added with data packs, and are visible in JEI with click-to-fill transfer. Added recipes: 8 arrows from flint, a stick and a feather; 4 spectral arrows from glowstone dust and 2 arrows; any number of tipped arrows from the same number of arrows and a lingering potion; 1 explosive arrow from an arrow, gunpowder and paper.
