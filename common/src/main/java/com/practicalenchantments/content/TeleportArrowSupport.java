@@ -40,8 +40,8 @@ public final class TeleportArrowSupport {
 		owner.resetFallDistance();
 		for (int i = 0; i < 32; i++) {
 			level.addParticle(ParticleTypes.PORTAL,
-					target.x, target.y + level.random.nextDouble() * 2.0, target.z,
-					level.random.nextGaussian(), 0.0, level.random.nextGaussian());
+					target.x, target.y + level.getRandom().nextDouble() * 2.0, target.z,
+					level.getRandom().nextGaussian(), 0.0, level.getRandom().nextGaussian());
 		}
 		level.playSound(null, target.x, target.y, target.z, SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
 		arrow.discard();
