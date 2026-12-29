@@ -15,6 +15,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 public final class PeEvolution {
 	private static final int CHANNELING_MAX_LEVEL = 1;
@@ -136,7 +137,7 @@ public final class PeEvolution {
 		if (stack == null || stack.isEmpty()) {
 			return false;
 		}
-		for (Holder<Enchantment> holder : stack.getEnchantments().keySet()) {
+		for (Holder<Enchantment> holder : EnchantmentHelper.getEnchantmentsForCrafting(stack).keySet()) {
 			if (isEvolved(holder)) {
 				return true;
 			}
