@@ -139,6 +139,7 @@ public final class NeoConfig {
 					.defineInRange(option.name(), option.defaultInt(), option.intMin(), option.intMax());
 			case DECIMAL -> entry.comment("范围 " + (float) option.min() + " – " + (float) option.max())
 					.defineInRange(option.name(), option.defaultDouble(), option.min(), option.max());
+			case STRING -> entry.define(option.name(), option.defaultValue());
 		};
 	}
 }

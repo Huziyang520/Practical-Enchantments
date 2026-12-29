@@ -5,7 +5,7 @@ package com.practicalenchantments.config;
 public record ConfigOption(String section, String path, Kind kind, String defaultValue,
 		int intMin, int intMax, double min, double max) {
 	public enum Kind {
-		BOOLEAN, INTEGER, DECIMAL
+		BOOLEAN, INTEGER, DECIMAL, STRING
 	}
 
 	public static ConfigOption bool(String section, String path, boolean defaultValue) {
@@ -18,6 +18,10 @@ public record ConfigOption(String section, String path, Kind kind, String defaul
 
 	public static ConfigOption decimal(String section, String path, double defaultValue, double min, double max) {
 		return new ConfigOption(section, path, Kind.DECIMAL, Double.toString(defaultValue), 0, 0, min, max);
+	}
+
+	public static ConfigOption string(String section, String path, String defaultValue) {
+		return new ConfigOption(section, path, Kind.STRING, defaultValue, 0, 0, 0.0D, 0.0D);
 	}
 
 	public String key() {

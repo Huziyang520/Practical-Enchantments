@@ -2,6 +2,7 @@
 
 package com.practicalenchantments.client;
 
+import com.practicalenchantments.content.PeContent;
 import net.minecraft.client.Minecraft;
 
 public final class PeClientBootstrap {
@@ -12,7 +13,11 @@ public final class PeClientBootstrap {
 		EyeOfJudgmentClient.tick();
 		SandevistanAfterimageClient.tick();
 		ChainJumpClient.tick();
-		if (Minecraft.getInstance().player == null) {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.level != null && PeContent.evolutionBookIcon().isEmpty()) {
+			PeContent.cacheEvolutionBookIcon(minecraft.level.registryAccess());
+		}
+		if (minecraft.player == null) {
 			SandevistanGlitchState.setBonusPercent(0);
 		}
 	}

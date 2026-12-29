@@ -1,3 +1,11 @@
+### 2.13.0 (2026-12-29)
+
+- Creative tabs: the main Practical Enchantments tab now uses the Evolution Enchanting Table as its icon, and a new "Practical Enchantments: Enchanted Books" tab holds one max-level enchanted book for every enchantment in this mod, with an evolved enchanted book as its icon.
+- Evolved enchantments now draw a flowing multi-colour glint painted across the item like their animated name gradient. Its on/off switch, colours, cycle speed, strength, saturation and brightness are configurable in Practical Enchantments' settings under Visuals.
+- Activation Core can now be fed to a tamed wolf: it raises the wolf's max health by 20 and heals 20, up to a 100 max health cap; nothing is consumed once the cap is reached.
+- New enchantment: Feedback (wolf armor, single level). When the wolf wearing it heals, its owner heals half that amount, up to 10 health per heal. Found in loot and from librarian trades.
+- Requires MerlinLib 1.5.3.
+
 ### 2.12.0 (2026-12-28)
 
 - New item: Teleport Arrow. It teleports its shooter to where it lands — or, when it hits a creature, to that creature's position — with the ender pearl sound and particles. Crafted at a fletching table from an ender fragment, an arrow and a slime droplet.

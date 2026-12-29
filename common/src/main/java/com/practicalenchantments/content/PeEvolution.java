@@ -4,6 +4,7 @@ package com.practicalenchantments.content;
 
 import com.huziyang520.merlinlib.api.EvolutionRule;
 import com.huziyang520.merlinlib.api.MerlinApi;
+import com.huziyang520.merlinlib.api.VisualApi;
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.config.Tunables;
 import java.util.List;
@@ -108,7 +109,17 @@ public final class PeEvolution {
 		for (EvolutionRule rule : MerlinApi.evolution().rules()) {
 			MerlinApi.enchantmentText().style(nameKey(rule.to()), source -> MerlinApi.visual().styledName(source));
 		}
-		MerlinApi.visual().registerAnimatedGlint(PeEvolution::hasEvolvedEnchantment);
+		MerlinApi.visual().registerGradientGlint(PeEvolution::hasEvolvedEnchantment, PeEvolution::glintStyle);
+	}
+
+	private static VisualApi.GlintStyle glintStyle() {
+		return new VisualApi.GlintStyle(
+				Tunables.visualEvolutionGlintEnabled(),
+				Tunables.visualEvolutionGlintColors(),
+				Tunables.visualEvolutionGlintCycleMs(),
+				Tunables.visualEvolutionGlintStrengthPercent() / 100.0F,
+				Tunables.visualEvolutionGlintSaturationPercent() / 100.0F,
+				Tunables.visualEvolutionGlintBrightnessPercent() / 100.0F);
 	}
 
 	private static String nameKey(Identifier id) {

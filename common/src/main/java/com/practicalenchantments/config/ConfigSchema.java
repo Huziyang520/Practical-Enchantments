@@ -16,6 +16,7 @@ public final class ConfigSchema {
 	public static final String SECTION_EFFECT = "effect";
 	public static final String SECTION_LINKED = "linked";
 	public static final String SECTION_EVOLUTION = "evolution_table";
+	public static final String SECTION_VISUAL = "visual";
 
 	private static final List<ConfigOption> ALL = List.of(
 			ConfigOption.bool("vanilla_tweaks", "infinity_crossbow", false),
@@ -253,7 +254,15 @@ public final class ConfigSchema {
 			ConfigOption.integer("evolution_table", "thor.evolve_chance_percent", 90, 0, 100),
 			ConfigOption.integer("evolution_table", "sandevistan.lapis_cost", 32, 0, 64),
 			ConfigOption.integer("evolution_table", "sandevistan.ticks", 240, 20, 72000),
-			ConfigOption.integer("evolution_table", "sandevistan.evolve_chance_percent", 75, 0, 100)
+			ConfigOption.integer("evolution_table", "sandevistan.evolve_chance_percent", 75, 0, 100),
+			ConfigOption.decimal("armor", "feedback.heal_ratio", 0.5, 0, 1),
+			ConfigOption.decimal("armor", "feedback.max_heal", 10.0, 0, 100),
+			ConfigOption.bool("visual", "evolution_glint.enabled", true),
+			ConfigOption.string("visual", "evolution_glint.colors", "FF4D6D,FFB03B,FFE74C,4ADE80,38BDF8,A78BFA"),
+			ConfigOption.integer("visual", "evolution_glint.cycle_ms", 5000, 500, 60000),
+			ConfigOption.integer("visual", "evolution_glint.strength_percent", 100, 10, 200),
+			ConfigOption.integer("visual", "evolution_glint.saturation_percent", 100, 0, 100),
+			ConfigOption.integer("visual", "evolution_glint.brightness_percent", 100, 10, 100)
 	);
 
 	private static final Map<String, ConfigOption> BY_KEY;

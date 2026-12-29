@@ -579,3 +579,10 @@
 - **Conflicts with:** Feather Falling, Demonic Pact, Mutual Destruction
 - **Effect:** standing on grass blocks, moss blocks, moss carpets and similar natural blocks restores half a hunger bar and half a saturation bar every 5 seconds. Incoming damage is reduced by 20% and fall damage by 95% (applied separately, not stacked). On lethal damage the item carrying Gaia is destroyed, other items drop normally, and the Totem of Undying effect triggers once.
 - **In-game description:** Restores hunger and saturation on certain natural blocks; reduces incoming damage and greatly reduces fall damage.
+
+### Feedback (`practical_enchantments:feedback`)
+
+- **Applies to:** wolf armor · **Levels:** single
+- **Obtained by:** librarian trades, loot (simple dungeon 6%, abandoned mineshaft 6%, woodland mansion 5%, pillager outpost 5%)
+- **Effect:** when a wolf wearing Feedback wolf armor heals, its owner heals half of the amount healed, up to 10 health per heal.
+- **In-game description:** When the wolf heals, its owner heals too.

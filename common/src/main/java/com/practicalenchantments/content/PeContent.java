@@ -4,8 +4,10 @@ package com.practicalenchantments.content;
 
 import com.huziyang520.merlinlib.platform.Services;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -17,6 +19,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
@@ -54,6 +58,8 @@ public final class PeContent {
 	public static final Identifier STURDY_ANVIL = id("sturdy_anvil");
 	public static final Identifier FLETCHING_TABLE = id("fletching_table");
 	public static final Identifier TAB = id("main");
+	public static final Identifier BOOKS_TAB = id("books");
+	private static volatile ItemStack evolutionBookIcon = ItemStack.EMPTY;
 	private static final List<Identifier> AMULETS =
 			List.of(IRON_AMULET, GOLDEN_AMULET, DIAMOND_AMULET, NETHERITE_AMULET);
 	private static boolean registered;
@@ -91,7 +97,7 @@ public final class PeContent {
 							.component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY)));
 		}
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ACTIVATION_CORE,
-				() -> new Item(itemProperties(ACTIVATION_CORE)));
+				() -> new ActivationCoreItem(itemProperties(ACTIVATION_CORE)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, EXPLOSIVE_ARROW,
 				() -> new net.minecraft.world.item.ArrowItem(itemProperties(EXPLOSIVE_ARROW)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, TELEPORT_ARROW,
@@ -103,6 +109,7 @@ public final class PeContent {
 		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, STURDY_ANVIL, PeContent::createSturdyAnvil);
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, STURDY_ANVIL, PeContent::createSturdyAnvilItem);
 		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, PeContent::createTab);
+		Services.REGISTRATIONS.register(BuiltInRegistries.CREATIVE_MODE_TAB, BOOKS_TAB, PeContent::createBookTab);
 		SpiritContent.register();
 		PeRecipes.register();
 	}
@@ -205,6 +212,10 @@ public final class PeContent {
 		return ResourceKey.create(Registries.CREATIVE_MODE_TAB, TAB);
 	}
 
+	public static ResourceKey<CreativeModeTab> booksTabKey() {
+		return ResourceKey.create(Registries.CREATIVE_MODE_TAB, BOOKS_TAB);
+	}
+
 	public static List<ItemStack> tabEntries() {
 		List<ItemStack> stacks = new ArrayList<>();
 		stacks.add(new ItemStack(item(FLAWED_OBSIDIAN)));
@@ -228,8 +239,49 @@ public final class PeContent {
 	private static CreativeModeTab createTab() {
 		return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
 				.title(Component.translatable("itemGroup.practical_enchantments.main"))
-				.icon(() -> new ItemStack(item(IRON_AMULET)))
+				.icon(() -> new ItemStack(item(EVOLUTION_TABLE)))
 				.build();
+	}
+
+	private static CreativeModeTab createBookTab() {
+		return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
+				.title(Component.translatable("itemGroup.practical_enchantments.books"))
+				.icon(PeContent::evolutionBookIcon)
+				.displayItems((parameters, output) -> {
+					for (ItemStack stack : bookEntries(parameters.holders())) {
+						output.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+					}
+				})
+				.build();
+	}
+
+	public static List<ItemStack> bookEntries(HolderLookup.Provider registries) {
+		List<ItemStack> stacks = new ArrayList<>();
+		if (registries == null) {
+			return stacks;
+		}
+		registries.lookupOrThrow(Registries.ENCHANTMENT).listElements()
+				.filter(holder -> holder.unwrapKey()
+						.map(key -> NAMESPACE.equals(key.identifier().getNamespace())).orElse(false))
+				.sorted(Comparator.comparing(holder -> holder.unwrapKey()
+						.map(key -> key.identifier().toString()).orElse("")))
+				.forEach(holder -> stacks.add(EnchantmentHelper.createBook(
+						new EnchantmentInstance(holder, holder.value().getMaxLevel()))));
+		return stacks;
+	}
+
+	public static ItemStack evolutionBookIcon() {
+		return evolutionBookIcon;
+	}
+
+	public static void cacheEvolutionBookIcon(HolderLookup.Provider registries) {
+		if (!evolutionBookIcon.isEmpty() || registries == null) {
+			return;
+		}
+		registries.lookupOrThrow(Registries.ENCHANTMENT)
+				.get(ResourceKey.create(Registries.ENCHANTMENT, PeEvolution.ZEUS_POSEIDON))
+				.ifPresent(holder -> evolutionBookIcon = EnchantmentHelper.createBook(
+						new EnchantmentInstance(holder, 1)));
 	}
 
 	private static Identifier id(String path) {

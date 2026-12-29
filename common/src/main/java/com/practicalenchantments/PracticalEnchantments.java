@@ -115,6 +115,7 @@ public final class PracticalEnchantments {
 
 		MerlinApi.lifecycle().onServerStarted(server -> {
 			MerlinLibNotice.register();
+			PeContent.cacheEvolutionBookIcon(server.registryAccess());
 			registerEventCallbacks(server.registryAccess());
 			AiRules.register(server.registryAccess());
 			PeServerRuntime.install();
@@ -288,6 +289,14 @@ public final class PracticalEnchantments {
 		registerTargeted("momentum", LootTables.WOODLAND_MANSION, 0.05F, 1, QUALITY_COMMON);
 		registerTargeted("momentum", LootTables.PILLAGER_OUTPOST, 0.05F, 1, QUALITY_COMMON);
 		registerTargeted("momentum", LootTables.BASTION_TREASURE, 0.05F, 1, QUALITY_COMMON);
+		registerFeedbackLoot();
+	}
+
+	private static void registerFeedbackLoot() {
+		registerTargeted("feedback", LootTables.SIMPLE_DUNGEON, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("feedback", LootTables.ABANDONED_MINESHAFT, 0.06F, 1, QUALITY_COMMON);
+		registerTargeted("feedback", LootTables.WOODLAND_MANSION, 0.05F, 1, QUALITY_COMMON);
+		registerTargeted("feedback", LootTables.PILLAGER_OUTPOST, 0.05F, 1, QUALITY_COMMON);
 	}
 
 	private static void registerTwoPointSixLoot() {

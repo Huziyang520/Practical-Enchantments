@@ -2,6 +2,7 @@
 
 package com.practicalenchantments.config;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -251,6 +252,16 @@ public final class Tunables {
 	private static volatile int momentumWindowSeconds;
 	private static volatile double momentumHealRatio;
 	private static volatile double momentumDamageBonusPercent;
+	private static volatile double feedbackHealRatio;
+	private static volatile double feedbackMaxHeal;
+	private static volatile boolean visualEvolutionGlintEnabled;
+	private static final int[] DEFAULT_EVOLUTION_GLINT_COLORS =
+			{0xFF4D6D, 0xFFB03B, 0xFFE74C, 0x4ADE80, 0x38BDF8, 0xA78BFA};
+	private static volatile int[] visualEvolutionGlintColors = DEFAULT_EVOLUTION_GLINT_COLORS.clone();
+	private static volatile int visualEvolutionGlintCycleMs;
+	private static volatile int visualEvolutionGlintStrengthPercent;
+	private static volatile int visualEvolutionGlintSaturationPercent;
+	private static volatile int visualEvolutionGlintBrightnessPercent;
 
 	static {
 		applyAll(key -> null);
@@ -496,6 +507,16 @@ public final class Tunables {
 		disarmMainhandChancePercent = decimal(source, "weapon.disarm.mainhand_chance_percent");
 		disarmBossImmune = bool(source, "weapon.disarm.boss_immune");
 		chainJumpSound = bool(source, "armor.chain_jump.sound");
+		feedbackHealRatio = decimal(source, "armor.feedback.heal_ratio");
+		feedbackMaxHeal = decimal(source, "armor.feedback.max_heal");
+		visualEvolutionGlintEnabled = bool(source, "visual.evolution_glint.enabled");
+		int[] parsedGlintColors = parseColors(string(source, "visual.evolution_glint.colors"));
+		visualEvolutionGlintColors = parsedGlintColors.length == 0
+				? DEFAULT_EVOLUTION_GLINT_COLORS.clone() : parsedGlintColors;
+		visualEvolutionGlintCycleMs = integer(source, "visual.evolution_glint.cycle_ms");
+		visualEvolutionGlintStrengthPercent = integer(source, "visual.evolution_glint.strength_percent");
+		visualEvolutionGlintSaturationPercent = integer(source, "visual.evolution_glint.saturation_percent");
+		visualEvolutionGlintBrightnessPercent = integer(source, "visual.evolution_glint.brightness_percent");
 		// 低血线必须低于中血线：配反了就把低血线压到中线以下
 		if (executeLowHpThreshold >= executeMidHpThreshold) {
 			executeLowHpThreshold = Math.max(0.0D, executeMidHpThreshold - 0.01D);
@@ -608,6 +629,48 @@ public final class Tunables {
 			return Math.max(option.min(), Math.min(option.max(), value));
 		} catch (NumberFormatException invalid) {
 			return option.defaultDouble();
+		}
+	}
+
+	private static String string(ValueSource source, String key) {
+		String raw = source.get(key);
+		return raw == null ? ConfigSchema.get(key).defaultValue() : raw.trim();
+	}
+
+	private static int[] parseColors(String raw) {
+		List<Integer> colors = new ArrayList<>();
+		if (raw != null) {
+			for (String part : raw.split(",")) {
+				Integer parsed = parseColor(part);
+				if (parsed != null && colors.size() < 32) {
+					colors.add(parsed & 0xFFFFFF);
+				}
+			}
+		}
+		int[] result = new int[colors.size()];
+		for (int index = 0; index < result.length; index++) {
+			result[index] = colors.get(index);
+		}
+		return result;
+	}
+
+	private static Integer parseColor(String text) {
+		if (text == null) {
+			return null;
+		}
+		String value = text.trim();
+		if (value.startsWith("#")) {
+			value = value.substring(1);
+		} else if (value.startsWith("0x") || value.startsWith("0X")) {
+			value = value.substring(2);
+		}
+		if (value.length() != 6) {
+			return null;
+		}
+		try {
+			return Integer.parseInt(value, 16);
+		} catch (NumberFormatException invalid) {
+			return null;
 		}
 	}
 
@@ -1401,5 +1464,37 @@ public final class Tunables {
 
 	public static boolean chainJumpSound() {
 		return chainJumpSound;
+	}
+
+	public static double feedbackHealRatio() {
+		return feedbackHealRatio;
+	}
+
+	public static double feedbackMaxHeal() {
+		return feedbackMaxHeal;
+	}
+
+	public static boolean visualEvolutionGlintEnabled() {
+		return visualEvolutionGlintEnabled;
+	}
+
+	public static int[] visualEvolutionGlintColors() {
+		return visualEvolutionGlintColors.clone();
+	}
+
+	public static int visualEvolutionGlintCycleMs() {
+		return visualEvolutionGlintCycleMs;
+	}
+
+	public static int visualEvolutionGlintStrengthPercent() {
+		return visualEvolutionGlintStrengthPercent;
+	}
+
+	public static int visualEvolutionGlintSaturationPercent() {
+		return visualEvolutionGlintSaturationPercent;
+	}
+
+	public static int visualEvolutionGlintBrightnessPercent() {
+		return visualEvolutionGlintBrightnessPercent;
 	}
 }

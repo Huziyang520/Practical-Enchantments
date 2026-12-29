@@ -62,7 +62,9 @@
     "MomentumPacketMixin",
     "GaiaDamageMixin",
     "FletchingTableUseMixin",
-    "SturdyAnvilDamageMixin"
+    "SturdyAnvilDamageMixin",
+    "ActivationCoreWolfMixin",
+    "MixinLivingEntityHeal"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing",
