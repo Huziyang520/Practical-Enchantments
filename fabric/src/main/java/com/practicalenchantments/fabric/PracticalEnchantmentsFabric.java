@@ -42,6 +42,11 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 				output.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 			}
 		});
+		CreativeModeTabEvents.modifyOutputEvent(PeContent.booksTabKey()).register(output -> {
+			for (ItemStack stack : PeContent.bookEntries(output.getContext().holders())) {
+				output.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			}
+		});
 
 		PayloadTypeRegistry.serverboundPlay().register(BagSearchPayload.TYPE, BagSearchPayload.STREAM_CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(BagSearchPayload.TYPE, (payload, context) -> {

@@ -88,6 +88,12 @@ public final class PracticalEnchantmentsNeoForge {
 	}
 
 	private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
+		if (PeContent.booksTabKey().equals(event.getTabKey())) {
+			for (ItemStack stack : PeContent.bookEntries(event.getParameters().holders())) {
+				event.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+			}
+			return;
+		}
 		if (!PeContent.tabKey().equals(event.getTabKey())) {
 			return;
 		}

@@ -247,11 +247,6 @@ public final class PeContent {
 		return CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
 				.title(Component.translatable("itemGroup.practical_enchantments.books"))
 				.icon(PeContent::evolutionBookIcon)
-				.displayItems((parameters, output) -> {
-					for (ItemStack stack : bookEntries(parameters.holders())) {
-						output.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-					}
-				})
 				.build();
 	}
 
