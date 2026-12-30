@@ -51,7 +51,7 @@ public final class PeJeiPlugin implements IModPlugin {
 		if (server != null) {
 			for (RecipeHolder<?> holder : server.getRecipeManager().getRecipes()) {
 				if (holder.value() instanceof FletchingRecipe recipe) {
-					fletching.addAll(FletchingJeiRecipe.expand(recipe));
+					fletching.add(FletchingJeiRecipe.from(recipe));
 				}
 			}
 		}

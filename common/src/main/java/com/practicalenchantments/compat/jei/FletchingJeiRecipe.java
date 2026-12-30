@@ -21,49 +21,45 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 
-public record FletchingJeiRecipe(List<List<ItemStack>> inputs, ItemStack output, List<Component> notes) {
+public record FletchingJeiRecipe(List<List<ItemStack>> inputs, List<ItemStack> outputs, List<Component> notes) {
 	public static FletchingJeiRecipe from(FletchingRecipe recipe) {
-		List<Component> notes = recipe instanceof FletchingPotionArrowRecipe
-				? List.of(Component.translatable("practical_enchantments.jei.fletching.potion_arrow"))
-				: List.of();
-		return new FletchingJeiRecipe(recipe.displayInputs(), recipe.displayResult(), notes);
-	}
-
-	public static List<FletchingJeiRecipe> expand(FletchingRecipe recipe) {
 		if (recipe instanceof FletchingPotionArrowRecipe) {
-			return potionArrows();
+			return potionArrow();
 		}
-		return List.of(from(recipe));
+		return new FletchingJeiRecipe(recipe.displayInputs(), List.of(recipe.displayResult()), List.of());
 	}
 
 	public static FletchingJeiRecipe from(ShapelessCraftingRecipeDisplay display, ContextMap context) {
 		List<List<ItemStack>> inputs = display.ingredients().stream()
 				.map(slot -> slot.resolveForStacks(context))
 				.toList();
-		ItemStack output = display.result().resolveForFirstStack(context);
+		List<ItemStack> outputs = display.result().resolveForStacks(context);
 		boolean potionArrow = inputs.stream().flatMap(List::stream)
 				.anyMatch(stack -> stack.is(Items.LINGERING_POTION));
 		List<Component> notes = potionArrow
 				? List.of(Component.translatable("practical_enchantments.jei.fletching.potion_arrow"))
 				: List.of();
-		return new FletchingJeiRecipe(inputs, output, notes);
+		return new FletchingJeiRecipe(inputs, outputs, notes);
 	}
 
-	private static List<FletchingJeiRecipe> potionArrows() {
-		List<FletchingJeiRecipe> recipes = new ArrayList<>();
+	// 药水箭：滞留药水与药水箭都以整组形式放进单个槽位，由 JEI 轮换展示。
+	public static FletchingJeiRecipe potionArrow() {
 		ItemStack arrow = new ItemStack(Items.ARROW, 16);
-		List<Component> notes = List.of(Component.translatable("practical_enchantments.jei.fletching.potion_arrow"));
+		List<ItemStack> lingering = new ArrayList<>();
+		List<ItemStack> tipped = new ArrayList<>();
 		for (Holder<Potion> holder : BuiltInRegistries.POTION.listElements().toList()) {
-			ItemStack lingering = new ItemStack(Items.LINGERING_POTION);
-			lingering.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
-			if (!lingering.get(DataComponents.POTION_CONTENTS).hasEffects()) {
+			ItemStack potion = new ItemStack(Items.LINGERING_POTION);
+			potion.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
+			if (!potion.get(DataComponents.POTION_CONTENTS).hasEffects()) {
 				continue;
 			}
-			ItemStack tipped = new ItemStack(Items.TIPPED_ARROW, 16);
-			tipped.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
-			recipes.add(new FletchingJeiRecipe(List.of(List.of(arrow), List.of(lingering)), tipped, notes));
+			lingering.add(potion);
+			ItemStack result = new ItemStack(Items.TIPPED_ARROW, 16);
+			result.set(DataComponents.POTION_CONTENTS, new PotionContents(holder));
+			tipped.add(result);
 		}
-		return recipes;
+		return new FletchingJeiRecipe(List.of(List.of(arrow), lingering), tipped,
+				List.of(Component.translatable("practical_enchantments.jei.fletching.potion_arrow")));
 	}
 
 	public static List<FletchingJeiRecipe> defaults() {
@@ -79,7 +75,7 @@ public record FletchingJeiRecipe(List<List<ItemStack>> inputs, ItemStack output,
 				List.of(Ingredient.of(Items.GUNPOWDER), Ingredient.of(Items.ARROW), Ingredient.of(Items.PAPER)),
 				new ItemStackTemplate(com.practicalenchantments.content.PeContent.item(
 						com.practicalenchantments.content.PeContent.EXPLOSIVE_ARROW), 1))));
-		recipes.addAll(potionArrows());
+		recipes.add(potionArrow());
 		return recipes;
 	}
 }

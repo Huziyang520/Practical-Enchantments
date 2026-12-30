@@ -48,7 +48,7 @@ public final class FletchingCategory extends AbstractRecipeCategory<FletchingJei
 				slot.addRichTooltipCallback((view, tooltip) -> tooltip.add(note));
 			}
 		}
-		builder.addOutputSlot(OUTPUT_X, OUTPUT_Y).addItemStack(recipe.output());
+		builder.addOutputSlot(OUTPUT_X, OUTPUT_Y).addItemStacks(recipe.outputs());
 	}
 
 	@Override

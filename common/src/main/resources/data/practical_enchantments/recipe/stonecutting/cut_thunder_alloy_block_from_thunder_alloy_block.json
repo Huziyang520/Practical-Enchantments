@@ -2,7 +2,6 @@
   "type": "minecraft:stonecutting",
   "ingredient": "practical_enchantments:thunder_alloy_block",
   "result": {
-    "count": 4,
     "id": "practical_enchantments:cut_thunder_alloy_block"
   }
 }
