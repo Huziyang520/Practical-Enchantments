@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "practical_enchantments:cut_thunder_alloy_block",
+  "result": {
+    "id": "practical_enchantments:cut_thunder_alloy_stairs"
+  }
+}

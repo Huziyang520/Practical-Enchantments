@@ -24,9 +24,12 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -57,6 +60,9 @@ public final class PeContent {
 	public static final Identifier THUNDER_ALLOY_INGOT = id("thunder_alloy_ingot");
 	public static final Identifier THUNDER_ALLOY_NUGGET = id("thunder_alloy_nugget");
 	public static final Identifier THUNDER_ALLOY_BLOCK = id("thunder_alloy_block");
+	public static final Identifier CUT_THUNDER_ALLOY_BLOCK = id("cut_thunder_alloy_block");
+	public static final Identifier CUT_THUNDER_ALLOY_STAIRS = id("cut_thunder_alloy_stairs");
+	public static final Identifier CUT_THUNDER_ALLOY_SLAB = id("cut_thunder_alloy_slab");
 	public static final Identifier ENDER_FRAGMENT = id("ender_fragment");
 	public static final Identifier SLIME_DROPLET = id("slime_droplet");
 	public static final Identifier STURDY_ANVIL = id("sturdy_anvil");
@@ -115,6 +121,18 @@ public final class PeContent {
 		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, THUNDER_ALLOY_BLOCK, PeContent::createThunderAlloyBlock);
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, THUNDER_ALLOY_BLOCK,
 				() -> createBlockItem(THUNDER_ALLOY_BLOCK));
+		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, CUT_THUNDER_ALLOY_BLOCK, PeContent::createCutThunderAlloyBlock);
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, CUT_THUNDER_ALLOY_BLOCK,
+				() -> createBlockItem(CUT_THUNDER_ALLOY_BLOCK));
+		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, CUT_THUNDER_ALLOY_STAIRS,
+				() -> new ThunderStairsBlock(block(CUT_THUNDER_ALLOY_BLOCK).defaultBlockState(),
+						thunderBlockProperties(CUT_THUNDER_ALLOY_STAIRS)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, CUT_THUNDER_ALLOY_STAIRS,
+				() -> createBlockItem(CUT_THUNDER_ALLOY_STAIRS));
+		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, CUT_THUNDER_ALLOY_SLAB,
+				() -> new SlabBlock(thunderBlockProperties(CUT_THUNDER_ALLOY_SLAB)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, CUT_THUNDER_ALLOY_SLAB,
+				() -> createBlockItem(CUT_THUNDER_ALLOY_SLAB));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ENDER_FRAGMENT,
 				() -> new Item(itemProperties(ENDER_FRAGMENT)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, SLIME_DROPLET,
@@ -201,13 +219,20 @@ public final class PeContent {
 	}
 
 	private static Block createThunderAlloyBlock() {
-		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, THUNDER_ALLOY_BLOCK);
-		return new Block(BlockBehaviour.Properties.of()
-				.setId(key)
+		return new Block(thunderBlockProperties(THUNDER_ALLOY_BLOCK));
+	}
+
+	private static Block createCutThunderAlloyBlock() {
+		return new Block(thunderBlockProperties(CUT_THUNDER_ALLOY_BLOCK));
+	}
+
+	private static BlockBehaviour.Properties thunderBlockProperties(Identifier id) {
+		return BlockBehaviour.Properties.of()
+				.setId(ResourceKey.create(Registries.BLOCK, id))
 				.mapColor(MapColor.METAL)
 				.requiresCorrectToolForDrops()
 				.strength(5.0F, 6.0F)
-				.sound(BlockSoundSets.METAL));
+				.sound(BlockSoundSets.COPPER);
 	}
 
 	private static Item createBlockItem(Identifier id) {
@@ -256,6 +281,9 @@ public final class PeContent {
 		stacks.add(new ItemStack(item(THUNDER_ALLOY_INGOT)));
 		stacks.add(new ItemStack(item(THUNDER_ALLOY_NUGGET)));
 		stacks.add(new ItemStack(item(THUNDER_ALLOY_BLOCK)));
+		stacks.add(new ItemStack(item(CUT_THUNDER_ALLOY_BLOCK)));
+		stacks.add(new ItemStack(item(CUT_THUNDER_ALLOY_STAIRS)));
+		stacks.add(new ItemStack(item(CUT_THUNDER_ALLOY_SLAB)));
 		stacks.add(new ItemStack(item(ENDER_FRAGMENT)));
 		stacks.add(new ItemStack(item(SLIME_DROPLET)));
 		stacks.add(new ItemStack(item(STURDY_ANVIL)));
@@ -308,5 +336,11 @@ public final class PeContent {
 
 	private static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(NAMESPACE, path);
+	}
+
+	private static final class ThunderStairsBlock extends StairBlock {
+		private ThunderStairsBlock(BlockState baseState, BlockBehaviour.Properties properties) {
+			super(baseState, properties);
+		}
 	}
 }

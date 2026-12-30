@@ -4,6 +4,7 @@ package com.practicalenchantments.client;
 
 import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.content.PeContent;
+import com.practicalenchantments.support.PeArrowSkinSync;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
@@ -16,21 +17,36 @@ public final class PeArrowSkins {
 	private PeArrowSkins() {
 	}
 
-	public static Identifier skinOf(AbstractArrow arrow) {
-		ItemStack stack = arrow.getPickupItemStackOrigin();
+	public static String idOf(ItemStack stack) {
 		if (stack == null || stack.isEmpty()) {
-			return null;
+			return "";
 		}
 		if (stack.is(PeContent.item(PeContent.EXPLOSIVE_ARROW))) {
-			return EXPLOSIVE;
+			return "explosive_arrow";
 		}
 		if (stack.is(PeContent.item(PeContent.TELEPORT_ARROW))) {
-			return TELEPORT;
+			return "teleport_arrow";
 		}
 		if (stack.is(PeContent.item(PeContent.THUNDER_ARROW))) {
-			return THUNDER;
+			return "thunder_arrow";
 		}
-		return null;
+		return "";
+	}
+
+	public static Identifier skinOf(AbstractArrow arrow) {
+		if (!(arrow instanceof PeArrowSkinSync sync)) {
+			return null;
+		}
+		String id = sync.pe$getArrowSkinId();
+		if (id == null) {
+			return null;
+		}
+		return switch (id) {
+			case "explosive_arrow" -> EXPLOSIVE;
+			case "teleport_arrow" -> TELEPORT;
+			case "thunder_arrow" -> THUNDER;
+			default -> null;
+		};
 	}
 
 	private static Identifier texture(String name) {

@@ -1,8 +1,8 @@
 {
   "type": "practical_enchantments:fletching",
   "ingredients": [
-    "minecraft:arrow",
     "minecraft:gunpowder",
+    "minecraft:arrow",
     "minecraft:paper"
   ],
   "result": {

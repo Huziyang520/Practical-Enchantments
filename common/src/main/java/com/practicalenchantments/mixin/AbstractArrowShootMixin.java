@@ -2,10 +2,12 @@
 
 package com.practicalenchantments.mixin;
 
+import com.practicalenchantments.client.PeArrowSkins;
 import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.config.VanillaTweaks;
 import com.practicalenchantments.enchantment.weapon.SwiftArrowEnchantment;
 import com.practicalenchantments.support.EnchantIds;
+import com.practicalenchantments.support.PeArrowSkinSync;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +27,10 @@ public abstract class AbstractArrowShootMixin {
 		AbstractArrow self = (AbstractArrow) (Object) this;
 		if (self.level().isClientSide()) {
 			return;
+		}
+		String arrowSkin = PeArrowSkins.idOf(self.getPickupItemStackOrigin());
+		if (!arrowSkin.isEmpty() && self instanceof PeArrowSkinSync skinSync) {
+			skinSync.pe$setArrowSkinId(arrowSkin);
 		}
 		ItemStack weapon = self.getWeaponItem();
 		if (weapon == null || weapon.isEmpty()) {

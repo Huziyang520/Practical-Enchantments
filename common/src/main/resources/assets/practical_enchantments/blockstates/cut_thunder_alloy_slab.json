@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "practical_enchantments:block/cut_thunder_alloy_slab"
+    },
+    "type=double": {
+      "model": "practical_enchantments:block/cut_thunder_alloy_block"
+    },
+    "type=top": {
+      "model": "practical_enchantments:block/cut_thunder_alloy_slab_top"
+    }
+  }
+}

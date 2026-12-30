@@ -14,6 +14,9 @@
     "practical_enchantments:spirit_brick_slab",
     "practical_enchantments:spirit_brick_wall",
     "practical_enchantments:chiseled_spirit_block",
-    "practical_enchantments:thunder_alloy_block"
+    "practical_enchantments:thunder_alloy_block",
+    "practical_enchantments:cut_thunder_alloy_block",
+    "practical_enchantments:cut_thunder_alloy_stairs",
+    "practical_enchantments:cut_thunder_alloy_slab"
   ]
 }
