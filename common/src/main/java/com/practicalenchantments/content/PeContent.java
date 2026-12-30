@@ -53,6 +53,10 @@ public final class PeContent {
 	public static final Identifier ACTIVATION_CORE = id("activation_core");
 	public static final Identifier EXPLOSIVE_ARROW = id("explosive_arrow");
 	public static final Identifier TELEPORT_ARROW = id("teleport_arrow");
+	public static final Identifier THUNDER_ARROW = id("thunder_arrow");
+	public static final Identifier THUNDER_ALLOY_INGOT = id("thunder_alloy_ingot");
+	public static final Identifier THUNDER_ALLOY_NUGGET = id("thunder_alloy_nugget");
+	public static final Identifier THUNDER_ALLOY_BLOCK = id("thunder_alloy_block");
 	public static final Identifier ENDER_FRAGMENT = id("ender_fragment");
 	public static final Identifier SLIME_DROPLET = id("slime_droplet");
 	public static final Identifier STURDY_ANVIL = id("sturdy_anvil");
@@ -102,6 +106,15 @@ public final class PeContent {
 				() -> new net.minecraft.world.item.ArrowItem(itemProperties(EXPLOSIVE_ARROW)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, TELEPORT_ARROW,
 				() -> new net.minecraft.world.item.ArrowItem(itemProperties(TELEPORT_ARROW)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, THUNDER_ARROW,
+				() -> new net.minecraft.world.item.ArrowItem(itemProperties(THUNDER_ARROW)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, THUNDER_ALLOY_INGOT,
+				() -> new Item(itemProperties(THUNDER_ALLOY_INGOT)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, THUNDER_ALLOY_NUGGET,
+				() -> new Item(itemProperties(THUNDER_ALLOY_NUGGET)));
+		Services.REGISTRATIONS.register(BuiltInRegistries.BLOCK, THUNDER_ALLOY_BLOCK, PeContent::createThunderAlloyBlock);
+		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, THUNDER_ALLOY_BLOCK,
+				() -> createBlockItem(THUNDER_ALLOY_BLOCK));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, ENDER_FRAGMENT,
 				() -> new Item(itemProperties(ENDER_FRAGMENT)));
 		Services.REGISTRATIONS.register(BuiltInRegistries.ITEM, SLIME_DROPLET,
@@ -187,6 +200,16 @@ public final class PeContent {
 				.lightLevel(state -> state.getValue(EvolutionTableBlock.WORKING) ? 7 : 0));
 	}
 
+	private static Block createThunderAlloyBlock() {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, THUNDER_ALLOY_BLOCK);
+		return new Block(BlockBehaviour.Properties.of()
+				.setId(key)
+				.mapColor(MapColor.METAL)
+				.requiresCorrectToolForDrops()
+				.strength(5.0F, 6.0F)
+				.sound(BlockSoundSets.METAL));
+	}
+
 	private static Item createBlockItem(Identifier id) {
 		Block block = block(id);
 		BlockItem item = new BlockItem(block, blockItemProperties(id));
@@ -229,6 +252,10 @@ public final class PeContent {
 		stacks.add(new ItemStack(item(ACTIVATION_CORE)));
 		stacks.add(new ItemStack(item(EXPLOSIVE_ARROW)));
 		stacks.add(new ItemStack(item(TELEPORT_ARROW)));
+		stacks.add(new ItemStack(item(THUNDER_ARROW)));
+		stacks.add(new ItemStack(item(THUNDER_ALLOY_INGOT)));
+		stacks.add(new ItemStack(item(THUNDER_ALLOY_NUGGET)));
+		stacks.add(new ItemStack(item(THUNDER_ALLOY_BLOCK)));
 		stacks.add(new ItemStack(item(ENDER_FRAGMENT)));
 		stacks.add(new ItemStack(item(SLIME_DROPLET)));
 		stacks.add(new ItemStack(item(STURDY_ANVIL)));

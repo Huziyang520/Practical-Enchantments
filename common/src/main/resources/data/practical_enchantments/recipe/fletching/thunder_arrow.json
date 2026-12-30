@@ -1,0 +1,11 @@
+{
+  "type": "practical_enchantments:fletching",
+  "ingredients": [
+    "practical_enchantments:thunder_alloy_nugget",
+    "minecraft:arrow"
+  ],
+  "result": {
+    "id": "practical_enchantments:thunder_arrow",
+    "count": 1
+  }
+}

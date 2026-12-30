@@ -68,7 +68,9 @@
   ],
   "client": [
     "MixinShouldEntityAppearGlowing",
-    "TolerancePickMixin"
+    "TolerancePickMixin",
+    "TippableArrowRenderStateMixin",
+    "TippableArrowRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
