@@ -2,7 +2,8 @@
   "type": "practical_enchantments:fletching",
   "ingredients": [
     "practical_enchantments:thunder_alloy_nugget",
-    "minecraft:arrow"
+    "minecraft:arrow",
+    "practical_enchantments:slime_droplet"
   ],
   "result": {
     "id": "practical_enchantments:thunder_arrow",
