@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Supplier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -72,6 +73,7 @@ public final class PeContent {
 	private static volatile ItemStack evolutionBookIcon = ItemStack.EMPTY;
 	private static final List<Identifier> AMULETS =
 			List.of(IRON_AMULET, GOLDEN_AMULET, DIAMOND_AMULET, NETHERITE_AMULET);
+	private static final List<Supplier<ItemStack>> EXTRA_TAB_ENTRIES = new ArrayList<>();
 	private static boolean registered;
 	private static Block flawedObsidian;
 
@@ -288,7 +290,14 @@ public final class PeContent {
 		stacks.add(new ItemStack(item(SLIME_DROPLET)));
 		stacks.add(new ItemStack(item(STURDY_ANVIL)));
 		stacks.addAll(SpiritContent.tabEntries());
+		for (Supplier<ItemStack> entry : EXTRA_TAB_ENTRIES) {
+			stacks.add(entry.get());
+		}
 		return stacks;
+	}
+
+	public static void addTabEntry(Supplier<ItemStack> entry) {
+		EXTRA_TAB_ENTRIES.add(entry);
 	}
 
 	private static CreativeModeTab createTab() {

@@ -2,11 +2,11 @@
 
 package com.practicalenchantments.content;
 
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-public record FletchingRecipeInput(SimpleContainer container) implements RecipeInput {
+public record FletchingRecipeInput(Container container) implements RecipeInput {
 	@Override
 	public ItemStack getItem(int index) {
 		return this.container.getItem(index);

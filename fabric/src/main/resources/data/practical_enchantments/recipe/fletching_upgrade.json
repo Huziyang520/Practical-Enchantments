@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "sophisticatedbackpacks"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "sophisticatedbackpacks:upgrade_base",
+    "T": "minecraft:fletching_table",
+    "F": "minecraft:flint",
+    "E": "minecraft:feather"
+  },
+  "pattern": [
+    " T ",
+    "FBF",
+    " E "
+  ],
+  "result": {
+    "count": 1,
+    "id": "practical_enchantments:fletching_upgrade"
+  }
+}

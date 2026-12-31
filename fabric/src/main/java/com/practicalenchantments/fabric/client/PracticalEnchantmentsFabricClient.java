@@ -6,6 +6,7 @@ import com.practicalenchantments.PracticalEnchantments;
 import com.practicalenchantments.client.PeClientBootstrap;
 import com.practicalenchantments.client.SandevistanGlitchClient;
 import com.practicalenchantments.client.SandevistanGlitchState;
+import com.practicalenchantments.fabric.client.sophisticated.PeSophisticatedClientCompat;
 import com.practicalenchantments.network.BagSearchPayload;
 import com.practicalenchantments.network.BagSearchSender;
 import com.practicalenchantments.network.ChainJumpPayload;
@@ -23,6 +24,7 @@ public final class PracticalEnchantmentsFabricClient implements ClientModInitial
 		BagSearchSender.install(text -> ClientPlayNetworking.send(new BagSearchPayload(text)));
 		ChainJumpSender.install(sound -> ClientPlayNetworking.send(new ChainJumpPayload(sound)));
 		PeFabricScreens.install();
+		PeSophisticatedClientCompat.init();
 		FcapConfigClient.install();
 		ClientTickEvents.END_CLIENT_TICK.register(client -> PeClientBootstrap.tick());
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(PracticalEnchantments.MOD_ID, "sandevistan_glitch"),

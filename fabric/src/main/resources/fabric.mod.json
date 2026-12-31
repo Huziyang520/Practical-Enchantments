@@ -48,6 +48,10 @@
   "recommends": {
     "forgeconfigapiport": "*"
   },
+  "suggests": {
+    "sophisticatedcore": "*",
+    "sophisticatedbackpacks": "*"
+  },
   "mixins": [
     "practical_enchantments.mixins.json",
     "practical_enchantments.client.mixins.json"

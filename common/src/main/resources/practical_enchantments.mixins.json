@@ -65,7 +65,8 @@
     "FletchingTableUseMixin",
     "SturdyAnvilDamageMixin",
     "ActivationCoreWolfMixin",
-    "MixinLivingEntityHeal"
+    "MixinLivingEntityHeal",
+    "NautilusPropulsionMixin"
   ],
   "client": [
     "MixinShouldEntityAppearGlowing",

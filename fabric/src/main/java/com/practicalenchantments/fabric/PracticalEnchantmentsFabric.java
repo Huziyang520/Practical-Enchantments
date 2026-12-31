@@ -11,6 +11,7 @@ import net.fabricmc.api.ModInitializer;
 import com.practicalenchantments.content.PeContent;
 import com.practicalenchantments.content.BookBagMenu;
 import com.practicalenchantments.content.PeRecipes;
+import com.practicalenchantments.fabric.sophisticated.PeSophisticatedCompat;
 import com.practicalenchantments.enchantment.armor.ChainJumpEnchantment;
 import com.practicalenchantments.network.BagSearchPayload;
 import com.practicalenchantments.network.ChainJumpPayload;
@@ -34,6 +35,7 @@ public final class PracticalEnchantmentsFabric implements ModInitializer {
 		FcapConfig.apply();
 		PeFabricMenus.install();
 		PracticalEnchantments.bootstrap();
+		PeSophisticatedCompat.init();
 		RecipeSynchronization.synchronizeRecipeSerializer(PeRecipes.fletchingShapeless());
 		RecipeSynchronization.synchronizeRecipeSerializer(PeRecipes.fletchingPotionArrow());
 

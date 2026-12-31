@@ -33,6 +33,7 @@ import com.practicalenchantments.enchantment.armor.IntimidationEnchantment;
 import com.practicalenchantments.enchantment.armor.LightningRodEnchantment;
 import com.practicalenchantments.enchantment.armor.MutualDestructionEnchantment;
 import com.practicalenchantments.enchantment.armor.ObsidianWalkerEnchantment;
+import com.practicalenchantments.enchantment.armor.PropulsionEnchantment;
 import com.practicalenchantments.enchantment.armor.SandevistanEnchantment;
 import com.practicalenchantments.enchantment.armor.WildfireEnchantment;
 import com.practicalenchantments.enchantment.linked.LinkedEnchantments;
@@ -98,6 +99,7 @@ public final class PracticalEnchantments {
 		MerlinLibNotice.registerEarly();
 		PracticalConfig.load();
 		PeContent.register();
+		PropulsionEnchantment.registerEnchantability();
 		BleedContent.register();
 		RotContent.register();
 		PanicContent.register();

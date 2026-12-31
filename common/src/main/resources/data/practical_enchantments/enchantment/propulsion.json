@@ -1,0 +1,22 @@
+{
+  "description": {
+    "translate": "enchantment.practical_enchantments.propulsion",
+    "fallback": "推进"
+  },
+  "supported_items": "#practical_enchantments:enchantable/nautilus_armor",
+  "weight": 2,
+  "max_level": 1,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 30,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "body"
+  ],
+  "effects": {}
+}
