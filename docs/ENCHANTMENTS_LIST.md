@@ -64,6 +64,8 @@
 | Momentum | `momentum` | Weapons (swords, axes, spears, maces) | single | trade · loot | — |
 | Freyr | `freyr` | Swords | single | evolution table only | Tolerance |
 | Gaia | `gaia` | Boots | single | evolution table only | Feather Falling, Demonic Pact, Mutual Destruction |
+| Feedback | `feedback` | Wolf armor | single | trade · loot | — |
+| Propulsion | `propulsion` | Nautilus armor | single | trade · loot | — |
 
 ## Details
 
@@ -586,3 +588,10 @@
 - **Obtained by:** librarian trades, loot (simple dungeon 6%, abandoned mineshaft 6%, woodland mansion 5%, pillager outpost 5%)
 - **Effect:** when a wolf wearing Feedback wolf armor heals, its owner heals half of the amount healed, up to 10 health per heal.
 - **In-game description:** When the wolf heals, its owner heals too.
+
+### Propulsion (`practical_enchantments:propulsion`)
+
+- **Applies to:** nautilus armor · **Levels:** single
+- **Obtained by:** librarian trades, loot (shipwreck treasure 10%, buried treasure 8%, underwater ruin 8%)
+- **Effect:** while worn by a nautilus, its swim speed is increased by 20% and its charged dash speed is doubled (from up to 24 m/s to 48 m/s in water).
+- **In-game description:** Increases the nautilus's swim speed and charged dash speed.

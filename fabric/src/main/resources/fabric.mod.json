@@ -49,7 +49,6 @@
     "forgeconfigapiport": "*"
   },
   "suggests": {
-    "sophisticatedcore": "*",
     "sophisticatedbackpacks": "*"
   },
   "mixins": [

@@ -1,3 +1,19 @@
+### 2.15.0 (2026-12-31)
+
+- New optional crossover with Sophisticated Backpacks: Fletching Table Upgrade. Installed in a backpack, its settings tab opens a fletching table interface with three ingredient slots and one output slot, using the same recipes as a fletching table. Crafted from a fletching table, an upgrade base, two flint and a feather. Only available when Sophisticated Backpacks is installed.
+- Thunder Alloy: 4 copper ingots and 4 gold ingots now make 8 thunder alloy ingots instead of 1.
+- Thunder Alloy now carries the usual common tags (ingots, nuggets and storage blocks), works as a beacon payment item and as a beacon base block, and the cut stairs and slab are tagged as stairs and slabs.
+- New enchantment: Propulsion (nautilus armor, single level). Increases the nautilus's swim speed by 20% and doubles its charged dash speed (up to 48 m/s from 24 m/s). Found in loot and from librarian trades.
+- Nautilus armor can now be enchanted.
+
+### 2.14.0 (2026-12-30)
+
+- New material: Thunder Alloy. 4 copper ingots and 4 gold ingots make a thunder alloy ingot; 9 nuggets make an ingot and 9 ingots make a block. The block has cut block, stairs and slab variants, which also come from the stonecutter (1 cut block, 1 cut stairs or 2 cut slabs per block).
+- New item: Thunder Arrow. Calls down lightning where it hits. Crafted at a fletching table from a thunder alloy nugget, an arrow and a slime droplet.
+- Explosive, teleport and thunder arrows now use their own projectile textures.
+- Fletching table: the explosive arrow recipe order was adjusted.
+- JEI: potion arrow recipes now show the potion and tipped arrow as cycling slots instead of one entry per potion.
+
 ### 2.13.0 (2026-12-29)
 
 - Creative tabs: the main Practical Enchantments tab now uses the Evolution Enchanting Table as its icon, and a new "Practical Enchantments: Enchanted Books" tab holds one max-level enchanted book for every enchantment in this mod, with an evolved enchanted book as its icon.

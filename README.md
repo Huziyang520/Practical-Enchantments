@@ -36,6 +36,14 @@
 | **Evolution Table** | Place an item or enchanted book carrying an evolvable enchantment on top, add lapis lazuli, and it evolves. Evolved enchantments are drawn with a configurable animated colour gradient and coloured glint. |
 | **Spirit Orb / Spirit Block** | Animism drops Spirit Orbs from plants. Nine orbs make a Spirit Block, which a stonecutter cuts into saplings, leaves, seeds and plantable crops; the block family also has polished, brick, chiseled, stair, slab and wall variants. |
 | **Activation Core** | A dark core dropped by Iron Golems, Copper Golems and Snow Golems killed with Dimensional Extraction. Feed it to a tamed wolf to raise its max health by 20 (up to 100) and heal it by 20; nothing is consumed once the cap is reached. |
+| **Ender Fragment** | An ender pearl splits into 4 ender fragments at a crafting table; with KeenLib installed, a falling anvil turns one ender pearl into 8. |
+| **Slime Droplet** | A slime ball splits into 4 slime droplets (4 droplets shape back into a slime ball); with KeenLib installed, a falling anvil turns a slime ball into 9 slime droplets and a slime block into 81. |
+| **Explosive Arrow** | On impact it explodes with half the power of TNT; if fired from a bow enchanted with Flame, the explosion leaves fire. Crafted at a fletching table from gunpowder, an arrow and paper. |
+| **Teleport Arrow** | Teleports its shooter to where it lands — or, when it hits a creature, to that creature's position — with the ender pearl sound and particles. Crafted at a fletching table from an ender fragment, an arrow and a slime droplet. |
+| **Thunder Arrow** | Calls down lightning where it hits. Crafted at a fletching table from a thunder alloy nugget, an arrow and a slime droplet. |
+| **Thunder Alloy** | 4 copper ingots and 4 gold ingots make 8 thunder alloy ingots; 9 nuggets make an ingot and 9 ingots make a block. The block has cut block, stairs and slab variants, which also come from the stonecutter. |
+| **Sturdy Anvil** | Works like an anvil but never wears out and has no damaged form. Made in a smithing table from an anvil and a netherite ingot, no smithing template needed. |
+| **Fletching Table Upgrade** | Optional crossover with Sophisticated Backpacks: install it in a backpack to use a fletching table inside the backpack. Crafted from a fletching table, an upgrade base, two flint and a feather. |
 
 ### 🔮 The Evolution Table
 
@@ -49,7 +57,7 @@
 - **Dependency:** requires only [MerlinLib](https://github.com/Huziyang520/MerlinLib), installed on both client and server.
 - **Settings:** On Fabric, install Forge Config API Port to open the settings screen from the mod list.
 - **Enchantment visuals:** the animated name gradient of evolved enchantments and the optional recolouring of the vanilla glint are in MerlinLib's configuration screen; the evolved-enchantment glint (on/off, colours, cycle speed, strength, saturation and brightness) is in Practical Enchantments' settings.
-- **Mod crossover:** the mod includes crossover content with other mods. Twilight Forest and The Aether are already supported, and more is planned. Crossover content only shows up in-game when the corresponding mod is installed.
+- **Mod crossover:** the mod includes crossover content with other mods. Twilight Forest and The Aether are already supported, Sophisticated Backpacks has a Fletching Table Upgrade, and more is planned. Crossover content only shows up in-game when the corresponding mod is installed.
 - **Supported versions** :
 
 | Minecraft | Loader |
@@ -98,6 +106,14 @@ Other versions are not planned.
 | **进化附魔台** | 把带可进化附魔的物品或附魔书放上台面，放入青金石即可开始进化。进化出的附魔名称带有可配置的彩色渐变和附魔光效。 |
 | **木灵团 / 木灵块** | 万物有灵破坏植物时掉落木灵团。9 个木灵团合成木灵块，木灵块可在切石机切成树苗、树叶、种子和可种植作物；木灵块系列还有磨制、砖、雕纹、楼梯、台阶和墙。 |
 | **活化核心** | 用异次元撷取击杀铁傀儡、铜傀儡或雪傀儡时掉落的深色核心。可喂给已驯服的狼，使其生命上限 +20（上限 100）并回复 20 点生命；达到上限后不再消耗。 |
+| **末影碎片** | 末影珍珠在工作台可拆成 4 个末影碎片；安装 KeenLib 时，下落的铁砧可把 1 个末影珍珠砸成 8 个。 |
+| **粘液滴** | 粘液球可拆成 4 个粘液滴（4 个粘液滴可合成回粘液球）；安装 KeenLib 时，下落的铁砧可把 1 个粘液球砸成 9 个粘液滴、1 个粘液块砸成 81 个。 |
+| **爆炸箭** | 命中时爆炸，威力为 TNT 的一半；由附有「火矢」的弓射出时爆炸会留下火焰。在制箭台用火药、箭和纸合成。 |
+| **传送箭** | 命中时把射手传送到落点——若命中生物则传送到该生物处——并附带末影珍珠的音效与粒子。在制箭台用末影碎片、箭和粘液滴合成。 |
+| **雷鸣箭** | 命中处召唤一道闪电。在制箭台用雷鸣合金粒、箭和粘液滴合成。 |
+| **雷鸣合金** | 4 铜锭 + 4 金锭合成 8 个雷鸣合金锭；9 个合金粒合成 1 个合金锭，9 个合金锭合成 1 个合金块。合金块有切制块、楼梯与台阶变体，也可用切石机切出。 |
+| **坚固铁砧** | 和铁砧用法相同，但永不磨损、没有损坏形态。在锻造台用铁砧和下界合金锭合成，无需锻造模板。 |
+| **制箭台升级** | 与精妙背包的可选联动：装在背包里即可在背包内使用制箭台。用制箭台、升级基座、2 个燧石和 1 根羽毛合成。 |
 
 ### 🔮 进化附魔台
 
@@ -111,7 +127,7 @@ Other versions are not planned.
 - **前置模组：** 仅需 [MerlinLib](https://github.com/Huziyang520/MerlinLib)，客户端与服务端都需要安装。
 - **设置：** Fabric 端需安装 Forge Config API Port，即可从模组列表打开设置界面。
 - **附魔视觉：** 进化附魔名称的彩色渐变与可选的原版附魔光效染色位于 MerlinLib 的配置界面；进化附魔光效（开关、颜色、周期、强度、饱和度与亮度）位于实用附魔自己的配置界面。
-- **模组联动：** 本模组与部分模组有联动内容，目前已支持暮色森林与天境，后续还有计划。联动内容需安装对应模组后才会在游戏内可见。
+- **模组联动：** 本模组与部分模组有联动内容，目前已支持暮色森林与天境，并与精妙背包联动提供制箭台升级，后续还有计划。联动内容需安装对应模组后才会在游戏内可见。
 - **支持版本**：
 
 | Minecraft 版本 | 模组加载器 |

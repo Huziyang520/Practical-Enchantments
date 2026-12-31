@@ -1174,7 +1174,7 @@
   "enchantment.practical_enchantments.feedback": "Feedback",
   "enchantment.practical_enchantments.feedback.desc": "When the wolf heals, its owner heals too.",
   "enchantment.practical_enchantments.propulsion": "Propulsion",
-  "enchantment.practical_enchantments.propulsion.desc": "Nautilus armor only: the nautilus swims 20% faster and its dash speed is doubled.",
+  "enchantment.practical_enchantments.propulsion.desc": "Increases the nautilus's swim speed and charged dash speed.",
   "item.practical_enchantments.fletching_upgrade": "Fletching Table Upgrade",
   "item.practical_enchantments.fletching_upgrade.tooltip": "Use a fletching table inside the backpack",
   "gui.practical_enchantments.upgrades.fletching_table": "Fletching Table",

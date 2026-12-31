@@ -397,6 +397,10 @@ public final class PracticalEnchantments {
 		registerTargeted("scavenger", LootTables.PILLAGER_OUTPOST, 0.04F, 4, QUALITY_COMMON);
 		registerTargeted("scavenger", LootTables.VILLAGE_FLETCHER, 0.04F, 4, QUALITY_COMMON);
 
+		registerTargeted("propulsion", LootTables.SHIPWRECK_TREASURE, 0.10F, 1, QUALITY_RARE);
+		registerTargeted("propulsion", LootTables.BURIED_TREASURE, 0.08F, 1, QUALITY_RARE);
+		registerTargeted("propulsion", LootTables.UNDERWATER_RUIN_BIG, 0.08F, 1, QUALITY_COMMON);
+
 		registerTargeted("disarm", LootTables.ANCIENT_CITY, 0.06F, 1, QUALITY_TREASURE);
 		registerTargeted("disarm", LootTables.END_CITY_TREASURE, 0.05F, 1, QUALITY_TREASURE);
 		registerTargeted("disarm", LootTables.BASTION_TREASURE, 0.05F, 1, QUALITY_TREASURE);

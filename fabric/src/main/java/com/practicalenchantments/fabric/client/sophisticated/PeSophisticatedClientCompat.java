@@ -5,14 +5,14 @@ package com.practicalenchantments.fabric.client.sophisticated;
 import net.fabricmc.loader.api.FabricLoader;
 
 public final class PeSophisticatedClientCompat {
-	private static final String SOPHISTICATED_CORE = "sophisticatedcore";
+	private static final String SOPHISTICATED_BACKPACKS = "sophisticatedbackpacks";
 	private static boolean initialized;
 
 	private PeSophisticatedClientCompat() {
 	}
 
 	public static void init() {
-		if (initialized || !FabricLoader.getInstance().isModLoaded(SOPHISTICATED_CORE)) {
+		if (initialized || !FabricLoader.getInstance().isModLoaded(SOPHISTICATED_BACKPACKS)) {
 			return;
 		}
 		initialized = true;

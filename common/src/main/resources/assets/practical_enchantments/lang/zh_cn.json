@@ -1174,7 +1174,7 @@
   "enchantment.practical_enchantments.feedback": "反哺",
   "enchantment.practical_enchantments.feedback.desc": "令狼在回血时令主人也回血。",
   "enchantment.practical_enchantments.propulsion": "推进",
-  "enchantment.practical_enchantments.propulsion.desc": "鹦鹉螺铠专属：鹦鹉螺游泳速度提升 20%，冲刺速度翻倍。",
+  "enchantment.practical_enchantments.propulsion.desc": "增加鹦鹉螺的游泳速度与蓄力式冲刺的速度。",
   "item.practical_enchantments.fletching_upgrade": "制箭台升级",
   "item.practical_enchantments.fletching_upgrade.tooltip": "在背包内使用制箭台",
   "gui.practical_enchantments.upgrades.fletching_table": "制箭台",
