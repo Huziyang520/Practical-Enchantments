@@ -2,6 +2,7 @@
 
 package com.practicalenchantments.fabric.client.sophisticated;
 
+import com.practicalenchantments.fabric.sophisticated.FletchingUpgradeContainer;
 import com.practicalenchantments.fabric.sophisticated.PeSophisticatedIntegration;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeGuiManager;
 
