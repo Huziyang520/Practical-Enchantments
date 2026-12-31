@@ -1178,7 +1178,7 @@
   "item.practical_enchantments.fletching_upgrade": "Fletching Table Upgrade",
   "item.practical_enchantments.fletching_upgrade.tooltip": "Adds a fletching table to the upgrade tab",
   "gui.practical_enchantments.upgrades.fletching_table": "Fletching Table",
-  "gui.practical_enchantments.upgrades.fletching_table.tooltip": "Adds a fletching table to the upgrade tab",
+  "gui.practical_enchantments.upgrades.fletching_table.tooltip": "Fletching",
   "practical_enchantments.configuration.armor.feedback": "Feedback",
   "practical_enchantments.configuration.armor.feedback.heal_ratio": "Feedback: owner heal ratio",
   "practical_enchantments.configuration.armor.feedback.heal_ratio.tooltip": "Fraction of the wolf's healed amount that also heals its owner. Default 0.5, range 0~1.",
