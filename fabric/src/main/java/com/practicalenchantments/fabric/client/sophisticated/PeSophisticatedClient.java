@@ -10,7 +10,8 @@ public final class PeSophisticatedClient {
 	}
 
 	public static void registerTab() {
-		UpgradeGuiManager.registerTab(PeSophisticatedIntegration.FLETCHING_TYPE,
-				(container, position, screen) -> new FletchingUpgradeTab(container, position, screen));
+		UpgradeGuiManager.IUpgradeSettingsFactory<FletchingUpgradeContainer, FletchingUpgradeTab> factory =
+				(container, position, screen) -> new FletchingUpgradeTab(container, position, screen);
+		UpgradeGuiManager.registerTab(PeSophisticatedIntegration.FLETCHING_TYPE, factory);
 	}
 }

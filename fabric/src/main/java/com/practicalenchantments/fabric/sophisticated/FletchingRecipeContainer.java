@@ -151,6 +151,15 @@ public class FletchingRecipeContainer {
 		public boolean stillValid(Player player) {
 			return true;
 		}
+
+		@Override
+		public void clearContent() {
+			SlottedStackStorage storage = wrapper.getInputInventory();
+			for (int index = 0; index < FletchingUpgradeWrapper.INPUT_SLOTS; index++) {
+				storage.setStackInSlot(index, ItemStack.EMPTY);
+			}
+			setChanged();
+		}
 	}
 
 	private final class ResultSlot extends Slot {

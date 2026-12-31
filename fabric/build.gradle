@@ -30,7 +30,9 @@ dependencies {
 	implementation "com.huziyang520.merlinlib:merlinlib-fabric-26.4:${merlinlib_version}"
 	include "com.huziyang520.merlinlib:merlinlib-fabric-26.4:${merlinlib_version}"
 	// 精妙背包联动（经精妙核心 API）：仅编译期，运行期由玩家安装的精妙背包提供
-	compileOnly "sophisticatedcore:sophisticatedcore:${sophisticatedcore_version}"
+	compileOnly("sophisticatedcore:sophisticatedcore:${sophisticatedcore_version}") {
+		transitive = false
+	}
 }
 
 loom {

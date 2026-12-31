@@ -27,13 +27,13 @@ public class FletchingRecipeControl extends WidgetBase {
 	}
 
 	public void moveSlotsToView() {
-		int inputY = y + INPUT_Y_OFFSET - screen.sophisticatedCore_getGuiTop();
+		int inputY = y + INPUT_Y_OFFSET - screen.getTopY();
 		for (int index = 0; index < 3; index++) {
 			SlotPositions.setX(container.getInputSlot(index),
-					x + INPUT_X_OFFSET + index * SLOT_SPACING - screen.sophisticatedCore_getGuiLeft());
+					x + INPUT_X_OFFSET + index * SLOT_SPACING - screen.getLeftX());
 			SlotPositions.setY(container.getInputSlot(index), inputY);
 		}
-		SlotPositions.setX(container.getOutputSlot(), x + RESULT_X_OFFSET - screen.sophisticatedCore_getGuiLeft());
+		SlotPositions.setX(container.getOutputSlot(), x + RESULT_X_OFFSET - screen.getLeftX());
 		SlotPositions.setY(container.getOutputSlot(), inputY);
 	}
 
