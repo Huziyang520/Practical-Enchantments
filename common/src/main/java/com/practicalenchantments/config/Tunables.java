@@ -254,6 +254,8 @@ public final class Tunables {
 	private static volatile double momentumDamageBonusPercent;
 	private static volatile double feedbackHealRatio;
 	private static volatile double feedbackMaxHeal;
+	private static volatile int propulsionSwimSpeedPercent;
+	private static volatile int propulsionDashSpeedPercent;
 	private static volatile boolean visualEvolutionGlintEnabled;
 	private static final int[] DEFAULT_EVOLUTION_GLINT_COLORS =
 			{0xFF4D6D, 0xFFB03B, 0xFFE74C, 0x4ADE80, 0x38BDF8, 0xA78BFA};
@@ -509,6 +511,8 @@ public final class Tunables {
 		chainJumpSound = bool(source, "armor.chain_jump.sound");
 		feedbackHealRatio = decimal(source, "armor.feedback.heal_ratio");
 		feedbackMaxHeal = decimal(source, "armor.feedback.max_heal");
+		propulsionSwimSpeedPercent = integer(source, "armor.propulsion.swim_speed_percent");
+		propulsionDashSpeedPercent = integer(source, "armor.propulsion.dash_speed_percent");
 		visualEvolutionGlintEnabled = bool(source, "visual.evolution_glint.enabled");
 		int[] parsedGlintColors = parseColors(string(source, "visual.evolution_glint.colors"));
 		visualEvolutionGlintColors = parsedGlintColors.length == 0
@@ -1472,6 +1476,14 @@ public final class Tunables {
 
 	public static double feedbackMaxHeal() {
 		return feedbackMaxHeal;
+	}
+
+	public static int propulsionSwimSpeedPercent() {
+		return propulsionSwimSpeedPercent;
+	}
+
+	public static int propulsionDashSpeedPercent() {
+		return propulsionDashSpeedPercent;
 	}
 
 	public static boolean visualEvolutionGlintEnabled() {

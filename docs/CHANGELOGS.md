@@ -3,7 +3,7 @@
 - New optional crossover with Sophisticated Backpacks: Fletching Table Upgrade. Installed in a backpack, its settings tab opens a fletching table interface with three ingredient slots and one output slot, using the same recipes as a fletching table. Crafted from a fletching table, an upgrade base, two flint and a feather. Only available when Sophisticated Backpacks is installed.
 - Thunder Alloy: 4 copper ingots and 4 gold ingots now make 8 thunder alloy ingots instead of 1.
 - Thunder Alloy now carries the usual common tags (ingots, nuggets and storage blocks), works as a beacon payment item and as a beacon base block, and the cut stairs and slab are tagged as stairs and slabs.
-- New enchantment: Propulsion (nautilus armor, single level). Increases the nautilus's swim speed by 20% and doubles its charged dash speed (up to 48 m/s from 24 m/s). Found in loot and from librarian trades.
+- New enchantment: Propulsion (nautilus armor, single level). Increases the nautilus's swim speed by 20% and doubles its charged dash speed (up to 48 m/s from 24 m/s). Found in loot and from librarian trades. Both speed bonuses are configurable in Practical Enchantments' settings.
 - Nautilus armor can now be enchanted.
 
 ### 2.14.0 (2026-12-30)

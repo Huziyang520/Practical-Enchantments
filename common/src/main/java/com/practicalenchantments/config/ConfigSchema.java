@@ -257,6 +257,8 @@ public final class ConfigSchema {
 			ConfigOption.integer("evolution_table", "sandevistan.evolve_chance_percent", 75, 0, 100),
 			ConfigOption.decimal("armor", "feedback.heal_ratio", 0.5, 0, 1),
 			ConfigOption.decimal("armor", "feedback.max_heal", 10.0, 0, 100),
+			ConfigOption.integer("armor", "propulsion.swim_speed_percent", 20, 0, 200),
+			ConfigOption.integer("armor", "propulsion.dash_speed_percent", 100, 0, 500),
 			ConfigOption.bool("visual", "evolution_glint.enabled", true),
 			ConfigOption.string("visual", "evolution_glint.colors", "FF4D6D,FFB03B,FFE74C,4ADE80,38BDF8,A78BFA"),
 			ConfigOption.integer("visual", "evolution_glint.cycle_ms", 5000, 500, 60000),

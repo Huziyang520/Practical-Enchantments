@@ -3,6 +3,7 @@
 package com.practicalenchantments.enchantment.armor;
 
 import com.practicalenchantments.PracticalEnchantments;
+import com.practicalenchantments.config.Tunables;
 import com.practicalenchantments.support.EnchantmentLevels;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
@@ -19,8 +20,6 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 public final class PropulsionEnchantment {
 	public static final String ID = PracticalEnchantments.MOD_ID + ":propulsion";
-	private static final float SWIM_SPEED_FACTOR = 1.2F;
-	private static final float DASH_SPEED_FACTOR = 2.0F;
 	private static final int NAUTILUS_ARMOR_ENCHANTMENT_VALUE = 15;
 	private static final List<String> NAUTILUS_ARMOR_ITEMS = List.of(
 			"copper_nautilus_armor", "golden_nautilus_armor", "iron_nautilus_armor",
@@ -46,10 +45,10 @@ public final class PropulsionEnchantment {
 	}
 
 	public static float swimSpeedFactor(LivingEntity entity) {
-		return hasPropulsion(entity) ? SWIM_SPEED_FACTOR : 1.0F;
+		return hasPropulsion(entity) ? 1.0F + Tunables.propulsionSwimSpeedPercent() / 100.0F : 1.0F;
 	}
 
 	public static float dashSpeedFactor(LivingEntity entity) {
-		return hasPropulsion(entity) ? DASH_SPEED_FACTOR : 1.0F;
+		return hasPropulsion(entity) ? 1.0F + Tunables.propulsionDashSpeedPercent() / 100.0F : 1.0F;
 	}
 }
